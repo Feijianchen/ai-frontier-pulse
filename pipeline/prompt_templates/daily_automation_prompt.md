@@ -8,9 +8,9 @@ Copy and paste the prompt below when creating your **daily `07:30 Asia/Shanghai`
 Follow `.agents/skills/daily-pulse/SKILL.md` strictly to generate, fact-check, verify, index, and publish today's AI Frontier Pulse issue (Asia/Shanghai date).
 
 Key requirements:
-1. Run `python3 pipeline/fetch_sources.py` (or `python pipeline/fetch_sources.py`) first to collect real primary official sources into `pipeline/.cache/<DATE>/raw_sources.json`.
+1. Run `python3 pipeline/fetch_sources.py` (or `python pipeline/fetch_sources.py`) first to collect real primary official sources into `pipeline/.cache/<DATE>/raw_sources.json` and the compact digest `pipeline/.cache/<DATE>/candidates.md`.
 2. If `data/issues/<DATE>.json` already exists and passes verification, skip creating a duplicate and report that today's issue is already published.
-3. Read `config/preferences.json`, `config/curriculum.json`, `data/history.json`, and `data/index.json` to ensure zero duplicates, proper weekday paper cadence (Mon/Wed/Fri or blockbuster only), and the next progressive learning lab topic.
+3. Read `pipeline/.cache/<DATE>/candidates.md` first (to save quota; only consult `raw_sources.json` selectively for verbatim excerpts), plus `config/preferences.json`, `config/curriculum.json`, `data/history.json`, and `data/index.json` to ensure zero duplicates, proper weekday paper cadence (Mon/Wed/Fri or blockbuster only), and the next progressive learning lab topic.
 4. Perform an independent fact-check pass following `pipeline/prompt_templates/fact_check_checklist.md`. Only cite primary official sources; drop any claim you cannot verify verbatim.
 5. Run `python3 pipeline/verify_issue.py data/issues/<DATE>.json --raw-cache pipeline/.cache/<DATE>/raw_sources.json --sync-github-stats --stamp`. Do NOT proceed or push if verification fails — fix/drop offending items and re-run (max 2 retries).
 6. Run `python3 pipeline/rebuild_indexes.py`.

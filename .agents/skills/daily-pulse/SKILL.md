@@ -23,9 +23,9 @@ python pipeline/fetch_sources.py
 ```
 Note the printed `Date` (e.g. `YYYY-MM-DD`) and weekday (`Mon`–`Sun`).
 
-### 2. Inspect Inputs
+### 2. Inspect Inputs (Token-Efficient)
 Read:
-- `pipeline/.cache/<DATE>/raw_sources.json`
+- `pipeline/.cache/<DATE>/candidates.md` **first** (compact unpublished primary-source digest; saves ~70% input tokens compared to reading the full JSON). Only open `pipeline/.cache/<DATE>/raw_sources.json` selectively if you need to double-check a verbatim excerpt or field for a specific item.
 - `config/preferences.json`
 - `config/curriculum.json`
 - `data/history.json` (if present — do NOT repeat any published `source_url`, `arxiv_id`, `github_repo`, or `curriculum_id`)

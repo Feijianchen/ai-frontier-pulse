@@ -26,7 +26,7 @@ interface NavbarProps {
 const NAV_ITEMS: { key: RouteKey; label: string; icon: typeof Newspaper }[] = [
   { key: 'daily', label: '今日速递', icon: Newspaper },
   { key: 'vendors', label: '厂商雷达', icon: Compass },
-  { key: 'archive', label: '论文与开源', icon: BookOpen },
+  { key: 'archive', label: '归档检索', icon: BookOpen },
   { key: 'lab', label: '学习路线', icon: Code2 },
   { key: 'saved', label: '收藏笔记', icon: Bookmark },
 ];
@@ -88,7 +88,7 @@ export function Navbar({
         <div className="flex items-center gap-1.5">
           <button
             onClick={onQuickSearch}
-            title="检索论文与开源项目"
+            title="检索全部历期存档、动态、论文、开源与实验"
             className="flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 text-xs text-[var(--fg-subtle)] hover:border-indigo-400 hover:text-[var(--fg)] transition-colors cursor-pointer"
           >
             <Search className="h-3.5 w-3.5" />

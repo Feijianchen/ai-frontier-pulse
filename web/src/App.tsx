@@ -12,7 +12,7 @@ import { useTheme, useUserState } from './hooks/useLocalState';
 import { Navbar, type RouteKey } from './components/Navbar';
 import { DailyIssuePage } from './pages/DailyIssuePage';
 import { VendorRadarPage } from './pages/VendorRadarPage';
-import { ArchiveSearchPage } from './pages/ArchiveSearchPage';
+import { ArchiveSearchPage, type ArchiveTab } from './pages/ArchiveSearchPage';
 import { LearningLabPage } from './pages/LearningLabPage';
 import { SavedNotesPage } from './pages/SavedNotesPage';
 
@@ -35,6 +35,7 @@ export function App() {
   const user = useUserState();
 
   const [route, setRoute] = useState<RouteKey>(parseHashRoute);
+  const [archiveTab, setArchiveTab] = useState<ArchiveTab>('all');
   const [siteIndex, setSiteIndex] = useState<SiteIndex | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [issue, setIssue] = useState<IssueData | null>(null);
@@ -111,15 +112,22 @@ export function App() {
   }, [selectedDate]);
 
   const handleOpenIssueDate = useCallback(
-    (date: string) => {
+    (date: string, sectionId?: string) => {
       setSelectedDate(date);
       navigate('daily');
-      setTimeout(() => {
-        document.getElementById('sec-lab')?.scrollIntoView({ behavior: 'smooth' });
-      }, 250);
+      if (sectionId) {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 250);
+      }
     },
     [navigate],
   );
+
+  const handleOpenArchiveIssues = useCallback(() => {
+    setArchiveTab('issues');
+    navigate('archive');
+  }, [navigate]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -130,7 +138,10 @@ export function App() {
         onToggleTheme={toggleTheme}
         bookmarkCount={user.state.bookmarks.length}
         repoUrl={siteIndex?.repo_url || 'https://github.com/Feijianchen/ai-frontier-pulse'}
-        onQuickSearch={() => navigate('archive')}
+        onQuickSearch={() => {
+          setArchiveTab('all');
+          navigate('archive');
+        }}
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
@@ -144,6 +155,7 @@ export function App() {
             issues={siteIndex?.issues || []}
             selectedDate={selectedDate}
             onSelectDate={setSelectedDate}
+            onOpenArchive={handleOpenArchiveIssues}
             loading={loading}
             isRead={user.isRead}
             isBookmarked={user.isBookmarked}
@@ -162,12 +174,18 @@ export function App() {
           />
         ) : route === 'archive' ? (
           <ArchiveSearchPage
+            key={archiveTab}
+            issues={siteIndex?.issues || []}
+            vendors={vendors}
             papers={papers}
             repos={repos}
+            learning={learning}
+            initialTab={archiveTab}
             isRead={user.isRead}
             isBookmarked={user.isBookmarked}
             onToggleRead={user.toggleRead}
             onToggleBookmark={user.toggleBookmark}
+            onOpenIssueDate={handleOpenIssueDate}
           />
         ) : route === 'lab' ? (
           <LearningLabPage

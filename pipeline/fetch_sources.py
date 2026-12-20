@@ -383,6 +383,118 @@ def fetch_arxiv_recent(cfg: dict[str, Any], seen_arxiv: set[str]) -> tuple[dict[
         return {"id": "arxiv-recent", "kind": "papers", "status": None, "count": 0, "error": str(exc)}, []
 
 
+def short_text(text: str | None, max_len: int = 180) -> str:
+    cleaned = WS_RE.sub(" ", (text or "").strip())
+    if len(cleaned) > max_len:
+        return cleaned[: max_len - 1].rstrip() + "…"
+    return cleaned
+
+
+def build_candidates_markdown(payload: dict[str, Any]) -> str:
+    lines: list[str] = [
+        f"# AI Frontier Pulse Candidates — {payload['date']} ({payload['weekday']})",
+        "",
+        f"- Generated at: `{payload['fetched_at']}`",
+        f"- Sources OK: `{payload['summary']['sources_ok']}/{payload['summary']['sources_total']}`",
+        "- Only **unpublished** items from **primary official** sources are listed below. Use `raw_sources.json` only to double-check a verbatim excerpt.",
+        "",
+    ]
+
+    primary_feeds = [
+        x for x in payload.get("vendor_feed_items", [])
+        if x.get("primary") and not x.get("already_published")
+    ][:15]
+    lines.append(f"## Primary Vendor Feeds ({len(primary_feeds)})")
+    if not primary_feeds:
+        lines.append("- (none)")
+    for x in primary_feeds:
+        pub = str(x.get("published_at", ""))[:16]
+        summ = short_text(x.get("summary"), 160)
+        lines.append(f"- **[{x.get('vendor')}]** `{pub}` | {x.get('title')} | {x.get('url')}")
+        if summ:
+            lines.append(f"  - {summ}")
+
+    releases = [
+        x for x in payload.get("github_releases", [])
+        if not x.get("already_published")
+    ][:15]
+    lines.append("")
+    lines.append(f"## Official GitHub Releases ({len(releases)})")
+    if not releases:
+        lines.append("- (none)")
+    for x in releases:
+        pub = str(x.get("published_at", ""))[:10]
+        exc = short_text(x.get("body_excerpt"), 180)
+        lines.append(f"- **[{x.get('vendor')}]** `{pub}` | `{x.get('repo')}` `{x.get('tag_name')}` | {x.get('url')}")
+        if exc:
+            lines.append(f"  - {exc}")
+
+    org_repos = [
+        x for x in payload.get("github_org_repos", [])
+        if not x.get("already_published")
+    ][:10]
+    lines.append("")
+    lines.append(f"## Official Org Repos ({len(org_repos)})")
+    if not org_repos:
+        lines.append("- (none)")
+    for x in org_repos:
+        pushed = str(x.get("pushed_at", ""))[:10]
+        desc = short_text(x.get("description"), 150)
+        lines.append(f"- **[{x.get('vendor')}]** `{x.get('full_name')}` ({x.get('stars')}*, {x.get('language')}, {x.get('license')}, pushed `{pushed}`) | {x.get('url')}")
+        if desc:
+            lines.append(f"  - {desc}")
+
+    hf_papers = [
+        x for x in payload.get("hf_daily_papers", [])
+        if not x.get("already_published")
+    ][:12]
+    lines.append("")
+    lines.append(f"## HF Daily Papers ({len(hf_papers)})")
+    if not hf_papers:
+        lines.append("- (none)")
+    for x in hf_papers:
+        authors = ", ".join(x.get("authors", [])[:4])
+        repo_part = f" | code: {x['github_repo']}" if x.get("github_repo") else ""
+        summ = short_text(x.get("ai_summary") or x.get("summary"), 200)
+        lines.append(f"- `{x.get('arxiv_id')}` ({x.get('upvotes')} up) | **{x.get('title')}** | {x.get('paper_url')}{repo_part}")
+        if authors:
+            lines.append(f"  - Authors: {authors}")
+        if summ:
+            lines.append(f"  - {summ}")
+
+    arxiv_items = [
+        x for x in payload.get("arxiv_recent", [])
+        if not x.get("already_published")
+    ][:10]
+    lines.append("")
+    lines.append(f"## arXiv Recent ({len(arxiv_items)})")
+    if not arxiv_items:
+        lines.append("- (none)")
+    for x in arxiv_items:
+        cats = ",".join(x.get("categories", [])[:3])
+        summ = short_text(x.get("summary"), 160)
+        lines.append(f"- `{x.get('arxiv_id')}` [{cats}] | **{x.get('title')}** | {x.get('paper_url')}")
+        if summ:
+            lines.append(f"  - {summ}")
+
+    trending = [
+        x for x in payload.get("github_trending_candidates", [])
+        if not x.get("already_published")
+    ][:15]
+    lines.append("")
+    lines.append(f"## GitHub Trending AI Candidates ({len(trending)})")
+    if not trending:
+        lines.append("- (none)")
+    for x in trending:
+        pushed = str(x.get("pushed_at", ""))[:10]
+        desc = short_text(x.get("description"), 150)
+        lines.append(f"- `{x.get('full_name')}` ({x.get('stars')}*, {x.get('language')}, {x.get('license')}, pushed `{pushed}`) | {x.get('url')}")
+        if desc:
+            lines.append(f"  - {desc}")
+
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch primary AI intelligence sources.")
     parser.add_argument("--date", default=shanghai_today(), help="Target issue date (YYYY-MM-DD, default Asia/Shanghai today)")
@@ -487,7 +599,16 @@ def main() -> int:
         "arxiv_recent": arxiv_recent,
     }
 
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    raw_json_text = json.dumps(payload, ensure_ascii=False, indent=2)
+    out_path.write_text(raw_json_text, encoding="utf-8")
+
+    candidates_path = out_path.parent / "candidates.md"
+    candidates_md = build_candidates_markdown(payload)
+    candidates_path.write_text(candidates_md, encoding="utf-8")
+
+    raw_bytes = len(raw_json_text.encode("utf-8"))
+    md_bytes = len(candidates_md.encode("utf-8"))
+    ratio = (1.0 - (md_bytes / raw_bytes)) * 100.0 if raw_bytes else 0.0
 
     print(f"[fetch_sources] Date: {args.date} ({payload['weekday']}) | GitHub Auth: {bool(token)}")
     print(f"[fetch_sources] Sources OK: {ok_sources}/{total_sources}")
@@ -499,7 +620,8 @@ def main() -> int:
     for rep in fetch_report:
         if rep.get("error"):
             print(f"  WARN [{rep['id']}]: {rep['error']}")
-    print(f"[fetch_sources] Saved -> {out_path}")
+    print(f"[fetch_sources] Saved raw -> {out_path} ({raw_bytes / 1024:.1f} KB)")
+    print(f"[fetch_sources] Saved digest -> {candidates_path} ({md_bytes / 1024:.1f} KB, -{ratio:.1f}% size)")
 
     # Fail only if virtually all sources failed
     core_total = len(vendor_feed_items) + len(github_releases) + len(hf_daily_papers) + len(arxiv_recent)

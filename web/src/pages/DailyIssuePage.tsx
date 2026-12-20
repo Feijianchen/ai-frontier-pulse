@@ -1,5 +1,8 @@
 import {
+  Archive,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Code2,
   Compass,
@@ -17,6 +20,7 @@ interface DailyIssuePageProps {
   issues: IssueSummary[];
   selectedDate: string | null;
   onSelectDate: (date: string) => void;
+  onOpenArchive: () => void;
   loading: boolean;
   isRead: (id: string) => boolean;
   isBookmarked: (id: string) => boolean;
@@ -31,6 +35,7 @@ export function DailyIssuePage({
   issues,
   selectedDate,
   onSelectDate,
+  onOpenArchive,
   loading,
   isRead,
   isBookmarked,
@@ -64,6 +69,10 @@ export function DailyIssuePage({
   };
 
   const ver = issue.verification;
+  // issues are sorted newest -> oldest
+  const currentIdx = issues.findIndex((s) => s.date === (selectedDate || issue.date));
+  const newerIssue = currentIdx > 0 ? issues[currentIdx - 1] : null;
+  const olderIssue = currentIdx >= 0 && currentIdx < issues.length - 1 ? issues[currentIdx + 1] : null;
 
   return (
     <div className="space-y-10">
@@ -83,12 +92,21 @@ export function DailyIssuePage({
             </span>
           </div>
 
-          {issues.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              disabled={!olderIssue}
+              onClick={() => olderIssue && onSelectDate(olderIssue.date)}
+              title={olderIssue ? `上一期：${olderIssue.date}` : '已是创刊号'}
+              className="inline-flex h-8 items-center gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-medium text-[var(--fg-muted)] hover:border-indigo-400 hover:text-[var(--fg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">上一期</span>
+            </button>
             <select
               value={selectedDate || issue.date}
               onChange={(e) => onSelectDate(e.target.value)}
               aria-label="选择期数日期"
-              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg)] focus:border-indigo-500 focus:outline-none"
+              className="h-8 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-mono font-medium text-[var(--fg)] focus:border-indigo-500 focus:outline-none"
             >
               {issues.map((s) => (
                 <option key={s.date} value={s.date}>
@@ -96,7 +114,23 @@ export function DailyIssuePage({
                 </option>
               ))}
             </select>
-          )}
+            <button
+              disabled={!newerIssue}
+              onClick={() => newerIssue && onSelectDate(newerIssue.date)}
+              title={newerIssue ? `下一期：${newerIssue.date}` : '已是最新一期'}
+              className="inline-flex h-8 items-center gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-medium text-[var(--fg-muted)] hover:border-indigo-400 hover:text-[var(--fg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <span className="hidden sm:inline">下一期</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+            <button
+              onClick={onOpenArchive}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-indigo-200 bg-[var(--accent-soft)] px-2.5 text-xs font-semibold text-[var(--accent)] hover:border-indigo-400 cursor-pointer"
+            >
+              <Archive className="h-3.5 w-3.5" />
+              <span>历期归档 ({issues.length})</span>
+            </button>
+          </div>
         </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl leading-tight">
