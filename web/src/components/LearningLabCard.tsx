@@ -45,9 +45,21 @@ export function LearningLabCard({
       <div className="border-b border-[var(--border)] bg-gradient-to-r from-indigo-500/8 via-violet-500/6 to-transparent p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+            <span
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 text-xs font-semibold text-white ${
+                lab.type === 'hot_topic_lab'
+                  ? 'bg-violet-600'
+                  : lab.type === 'mini_project'
+                    ? 'bg-amber-600'
+                    : 'bg-indigo-600'
+              }`}
+            >
               <FlaskConical className="h-3.5 w-3.5" />
-              {lab.type === 'mini_project' ? '周末迷你项目' : '每日微实验'}
+              {lab.type === 'mini_project'
+                ? '周末迷你项目'
+                : lab.type === 'hot_topic_lab'
+                  ? '热点专题实验'
+                  : '核心路线微实验'}
             </span>
             <span className="rounded-md bg-[var(--surface)] border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--fg-muted)]">
               {lab.module_name}

@@ -390,7 +390,137 @@ def short_text(text: str | None, max_len: int = 180) -> str:
     return cleaned
 
 
+def compute_today_plan(
+    target_dt: dt.date,
+    prefs: dict[str, Any],
+    curriculum: dict[str, Any],
+    history_curr_ids: set[str],
+) -> dict[str, Any]:
+    """Deterministically compute today's paper & learning lab slot from weekday and history."""
+    cadence = prefs.get("cadence", {})
+    weekday = target_dt.strftime("%a")
+    papers_days = cadence.get("papers_days", ["Mon", "Wed", "Fri"])
+    is_paper_day = weekday in papers_days
+    blockbuster_min_upvotes = int(cadence.get("blockbuster_min_upvotes", 100))
+
+    if is_paper_day:
+        paper_policy: dict[str, Any] = {
+            "is_paper_day": True,
+            "required_min": int(cadence.get("min_papers_on_paper_day", 1)),
+            "max": min(2, int(cadence.get("max_papers", 3))),
+            "note": f"{weekday} is a scheduled paper day: include 1-2 standout papers.",
+        }
+    else:
+        paper_policy = {
+            "is_paper_day": False,
+            "default": 0,
+            "allow_blockbuster": bool(cadence.get("allow_blockbuster_papers", True)),
+            "blockbuster_min_upvotes": blockbuster_min_upvotes,
+            "note": (
+                f"{weekday} is NOT a paper day: default to papers=[]. "
+                f"Only add a paper if hf_upvotes >= {blockbuster_min_upvotes} "
+                "or is_official_tech_report=true, AND include blockbuster_reason."
+            ),
+        }
+
+    all_topics: list[dict[str, Any]] = []
+    for mod in curriculum.get("modules", []):
+        for t in mod.get("topics", []):
+            all_topics.append(t)
+
+    remaining_micro = [t for t in all_topics if t.get("type") == "micro_lab" and t["id"] not in history_curr_ids]
+    remaining_mini = [t for t in all_topics if t.get("type") == "mini_project" and t["id"] not in history_curr_ids]
+    completed_total = sum(1 for t in all_topics if t["id"] in history_curr_ids)
+
+    learning_schedule = cadence.get("learning_schedule", {})
+    scheduled_slot = learning_schedule.get(weekday, "curriculum_micro_lab")
+    date_str = target_dt.isoformat()
+
+    learning_plan: dict[str, Any]
+    if scheduled_slot == "curriculum_micro_lab":
+        if remaining_micro:
+            topic = remaining_micro[0]
+            learning_plan = {
+                "scheduled_slot": scheduled_slot,
+                "mode": "curriculum_micro_lab",
+                "expected_type": "micro_lab",
+                "assigned_topic": {
+                    "id": topic["id"],
+                    "module_name": topic.get("module_name", ""),
+                    "title": topic.get("title", ""),
+                    "difficulty": topic.get("difficulty", "入门"),
+                    "prerequisites": topic.get("prerequisites", []),
+                    "learning_objectives": topic.get("learning_objectives", []),
+                },
+                "expected_id_prefix": None,
+                "fallback_reason": None,
+            }
+        else:
+            learning_plan = {
+                "scheduled_slot": scheduled_slot,
+                "mode": "hot_topic_lab",
+                "expected_type": "hot_topic_lab",
+                "assigned_topic": None,
+                "expected_id_prefix": f"hot-{date_str}-",
+                "fallback_reason": "all_curriculum_micro_labs_completed",
+            }
+    elif scheduled_slot == "curriculum_mini_project":
+        if remaining_mini:
+            topic = remaining_mini[0]
+            learning_plan = {
+                "scheduled_slot": scheduled_slot,
+                "mode": "curriculum_mini_project",
+                "expected_type": "mini_project",
+                "assigned_topic": {
+                    "id": topic["id"],
+                    "module_name": topic.get("module_name", ""),
+                    "title": topic.get("title", ""),
+                    "difficulty": topic.get("difficulty", "进阶"),
+                    "prerequisites": topic.get("prerequisites", []),
+                    "learning_objectives": topic.get("learning_objectives", []),
+                },
+                "expected_id_prefix": None,
+                "fallback_reason": None,
+            }
+        else:
+            learning_plan = {
+                "scheduled_slot": scheduled_slot,
+                "mode": "hot_topic_lab",
+                "expected_type": "hot_topic_lab",
+                "assigned_topic": None,
+                "expected_id_prefix": f"hot-{date_str}-",
+                "fallback_reason": "all_curriculum_mini_projects_completed",
+            }
+    else:
+        learning_plan = {
+            "scheduled_slot": scheduled_slot,
+            "mode": "hot_topic_lab",
+            "expected_type": "hot_topic_lab",
+            "assigned_topic": None,
+            "expected_id_prefix": f"hot-{date_str}-",
+            "fallback_reason": None,
+        }
+
+    return {
+        "date": date_str,
+        "weekday": weekday,
+        "paper_policy": paper_policy,
+        "learning_plan": learning_plan,
+        "curriculum_progress": {
+            "completed": completed_total,
+            "total": len(all_topics),
+            "remaining_micro_labs": len(remaining_micro),
+            "remaining_mini_projects": len(remaining_mini),
+        },
+    }
+
+
 def build_candidates_markdown(payload: dict[str, Any]) -> str:
+    plan = payload.get("today_plan") or {}
+    pp = plan.get("paper_policy") or {}
+    lp = plan.get("learning_plan") or {}
+    cp = plan.get("curriculum_progress") or {}
+
     lines: list[str] = [
         f"# AI Frontier Pulse Candidates — {payload['date']} ({payload['weekday']})",
         "",
@@ -398,7 +528,32 @@ def build_candidates_markdown(payload: dict[str, Any]) -> str:
         f"- Sources OK: `{payload['summary']['sources_ok']}/{payload['summary']['sources_total']}`",
         "- Only **unpublished** items from **primary official** sources are listed below. Use `raw_sources.json` only to double-check a verbatim excerpt.",
         "",
+        "## Today's Deterministic Plan (MUST FOLLOW)",
+        f"- **Papers**: {pp.get('note', 'See preferences.json')}",
     ]
+
+    if lp.get("assigned_topic"):
+        t = lp["assigned_topic"]
+        lines.append(
+            f"- **Learning Lab (`{lp.get('mode')}`)**: MUST use `curriculum_id: \"{t['id']}\"` "
+            f"and `type: \"{lp.get('expected_type')}\"` — **{t['title']}** ({t['module_name']}, {t['difficulty']})"
+        )
+        if t.get("learning_objectives"):
+            lines.append(f"  - Objectives: {'; '.join(t['learning_objectives'])}")
+    else:
+        fb = f" (fallback: `{lp['fallback_reason']}`)" if lp.get("fallback_reason") else ""
+        lines.append(
+            f"- **Learning Lab (`hot_topic_lab`)**: MUST use `type: \"hot_topic_lab\"` and "
+            f"`curriculum_id` starting with `\"{lp.get('expected_id_prefix', '')}\"`{fb}. "
+            "Build a fresh runnable Python lab tied to today's top vendor news or paper!"
+        )
+    if cp:
+        lines.append(
+            f"- **Curriculum Progress**: `{cp.get('completed', 0)}/{cp.get('total', 0)}` completed "
+            f"(remaining micro_labs: `{cp.get('remaining_micro_labs', 0)}`, "
+            f"mini_projects: `{cp.get('remaining_mini_projects', 0)}`)"
+        )
+    lines.append("")
 
     primary_feeds = [
         x for x in payload.get("vendor_feed_items", [])
@@ -502,6 +657,8 @@ def main() -> int:
     args = parser.parse_args()
 
     sources = json.loads((CONFIG_DIR / "sources.json").read_text(encoding="utf-8"))
+    prefs = json.loads((CONFIG_DIR / "preferences.json").read_text(encoding="utf-8"))
+    curriculum = json.loads((CONFIG_DIR / "curriculum.json").read_text(encoding="utf-8"))
     history = load_history()
     token = get_github_token()
 
@@ -510,6 +667,8 @@ def main() -> int:
     except ValueError:
         print(f"ERROR: invalid --date format: {args.date} (expected YYYY-MM-DD)", file=sys.stderr)
         return 2
+
+    today_plan = compute_today_plan(target_dt, prefs, curriculum, history["curriculum_ids"])
 
     cutoff_date = (target_dt - dt.timedelta(days=14)).isoformat()
 
@@ -575,11 +734,12 @@ def main() -> int:
     total_sources = len(fetch_report)
 
     payload = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "date": args.date,
         "weekday": target_dt.strftime("%a"),
         "fetched_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "github_authenticated": bool(token),
+        "today_plan": today_plan,
         "summary": {
             "sources_ok": ok_sources,
             "sources_total": total_sources,
@@ -620,6 +780,9 @@ def main() -> int:
     for rep in fetch_report:
         if rep.get("error"):
             print(f"  WARN [{rep['id']}]: {rep['error']}")
+    lp = today_plan["learning_plan"]
+    lab_desc = f"{lp['mode']} -> {lp['assigned_topic']['id']}" if lp.get("assigned_topic") else f"{lp['mode']} ({lp.get('expected_id_prefix')}*)"
+    print(f"[fetch_sources] Plan: paper_day={today_plan['paper_policy']['is_paper_day']} | lab={lab_desc}")
     print(f"[fetch_sources] Saved raw -> {out_path} ({raw_bytes / 1024:.1f} KB)")
     print(f"[fetch_sources] Saved digest -> {candidates_path} ({md_bytes / 1024:.1f} KB, -{ratio:.1f}% size)")
 

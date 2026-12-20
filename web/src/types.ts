@@ -30,6 +30,8 @@ export interface PaperItem {
   paper_url: string;
   hf_url?: string;
   code_url?: string | null;
+  blockbuster_reason?: string;
+  is_official_tech_report?: boolean;
   issue_date?: string;
   issue_number?: number;
 }
@@ -127,6 +129,7 @@ export interface SiteIndex {
     papers: number;
     github_projects: number;
     labs_published: number;
+    hot_labs_published?: number;
     curriculum_topics: number;
   };
   issues: IssueSummary[];
@@ -182,11 +185,27 @@ export interface CurriculumModule {
   topics: CurriculumTopic[];
 }
 
+export interface HotLabItem {
+  id: string;
+  curriculum_id: string;
+  module_name: string;
+  title: string;
+  type: string;
+  difficulty: string;
+  summary: string;
+  concepts?: string[];
+  issue_date: string;
+  issue_number: number;
+  code_verified: boolean;
+}
+
 export interface LearningIndex {
   updated_at: string;
   published_count: number;
   total_topics: number;
+  hot_labs_count?: number;
   modules: CurriculumModule[];
+  hot_labs?: HotLabItem[];
 }
 
 export interface SavedBookmark {

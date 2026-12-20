@@ -47,6 +47,12 @@ def main() -> int:
     papers_flat: list[dict[str, Any]] = []
     repos_flat: list[dict[str, Any]] = []
     published_labs: dict[str, dict[str, Any]] = {}
+    hot_labs: list[dict[str, Any]] = []
+
+    curriculum_ids_set: set[str] = set()
+    for mod in curriculum.get("modules", []):
+        for t in mod.get("topics", []):
+            curriculum_ids_set.add(t["id"])
 
     history_urls: dict[str, str] = {}
     history_arxiv: dict[str, str] = {}
@@ -109,7 +115,7 @@ def main() -> int:
         if lab and lab.get("curriculum_id"):
             cid = str(lab["curriculum_id"])
             history_curr.setdefault(cid, date)
-            published_labs[cid] = {
+            lab_entry = {
                 "issue_date": date,
                 "issue_number": num,
                 "title": lab.get("title", ""),
@@ -118,6 +124,16 @@ def main() -> int:
                 "code_verified": bool(lab.get("code_verified", False)),
                 "summary": lab.get("summary", ""),
             }
+            if cid in curriculum_ids_set:
+                published_labs[cid] = lab_entry
+            else:
+                hot_labs.append({
+                    "id": lab.get("id", cid),
+                    "curriculum_id": cid,
+                    "module_name": lab.get("module_name", "热点专题实验"),
+                    "concepts": lab.get("concepts", []),
+                    **lab_entry,
+                })
 
     # Build enriched curriculum map
     modules_out: list[dict[str, Any]] = []
@@ -156,6 +172,7 @@ def main() -> int:
             "papers": len(papers_flat),
             "github_projects": len(repos_flat),
             "labs_published": published_topics,
+            "hot_labs_published": len(hot_labs),
             "curriculum_topics": total_topics,
         },
         "issues": issue_summaries,
@@ -187,7 +204,9 @@ def main() -> int:
         "updated_at": now_iso,
         "published_count": published_topics,
         "total_topics": total_topics,
+        "hot_labs_count": len(hot_labs),
         "modules": modules_out,
+        "hot_labs": hot_labs,
     })
 
     write_json(DATA_DIR / "history.json", {
@@ -201,7 +220,7 @@ def main() -> int:
     print(
         f"[rebuild_indexes] Rebuilt 6 index files from {len(issues)} issue(s): "
         f"vendors={len(vendors_flat)} papers={len(papers_flat)} repos={len(repos_flat)} "
-        f"labs={published_topics}/{total_topics}"
+        f"labs={published_topics}/{total_topics} hot_labs={len(hot_labs)}"
     )
     return 0
 

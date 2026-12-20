@@ -31,16 +31,18 @@ Read:
 - `data/history.json` (if present — do NOT repeat any published `source_url`, `arxiv_id`, `github_repo`, or `curriculum_id`)
 - `data/index.json` (to determine the next `issue_number`, i.e., `max + 1`, or `1` if empty)
 
-### 3. Select Content (Golden 15-Minute Budget)
+### 3. Follow `today_plan` Strictly (Golden 15-Minute Budget)
+**Do NOT improvise weekday cadence or curriculum order.** Always follow the `Today's Deterministic Plan (MUST FOLLOW)` section at the top of `candidates.md` (`raw_sources.json["today_plan"]`):
 - **`vendor_news` (0–4 items)**: Pick only genuinely meaningful model releases, API/SDK changes, pricing/policy updates, or major AI infra releases from `vendor_feed_items` (where `primary: true`), `github_releases`, and `github_org_repos`. Include exact release dates (`YYYY-MM-DD`).
-- **`papers` (0–3 items)**:
-  - On `Mon`, `Wed`, `Fri`: include 1–2 standout papers from `hf_daily_papers` (preferred, higher signal) or `arxiv_recent`.
-  - On `Tue`, `Thu`, `Sat`, `Sun`: set `[]` unless there is a truly blockbuster breakthrough paper.
+- **`papers` (0–3 items, enforced by `verify_issue.py`)**:
+  - When `today_plan.paper_policy.is_paper_day == true` (`Mon`, `Wed`, `Fri`): include 1–2 standout papers from `hf_daily_papers` (preferred) or `arxiv_recent`.
+  - When `today_plan.paper_policy.is_paper_day == false` (`Tue`, `Thu`, `Sat`, `Sun`): default to `[]`. Only include a paper if `hf_upvotes >= 100` (or `is_official_tech_report: true`) **AND** fill in `blockbuster_reason`.
   - Each paper MUST include `core_intuition`, `prerequisites`, `why_it_matters`, `difficulty`, `domain`, and exact `arxiv_id` + `paper_url`.
 - **`github_projects` (0–2 items)**: Pick active, educational, or genuinely interesting AI repos from `github_trending_candidates` or `github_org_repos`. Highlight concrete `study_points` (what files/modules to read).
-- **`learning_lab` (1 item daily)**: Pick the **next unpublished topic** in order from `config/curriculum.json` (avoiding `history.json.curriculum_ids`).
-  - Weekdays (`Mon`–`Fri`): `micro_lab` with clear math/engineering intuition and a **30–80 line zero-dependency Python 3 standard-library snippet** that prints informative output.
-  - Weekends (`Sat`–`Sun`): `mini_project` with a structured 1–2h build blueprint (`extension_tasks`) plus a runnable pure-Python verification/core demo snippet.
+- **`learning_lab` (1 item daily, dual-track & enforced by `verify_issue.py`)**:
+  - `Mon` / `Tue` / `Thu` / `Fri` (`curriculum_micro_lab`): use the exact `assigned_topic.id` and `type: "micro_lab"` from `today_plan.learning_plan`. Write clear math/engineering intuition + a 30–80 line zero-dependency Python 3 snippet.
+  - `Sat` (`curriculum_mini_project`): use the exact `assigned_topic.id` and `type: "mini_project"` from `today_plan.learning_plan`. Write a structured 1–2h build blueprint (`extension_tasks`) + runnable pure-Python verification demo snippet.
+  - `Wed` / `Sun` (or whenever all 32 curriculum topics are completed -> `hot_topic_lab`): use `type: "hot_topic_lab"` and `curriculum_id: "hot-<DATE>-<short-slug>"`. Build a fresh runnable Python lab unpacking today's top vendor release or paper!
 
 ### 4. Draft `data/issues/<DATE>.json`
 Follow the exact schema of existing issues in `data/issues/`. Initially set `"fact_check_passed": false` until Step 5 completes.

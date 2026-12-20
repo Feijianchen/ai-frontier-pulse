@@ -68,8 +68,11 @@ export function ArchiveSearchPage({
     repos?.items.forEach((r) => {
       if (r.issue_date) set.add(r.issue_date.slice(0, 7));
     });
+    learning?.hot_labs?.forEach((h) => {
+      if (h.issue_date) set.add(h.issue_date.slice(0, 7));
+    });
     return Array.from(set).filter((m) => /^\d{4}-\d{2}$/.test(m)).sort().reverse();
-  }, [issues, vendors, papers, repos]);
+  }, [issues, vendors, papers, repos, learning]);
 
   const allDomains = useMemo(() => {
     const set = new Set<string>();
@@ -80,7 +83,28 @@ export function ArchiveSearchPage({
 
   const allLabTopics: CurriculumTopic[] = useMemo(() => {
     if (!learning) return [];
-    return learning.modules.flatMap((m) => m.topics);
+    const core = learning.modules.flatMap((m) => m.topics);
+    const hot: CurriculumTopic[] = (learning.hot_labs || []).map((hl) => ({
+      id: hl.curriculum_id,
+      module_id: 'hot',
+      module_name: hl.module_name || '热点专题实验',
+      title: hl.title,
+      type: hl.type || 'hot_topic_lab',
+      difficulty: hl.difficulty || '进阶',
+      prerequisites: [],
+      learning_objectives: hl.concepts || [],
+      published: true,
+      published_info: {
+        issue_date: hl.issue_date,
+        issue_number: hl.issue_number,
+        title: hl.title,
+        type: hl.type,
+        difficulty: hl.difficulty,
+        code_verified: hl.code_verified,
+        summary: hl.summary,
+      },
+    }));
+    return [...hot, ...core];
   }, [learning]);
 
   const publishedLabCount = useMemo(

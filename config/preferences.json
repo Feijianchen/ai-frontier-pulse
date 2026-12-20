@@ -8,6 +8,7 @@
   "cadence": {
     "papers_days": ["Mon", "Wed", "Fri"],
     "allow_blockbuster_papers": true,
+    "blockbuster_min_upvotes": 100,
     "min_vendor_news": 0,
     "max_vendor_news": 4,
     "min_papers_on_paper_day": 1,
@@ -16,6 +17,16 @@
     "max_github_projects": 2,
     "learning_lab_daily": true,
     "weekend_mini_project": true,
+    "learning_schedule": {
+      "Mon": "curriculum_micro_lab",
+      "Tue": "curriculum_micro_lab",
+      "Wed": "hot_topic_lab",
+      "Thu": "curriculum_micro_lab",
+      "Fri": "curriculum_micro_lab",
+      "Sat": "curriculum_mini_project",
+      "Sun": "hot_topic_lab"
+    },
+    "post_curriculum_fallback": "hot_topic_lab",
     "target_reading_time_min": 15
   },
   "focus_domains": [

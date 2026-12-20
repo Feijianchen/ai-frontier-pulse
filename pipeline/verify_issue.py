@@ -267,6 +267,7 @@ def main() -> int:
     warnings: list[str] = []
     checks_summary: dict[str, Any] = {
         "schema": False,
+        "cadence_passed": False,
         "urls_checked": 0,
         "urls_passed": 0,
         "github_checked": 0,
@@ -325,6 +326,79 @@ def main() -> int:
         schema_ok = False
 
     checks_summary["schema"] = schema_ok
+
+    # 1b. Deterministic Weekly Cadence Gate (Launch Issue #1 exempt)
+    cadence_ok = True
+    edition_type = str(issue.get("edition_type", "daily"))
+    if edition_type != "weekend_launch" and re.match(r"^\d{4}-\d{2}-\d{2}$", issue_date):
+        cadence_cfg = prefs_cfg.get("cadence", {})
+        papers_days = cadence_cfg.get("papers_days", ["Mon", "Wed", "Fri"])
+        blockbuster_min_upvotes = int(cadence_cfg.get("blockbuster_min_upvotes", 100))
+        learning_schedule = cadence_cfg.get("learning_schedule", {})
+        weekday = dt.date.fromisoformat(issue_date).strftime("%a")
+
+        # Paper cadence check
+        if weekday not in papers_days and len(papers) > 0:
+            for i, p in enumerate(papers):
+                reason = str(p.get("blockbuster_reason") or "").strip()
+                upvotes = int(p.get("hf_upvotes") or 0)
+                is_tech_report = bool(p.get("is_official_tech_report", False))
+                if not reason or (upvotes < blockbuster_min_upvotes and not is_tech_report):
+                    errors.append(
+                        f"[cadence] papers[{i}] not allowed on non-paper day ({weekday}): "
+                        f"requires blockbuster_reason AND (hf_upvotes >= {blockbuster_min_upvotes} "
+                        f"or is_official_tech_report=true); got upvotes={upvotes}, reason={'yes' if reason else 'missing'}"
+                    )
+                    cadence_ok = False
+
+        # Learning lab slot check (dual-track)
+        curriculum_cfg = json.loads((CONFIG_DIR / "curriculum.json").read_text(encoding="utf-8"))
+        topic_by_id: dict[str, dict[str, Any]] = {}
+        all_topics: list[dict[str, Any]] = []
+        for mod in curriculum_cfg.get("modules", []):
+            for t in mod.get("topics", []):
+                topic_by_id[t["id"]] = t
+                all_topics.append(t)
+
+        history_curr_excl: set[str] = set()
+        history_path = DATA_DIR / "history.json"
+        if history_path.exists() and not args.skip_dedup:
+            hist_data = json.loads(history_path.read_text(encoding="utf-8"))
+            for cid_key, pub_date in hist_data.get("curriculum_ids", {}).items():
+                if pub_date != issue_date:
+                    history_curr_excl.add(cid_key)
+
+        remaining_micro = [t for t in all_topics if t.get("type") == "micro_lab" and t["id"] not in history_curr_excl]
+        remaining_mini = [t for t in all_topics if t.get("type") == "mini_project" and t["id"] not in history_curr_excl]
+        expected_slot = learning_schedule.get(weekday, "curriculum_micro_lab")
+        lab_cid = str(learning_lab.get("curriculum_id") or "").strip()
+        lab_type = str(learning_lab.get("type") or "").strip()
+
+        if expected_slot == "curriculum_micro_lab" and remaining_micro:
+            if lab_cid not in topic_by_id or topic_by_id[lab_cid].get("type") != "micro_lab" or lab_type != "micro_lab":
+                errors.append(
+                    f"[cadence] {weekday} requires a curriculum micro_lab (e.g. '{remaining_micro[0]['id']}'), "
+                    f"got curriculum_id='{lab_cid}', type='{lab_type}'"
+                )
+                cadence_ok = False
+        elif expected_slot == "curriculum_mini_project" and remaining_mini:
+            if lab_cid not in topic_by_id or topic_by_id[lab_cid].get("type") != "mini_project" or lab_type != "mini_project":
+                errors.append(
+                    f"[cadence] {weekday} requires a curriculum mini_project (e.g. '{remaining_mini[0]['id']}'), "
+                    f"got curriculum_id='{lab_cid}', type='{lab_type}'"
+                )
+                cadence_ok = False
+        else:
+            expected_prefix = f"hot-{issue_date}-"
+            if not lab_cid.startswith(expected_prefix) or lab_type != "hot_topic_lab":
+                errors.append(
+                    f"[cadence] {weekday} (slot={expected_slot}) requires a hot_topic_lab with "
+                    f"curriculum_id starting with '{expected_prefix}' and type='hot_topic_lab'; "
+                    f"got curriculum_id='{lab_cid}', type='{lab_type}'"
+                )
+                cadence_ok = False
+
+    checks_summary["cadence_passed"] = cadence_ok
 
     # Helper to verify any URL with bot-protected official fallback
     def validate_url(url: str, label: str, enforce_primary: bool = False) -> None:

@@ -4,7 +4,7 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-20T11:19:09Z",
+  "updated_at": "2026-12-20T11:42:40Z",
   "latest_date": "2026-12-20",
   "totals": {
     "issues": 1,
@@ -12,6 +12,7 @@
     "papers": 2,
     "github_projects": 2,
     "labs_published": 1,
+    "hot_labs_published": 0,
     "curriculum_topics": 32
   },
   "issues": [
