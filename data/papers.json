@@ -1,9 +1,8 @@
 {
-  "updated_at": "2026-12-20T11:42:40Z",
-  "count": 2,
+  "updated_at": "2026-12-20T11:50:04Z",
+  "count": 1,
   "domains": [
-    "AI Agents & Tool Use",
-    "Multimodal & Vision"
+    "AI Agents & Tool Use"
   ],
   "items": [
     {
@@ -33,35 +32,6 @@
       "paper_url": "https://arxiv.org/abs/2612.28817",
       "hf_url": "https://huggingface.co/papers/2612.28817",
       "code_url": "https://github.com/Tulirous/ARC-AGI-3D",
-      "issue_date": "2026-12-20",
-      "issue_number": 1
-    },
-    {
-      "id": "paper-2612-26210",
-      "arxiv_id": "2612.26210",
-      "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
-      "authors": [
-        "Yiming Zhang",
-        "Yixiang Hu",
-        "Peijun Dong",
-        "Shaofeng Zhang",
-        "Yuan Liu",
-        "Hongjie Zhang"
-      ],
-      "published_at": "2026-12-16",
-      "domain": "Multimodal & Vision",
-      "difficulty": "入门",
-      "reproducibility": "免训练框架 + 官方开源代码",
-      "hf_upvotes": 21,
-      "core_intuition": "直接把整段视频塞进 VLM 会消耗海量 Token，且大量帧对空间问题没有帮助。SceneCompiler 提出一种免训练（training-free）思路：按问题只挑选少量关键帧，将相关物体与周边环境“编译”成一个简化可执行的 3D 场景，再从能暴露目标空间关系的视角重新渲染后交给 VLM（论文在 GPT、Gemini、Qwen 骨干上均进行了验证）。",
-      "prerequisites": [
-        "视觉语言模型 (VLM) 输入 Token 成本",
-        "基础 3D 视角与投影直觉"
-      ],
-      "why_it_matters": "非常适合本科生借鉴的“系统级巧思”：不一定要从头训练大模型，通过改变信息表征（从冗余视频帧转为按需 3D 场景），就能显著提升推理效率并降低 Token 成本。",
-      "paper_url": "https://arxiv.org/abs/2612.26210",
-      "hf_url": "https://huggingface.co/papers/2612.26210",
-      "code_url": "https://github.com/Visionary-Laboratory/SceneCompiler",
       "issue_date": "2026-12-20",
       "issue_number": 1
     }

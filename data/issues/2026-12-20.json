@@ -2,7 +2,7 @@
   "issue_number": 1,
   "date": "2026-12-20",
   "title": "创刊号：全双工实时多模态、MCP Skills GA 与从零手写注意力机制",
-  "summary": "本期聚焦 12 月 18–19 日四大一手更新：OpenAI 发布支持全双工视频的 GPT-Live-1.2，Anthropic 将 MCP Server Skills 推进至 GA，Google GenAI Python SDK 与 Ollama 同步迭代；论文精选 HF Daily Papers 榜首具身基准 ARC-AGI-3D 与免训练空间推理框架 SceneCompiler；开源推荐 Graphify 与 Qwen Code；学习实验从模块 1 出发，用纯 Python 验证 Scaled Dot-Product Attention 的数值稳定性。",
+  "summary": "本期聚焦 12 月 18–19 日四大一手更新：OpenAI 发布支持全双工视频的 GPT-Live-1.2，Anthropic 将 MCP Server Skills 推进至 GA，Google GenAI Python SDK 与 Ollama 同步迭代；2 天精读论文精选 HF Daily Papers 榜首具身基准 ARC-AGI-3D；开源推荐 Graphify 与 Qwen Code；学习实验从模块 1 出发，用纯 Python 验证 Scaled Dot-Product Attention 的数值稳定性。",
   "edition_type": "weekend_launch",
   "reading_time_min": 15,
   "vendor_news": [
@@ -103,33 +103,6 @@
       "paper_url": "https://arxiv.org/abs/2612.28817",
       "hf_url": "https://huggingface.co/papers/2612.28817",
       "code_url": "https://github.com/Tulirous/ARC-AGI-3D"
-    },
-    {
-      "id": "paper-2612-26210",
-      "arxiv_id": "2612.26210",
-      "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
-      "authors": [
-        "Yiming Zhang",
-        "Yixiang Hu",
-        "Peijun Dong",
-        "Shaofeng Zhang",
-        "Yuan Liu",
-        "Hongjie Zhang"
-      ],
-      "published_at": "2026-12-16",
-      "domain": "Multimodal & Vision",
-      "difficulty": "入门",
-      "reproducibility": "免训练框架 + 官方开源代码",
-      "hf_upvotes": 21,
-      "core_intuition": "直接把整段视频塞进 VLM 会消耗海量 Token，且大量帧对空间问题没有帮助。SceneCompiler 提出一种免训练（training-free）思路：按问题只挑选少量关键帧，将相关物体与周边环境“编译”成一个简化可执行的 3D 场景，再从能暴露目标空间关系的视角重新渲染后交给 VLM（论文在 GPT、Gemini、Qwen 骨干上均进行了验证）。",
-      "prerequisites": [
-        "视觉语言模型 (VLM) 输入 Token 成本",
-        "基础 3D 视角与投影直觉"
-      ],
-      "why_it_matters": "非常适合本科生借鉴的“系统级巧思”：不一定要从头训练大模型，通过改变信息表征（从冗余视频帧转为按需 3D 场景），就能显著提升推理效率并降低 Token 成本。",
-      "paper_url": "https://arxiv.org/abs/2612.26210",
-      "hf_url": "https://huggingface.co/papers/2612.26210",
-      "code_url": "https://github.com/Visionary-Laboratory/SceneCompiler"
     }
   ],
   "github_projects": [
@@ -138,7 +111,7 @@
       "full_name": "Graphify-Labs/graphify",
       "name": "graphify",
       "repo_url": "https://github.com/Graphify-Labs/graphify",
-      "stars": 162990,
+      "stars": 162999,
       "forks": 15770,
       "language": "Python",
       "license": "Apache-2.0",
@@ -161,7 +134,7 @@
       "forks": 3667,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-20T11:14:50Z",
+      "pushed_at": "2026-12-20T11:48:33Z",
       "domain": "AI Agents & Tool Use",
       "summary": "QwenLM 开源的跨终端 AI Coding Agent，覆盖终端、IDE、桌面端、浏览器与对话界面，原生支持 MCP、Subagents（子智能体）、Skills、SDK 以及多模型切换（OpenAI / Anthropic / Gemini / Qwen）。",
       "why_interesting": "想真正搞懂“现代 Coding Agent 内部是怎么写的”，读一个仍在高频迭代（当日仍有提交）且支持多模型与完整 MCP/Subagent 体系的开源项目，比看几十篇概念文章管用得多。",
@@ -204,12 +177,12 @@
   },
   "verification": {
     "fact_check_passed": true,
-    "fact_check_notes": "All 4 vendor_news items match verbatim entries in pipeline/.cache/2026-12-20/raw_sources.json (OpenAI RSS GPT-Live-1.2 dated 2026-12-18, Anthropic claude-code v2.1.353 dated 2026-12-18, googleapis/python-genai v3.12.0 dated 2026-12-18, ollama/ollama v0.40.25 dated 2026-12-19). No secondary aggregator domains used. Both papers (2612.28817 ARC-AGI-3D, 2612.26210 SceneCompiler) match HF Daily Papers metadata verbatim without extrapolating unstated metrics. Both GitHub repos (Graphify-Labs/graphify, QwenLM/qwen-code) match live search/org snapshots. Learning lab Python snippet uses stdlib only (math, random).",
-    "verified_at": "2026-12-20T11:19:09Z",
-    "url_checks_passed": 10,
-    "url_checks_total": 10,
+    "fact_check_notes": "All 4 vendor_news items match verbatim entries in pipeline/.cache/2026-12-20/raw_sources.json (OpenAI RSS GPT-Live-1.2 dated 2026-12-18, Anthropic claude-code v2.1.353 dated 2026-12-18, googleapis/python-genai v3.12.0 dated 2026-12-18, ollama/ollama v0.40.25 dated 2026-12-19). No secondary aggregator domains used. Single 2-day spotlight paper (2612.28817 ARC-AGI-3D) matches HF Daily Papers metadata verbatim without extrapolating unstated metrics. Both GitHub repos (Graphify-Labs/graphify, QwenLM/qwen-code) match live search/org snapshots. Learning lab Python snippet uses stdlib only (math, random).",
+    "verified_at": "2026-12-20T11:50:04Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
     "github_verified_count": 2,
-    "papers_verified_count": 2,
+    "papers_verified_count": 1,
     "code_verified": true,
     "verifier_version": "1.0.0"
   }

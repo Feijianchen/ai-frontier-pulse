@@ -332,22 +332,60 @@ def main() -> int:
     edition_type = str(issue.get("edition_type", "daily"))
     if edition_type != "weekend_launch" and re.match(r"^\d{4}-\d{2}-\d{2}$", issue_date):
         cadence_cfg = prefs_cfg.get("cadence", {})
-        papers_days = cadence_cfg.get("papers_days", ["Mon", "Wed", "Fri"])
+        interval_days = int(cadence_cfg.get("paper_interval_days", 2))
+        papers_per_release = int(cadence_cfg.get("papers_per_release", 1))
         blockbuster_min_upvotes = int(cadence_cfg.get("blockbuster_min_upvotes", 100))
         learning_schedule = cadence_cfg.get("learning_schedule", {})
-        weekday = dt.date.fromisoformat(issue_date).strftime("%a")
+        issue_dt = dt.date.fromisoformat(issue_date)
+        weekday = issue_dt.strftime("%a")
 
-        # Paper cadence check
-        if weekday not in papers_days and len(papers) > 0:
+        # 2-day paper cycle cadence check (strictly 1 paper stays 2 days)
+        latest_paper_date: str | None = None
+        papers_idx_path = DATA_DIR / "papers.json"
+        if papers_idx_path.exists():
+            try:
+                p_items = json.loads(papers_idx_path.read_text(encoding="utf-8")).get("items", [])
+                prior_dates = sorted(
+                    [str(p.get("issue_date", "")) for p in p_items if str(p.get("issue_date", "")) and str(p.get("issue_date", "")) < issue_date],
+                    reverse=True,
+                )
+                if prior_dates:
+                    latest_paper_date = prior_dates[0]
+            except Exception:
+                latest_paper_date = None
+
+        is_paper_day = (
+            latest_paper_date is None
+            or (issue_dt - dt.date.fromisoformat(latest_paper_date)).days >= interval_days
+        )
+
+        def is_valid_blockbuster(paper_obj: dict[str, Any]) -> tuple[bool, str]:
+            reason = str(paper_obj.get("blockbuster_reason") or "").strip()
+            upvotes = int(paper_obj.get("hf_upvotes") or 0)
+            is_tech_report = bool(paper_obj.get("is_official_tech_report", False))
+            if not reason or (upvotes < blockbuster_min_upvotes and not is_tech_report):
+                return False, f"upvotes={upvotes}, reason={'yes' if reason else 'missing'}"
+            return True, "ok"
+
+        if is_paper_day:
+            if len(papers) > papers_per_release:
+                for i in range(papers_per_release, len(papers)):
+                    ok_bb, detail = is_valid_blockbuster(papers[i])
+                    if not ok_bb:
+                        errors.append(
+                            f"[cadence] papers[{i}] exceeds {papers_per_release} paper per {interval_days}-day cycle: "
+                            f"extra papers require blockbuster_reason AND (hf_upvotes >= {blockbuster_min_upvotes} "
+                            f"or is_official_tech_report=true); got {detail}"
+                        )
+                        cadence_ok = False
+        elif len(papers) > 0:
             for i, p in enumerate(papers):
-                reason = str(p.get("blockbuster_reason") or "").strip()
-                upvotes = int(p.get("hf_upvotes") or 0)
-                is_tech_report = bool(p.get("is_official_tech_report", False))
-                if not reason or (upvotes < blockbuster_min_upvotes and not is_tech_report):
+                ok_bb, detail = is_valid_blockbuster(p)
+                if not ok_bb:
                     errors.append(
-                        f"[cadence] papers[{i}] not allowed on non-paper day ({weekday}): "
-                        f"requires blockbuster_reason AND (hf_upvotes >= {blockbuster_min_upvotes} "
-                        f"or is_official_tech_report=true); got upvotes={upvotes}, reason={'yes' if reason else 'missing'}"
+                        f"[cadence] papers[{i}] not allowed on paper stay day (active paper published {latest_paper_date}, "
+                        f"interval={interval_days}d): requires blockbuster_reason AND (hf_upvotes >= {blockbuster_min_upvotes} "
+                        f"or is_official_tech_report=true); got {detail}"
                     )
                     cadence_ok = False
 

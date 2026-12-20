@@ -1,17 +1,17 @@
 import {
   Activity,
-  Bookmark,
-  BookOpen,
+  Archive,
   Code2,
   Compass,
+  FileText,
+  GitBranch,
   Github,
   Moon,
-  Newspaper,
   Search,
   Sun,
 } from 'lucide-react';
 
-export type RouteKey = 'daily' | 'vendors' | 'archive' | 'lab' | 'saved';
+export type RouteKey = 'vendors' | 'papers' | 'repos' | 'lab' | 'archive';
 
 interface NavbarProps {
   route: RouteKey;
@@ -23,12 +23,12 @@ interface NavbarProps {
   onQuickSearch: () => void;
 }
 
-const NAV_ITEMS: { key: RouteKey; label: string; icon: typeof Newspaper }[] = [
-  { key: 'daily', label: '今日速递', icon: Newspaper },
-  { key: 'vendors', label: '厂商雷达', icon: Compass },
-  { key: 'archive', label: '归档检索', icon: BookOpen },
-  { key: 'lab', label: '学习路线', icon: Code2 },
-  { key: 'saved', label: '收藏笔记', icon: Bookmark },
+const NAV_ITEMS: { key: RouteKey; label: string; icon: typeof Compass }[] = [
+  { key: 'vendors', label: '厂商动态', icon: Compass },
+  { key: 'papers', label: '论文精读', icon: FileText },
+  { key: 'repos', label: 'GitHub 开源', icon: GitBranch },
+  { key: 'lab', label: '学习实验室', icon: Code2 },
+  { key: 'archive', label: '归档与收藏', icon: Archive },
 ];
 
 export function Navbar({
@@ -44,7 +44,7 @@ export function Navbar({
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <button
-          onClick={() => onNavigate('daily')}
+          onClick={() => onNavigate('vendors')}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-500/30">
@@ -55,7 +55,7 @@ export function Navbar({
               AI Frontier Pulse
             </div>
             <div className="hidden text-[11px] text-[var(--fg-subtle)] sm:block">
-              前沿脉搏 · 零幻觉情报台
+              前沿脉搏 · 分栏沉浸阅读
             </div>
           </div>
         </button>
@@ -75,7 +75,7 @@ export function Navbar({
               >
                 <Icon className="h-4 w-4" />
                 <span>{label}</span>
-                {key === 'saved' && bookmarkCount > 0 && (
+                {key === 'archive' && bookmarkCount > 0 && (
                   <span className="ml-0.5 rounded-full bg-indigo-600 px-1.5 py-0.2 text-[10px] font-semibold text-white">
                     {bookmarkCount}
                   </span>
@@ -113,7 +113,7 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile bottom tab strip inside header */}
+      {/* Mobile tab strip */}
       <nav
         className="flex items-center justify-between gap-1 overflow-x-auto border-t border-[var(--border)] px-2 py-1.5 md:hidden"
         aria-label="Mobile navigation"
@@ -132,7 +132,7 @@ export function Navbar({
             >
               <Icon className="h-3.5 w-3.5" />
               <span>{label}</span>
-              {key === 'saved' && bookmarkCount > 0 && (
+              {key === 'archive' && bookmarkCount > 0 && (
                 <span className="rounded-full bg-indigo-600 px-1 text-[10px] text-white">
                   {bookmarkCount}
                 </span>

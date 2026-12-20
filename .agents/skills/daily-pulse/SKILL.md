@@ -34,9 +34,9 @@ Read:
 ### 3. Follow `today_plan` Strictly (Golden 15-Minute Budget)
 **Do NOT improvise weekday cadence or curriculum order.** Always follow the `Today's Deterministic Plan (MUST FOLLOW)` section at the top of `candidates.md` (`raw_sources.json["today_plan"]`):
 - **`vendor_news` (0–4 items)**: Pick only genuinely meaningful model releases, API/SDK changes, pricing/policy updates, or major AI infra releases from `vendor_feed_items` (where `primary: true`), `github_releases`, and `github_org_repos`. Include exact release dates (`YYYY-MM-DD`).
-- **`papers` (0–3 items, enforced by `verify_issue.py`)**:
-  - When `today_plan.paper_policy.is_paper_day == true` (`Mon`, `Wed`, `Fri`): include 1–2 standout papers from `hf_daily_papers` (preferred) or `arxiv_recent`.
-  - When `today_plan.paper_policy.is_paper_day == false` (`Tue`, `Thu`, `Sat`, `Sun`): default to `[]`. Only include a paper if `hf_upvotes >= 100` (or `is_official_tech_report: true`) **AND** fill in `blockbuster_reason`.
+- **`papers` (1 paper stays 2 days, enforced by `verify_issue.py`)**:
+  - When `today_plan.paper_policy.is_paper_day == true` (Day 1/2 of a new 2-day cycle): select **strictly 1** standout paper from `hf_daily_papers` (preferred) or `arxiv_recent`.
+  - When `today_plan.paper_policy.is_paper_day == false` (Day 2/2 stay day): set `papers: []` so the dashboard keeps featuring the active paper. Only add a paper if `hf_upvotes >= 100` (or `is_official_tech_report: true`) **AND** fill in `blockbuster_reason`.
   - Each paper MUST include `core_intuition`, `prerequisites`, `why_it_matters`, `difficulty`, `domain`, and exact `arxiv_id` + `paper_url`.
 - **`github_projects` (0–2 items)**: Pick active, educational, or genuinely interesting AI repos from `github_trending_candidates` or `github_org_repos`. Highlight concrete `study_points` (what files/modules to read).
 - **`learning_lab` (1 item daily, dual-track & enforced by `verify_issue.py`)**:

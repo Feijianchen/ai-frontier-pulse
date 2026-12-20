@@ -10,18 +10,21 @@ import type {
 } from './types';
 import { useTheme, useUserState } from './hooks/useLocalState';
 import { Navbar, type RouteKey } from './components/Navbar';
-import { DailyIssuePage } from './pages/DailyIssuePage';
-import { VendorRadarPage } from './pages/VendorRadarPage';
-import { ArchiveSearchPage, type ArchiveTab } from './pages/ArchiveSearchPage';
+import { IssueContextBar } from './components/IssueContextBar';
+import { VendorsColumnPage } from './pages/VendorsColumnPage';
+import { PapersColumnPage } from './pages/PapersColumnPage';
+import { ReposColumnPage } from './pages/ReposColumnPage';
 import { LearningLabPage } from './pages/LearningLabPage';
-import { SavedNotesPage } from './pages/SavedNotesPage';
+import { ArchiveSavedPage, type ArchiveHubTab } from './pages/ArchiveSavedPage';
 
-function parseHashRoute(): RouteKey {
+function parseHashRoute(): { route: RouteKey; hubTab: ArchiveHubTab } {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-  if (hash === 'vendors' || hash === 'archive' || hash === 'lab' || hash === 'saved') {
-    return hash;
-  }
-  return 'daily';
+  if (hash === 'papers') return { route: 'papers', hubTab: 'archive' };
+  if (hash === 'repos') return { route: 'repos', hubTab: 'archive' };
+  if (hash === 'lab') return { route: 'lab', hubTab: 'archive' };
+  if (hash === 'saved') return { route: 'archive', hubTab: 'saved' };
+  if (hash === 'archive') return { route: 'archive', hubTab: 'archive' };
+  return { route: 'vendors', hubTab: 'archive' };
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -34,8 +37,9 @@ export function App() {
   const { dark, toggleTheme } = useTheme();
   const user = useUserState();
 
-  const [route, setRoute] = useState<RouteKey>(parseHashRoute);
-  const [archiveTab, setArchiveTab] = useState<ArchiveTab>('all');
+  const initial = parseHashRoute();
+  const [route, setRoute] = useState<RouteKey>(initial.route);
+  const [archiveHubTab, setArchiveHubTab] = useState<ArchiveHubTab>(initial.hubTab);
   const [siteIndex, setSiteIndex] = useState<SiteIndex | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [issue, setIssue] = useState<IssueData | null>(null);
@@ -48,12 +52,16 @@ export function App() {
 
   const navigate = useCallback((next: RouteKey) => {
     setRoute(next);
-    window.location.hash = next === 'daily' ? '#/' : `#/${next}`;
+    window.location.hash = next === 'vendors' ? '#/' : `#/${next}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
-    const onHash = () => setRoute(parseHashRoute());
+    const onHash = () => {
+      const parsed = parseHashRoute();
+      setRoute(parsed.route);
+      setArchiveHubTab(parsed.hubTab);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -112,95 +120,108 @@ export function App() {
   }, [selectedDate]);
 
   const handleOpenIssueDate = useCallback(
-    (date: string, sectionId?: string) => {
+    (date: string, targetRoute: RouteKey = 'vendors') => {
       setSelectedDate(date);
-      navigate('daily');
-      if (sectionId) {
-        setTimeout(() => {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 250);
-      }
+      navigate(targetRoute);
     },
     [navigate],
   );
-
-  const handleOpenArchiveIssues = useCallback(() => {
-    setArchiveTab('issues');
-    navigate('archive');
-  }, [navigate]);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar
         route={route}
-        onNavigate={navigate}
+        onNavigate={(r) => {
+          if (r === 'archive') setArchiveHubTab('archive');
+          navigate(r);
+        }}
         dark={dark}
         onToggleTheme={toggleTheme}
         bookmarkCount={user.state.bookmarks.length}
         repoUrl={siteIndex?.repo_url || 'https://github.com/Feijianchen/ai-frontier-pulse'}
         onQuickSearch={() => {
-          setArchiveTab('all');
+          setArchiveHubTab('archive');
           navigate('archive');
         }}
       />
+
+      {route !== 'archive' && siteIndex && (
+        <IssueContextBar
+          issues={siteIndex.issues}
+          selectedDate={selectedDate}
+          onSelectDate={setSelectedDate}
+          onOpenArchive={() => {
+            setArchiveHubTab('archive');
+            navigate('archive');
+          }}
+        />
+      )}
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {error ? (
           <div className="card border-rose-300 bg-rose-50/70 p-6 text-sm text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-300">
             加载数据失败：{error}
           </div>
-        ) : route === 'daily' ? (
-          <DailyIssuePage
+        ) : route === 'vendors' ? (
+          <VendorsColumnPage
             issue={issue}
-            issues={siteIndex?.issues || []}
-            selectedDate={selectedDate}
-            onSelectDate={setSelectedDate}
-            onOpenArchive={handleOpenArchiveIssues}
+            vendors={vendors}
             loading={loading}
             isRead={user.isRead}
             isBookmarked={user.isBookmarked}
-            isLabDone={user.isLabDone}
             onToggleRead={user.toggleRead}
             onToggleBookmark={user.toggleBookmark}
-            onToggleLabDone={user.toggleLabComplete}
           />
-        ) : route === 'vendors' ? (
-          <VendorRadarPage
-            data={vendors}
+        ) : route === 'papers' ? (
+          <PapersColumnPage
+            issue={issue}
+            selectedDate={selectedDate}
+            papers={papers}
+            loading={loading}
             isRead={user.isRead}
             isBookmarked={user.isBookmarked}
             onToggleRead={user.toggleRead}
             onToggleBookmark={user.toggleBookmark}
           />
-        ) : route === 'archive' ? (
-          <ArchiveSearchPage
-            key={archiveTab}
+        ) : route === 'repos' ? (
+          <ReposColumnPage
+            issue={issue}
+            repos={repos}
+            loading={loading}
+            isRead={user.isRead}
+            isBookmarked={user.isBookmarked}
+            onToggleRead={user.toggleRead}
+            onToggleBookmark={user.toggleBookmark}
+          />
+        ) : route === 'lab' ? (
+          <LearningLabPage
+            issue={issue}
+            loading={loading}
+            data={learning}
+            completedLabs={user.state.completedLabs}
+            isBookmarked={user.isBookmarked}
+            onToggleBookmark={user.toggleBookmark}
+            onToggleLabDone={user.toggleLabComplete}
+            onOpenIssueDate={(d) => handleOpenIssueDate(d, 'lab')}
+          />
+        ) : (
+          <ArchiveSavedPage
+            key={archiveHubTab}
+            initialHubTab={archiveHubTab}
             issues={siteIndex?.issues || []}
             vendors={vendors}
             papers={papers}
             repos={repos}
             learning={learning}
-            initialTab={archiveTab}
+            userState={user.state}
             isRead={user.isRead}
             isBookmarked={user.isBookmarked}
             onToggleRead={user.toggleRead}
             onToggleBookmark={user.toggleBookmark}
-            onOpenIssueDate={handleOpenIssueDate}
-          />
-        ) : route === 'lab' ? (
-          <LearningLabPage
-            data={learning}
-            completedLabs={user.state.completedLabs}
-            onToggleLabDone={user.toggleLabComplete}
-            onOpenIssueDate={handleOpenIssueDate}
-          />
-        ) : (
-          <SavedNotesPage
-            userState={user.state}
-            onRemoveBookmark={user.toggleBookmark}
             onSetNote={user.setNote}
             onExport={user.exportState}
             onImport={user.importState}
+            onOpenIssueDate={handleOpenIssueDate}
           />
         )}
       </main>
@@ -210,7 +231,7 @@ export function App() {
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <span>
-              AI Frontier Pulse · 由 Antigravity + Gemini 驱动 · 严格一手信源与 Fail-Closed 硬校验
+              AI Frontier Pulse · 分栏式零幻觉情报台 · 每 2 天 1 篇精读论文
             </span>
           </div>
           <div className="flex items-center gap-3">

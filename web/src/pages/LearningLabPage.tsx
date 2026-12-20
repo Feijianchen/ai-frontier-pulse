@@ -1,17 +1,26 @@
 import { Check, CheckCircle2, Code2, FlaskConical, Lock, Sparkles } from 'lucide-react';
-import type { LearningIndex } from '../types';
+import type { IssueData, LearningIndex, SavedBookmark } from '../types';
+import { LearningLabCard } from '../components/LearningLabCard';
 import { difficultyStyle } from '../lib/format';
 
 interface LearningLabPageProps {
+  issue: IssueData | null;
+  loading: boolean;
   data: LearningIndex | null;
   completedLabs: string[];
+  isBookmarked: (id: string) => boolean;
+  onToggleBookmark: (b: Omit<SavedBookmark, 'saved_at'>) => void;
   onToggleLabDone: (cid: string) => void;
   onOpenIssueDate: (date: string) => void;
 }
 
 export function LearningLabPage({
+  issue,
+  loading,
   data,
   completedLabs,
+  isBookmarked,
+  onToggleBookmark,
   onToggleLabDone,
   onOpenIssueDate,
 }: LearningLabPageProps) {
@@ -35,13 +44,34 @@ export function LearningLabPage({
             <Code2 className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight">AI 专业大三成长路线图</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">AI 学习实验室</h1>
             <p className="text-sm text-[var(--fg-subtle)]">
               双轨制排期：一/二/四/五 核心微实验 · 周六 迷你项目 · 周三/周日 热点专题实验（32 讲完成后自动无限扩展）
             </p>
           </div>
         </div>
       </div>
+
+      {/* Current Issue Interactive Lab */}
+      <section className="space-y-3">
+        <h2 className="text-base font-bold tracking-tight">
+          本期可运行微实验 / 迷你项目
+        </h2>
+        {loading ? (
+          <div className="h-64 animate-pulse rounded-2xl bg-[var(--surface-subtle)]" />
+        ) : issue?.learning_lab ? (
+          <LearningLabCard
+            lab={issue.learning_lab}
+            issueDate={issue.date}
+            done={completedLabs.includes(issue.learning_lab.curriculum_id)}
+            bookmarked={isBookmarked(issue.learning_lab.id)}
+            onToggleDone={onToggleLabDone}
+            onToggleBookmark={onToggleBookmark}
+          />
+        ) : (
+          <div className="card p-6 text-sm text-[var(--fg-muted)]">本期暂无学习实验内容。</div>
+        )}
+      </section>
 
       {/* Progress Summary */}
       <div className="card p-5 grid gap-5 sm:grid-cols-3">

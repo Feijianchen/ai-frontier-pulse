@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T11:42:40Z",
+  "updated_at": "2026-12-20T11:50:04Z",
   "count": 2,
   "domains": [
     "AI Agents & Tool Use",
@@ -11,7 +11,7 @@
       "full_name": "Graphify-Labs/graphify",
       "name": "graphify",
       "repo_url": "https://github.com/Graphify-Labs/graphify",
-      "stars": 162990,
+      "stars": 162999,
       "forks": 15770,
       "language": "Python",
       "license": "Apache-2.0",
@@ -36,7 +36,7 @@
       "forks": 3667,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-20T11:14:50Z",
+      "pushed_at": "2026-12-20T11:48:33Z",
       "domain": "AI Agents & Tool Use",
       "summary": "QwenLM 开源的跨终端 AI Coding Agent，覆盖终端、IDE、桌面端、浏览器与对话界面，原生支持 MCP、Subagents（子智能体）、Skills、SDK 以及多模型切换（OpenAI / Anthropic / Gemini / Qwen）。",
       "why_interesting": "想真正搞懂“现代 Coding Agent 内部是怎么写的”，读一个仍在高频迭代（当日仍有提交）且支持多模型与完整 MCP/Subagent 体系的开源项目，比看几十篇概念文章管用得多。",

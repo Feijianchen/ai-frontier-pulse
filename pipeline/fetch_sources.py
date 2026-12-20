@@ -390,36 +390,86 @@ def short_text(text: str | None, max_len: int = 180) -> str:
     return cleaned
 
 
+def find_latest_paper_before(target_date_str: str) -> dict[str, Any] | None:
+    """Find the most recently published paper strictly before target_date_str."""
+    papers_path = DATA_DIR / "papers.json"
+    if not papers_path.exists():
+        return None
+    try:
+        raw = json.loads(papers_path.read_text(encoding="utf-8"))
+        items = raw.get("items", [])
+        candidates = [
+            p for p in items
+            if str(p.get("issue_date", "")) and str(p.get("issue_date", "")) < target_date_str
+        ]
+        if not candidates:
+            return None
+        candidates.sort(key=lambda p: str(p.get("issue_date", "")), reverse=True)
+        top = candidates[0]
+        return {
+            "issue_date": str(top.get("issue_date", "")),
+            "arxiv_id": top.get("arxiv_id"),
+            "title": str(top.get("title", "")),
+        }
+    except Exception:
+        return None
+
+
 def compute_today_plan(
     target_dt: dt.date,
     prefs: dict[str, Any],
     curriculum: dict[str, Any],
     history_curr_ids: set[str],
+    latest_paper: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Deterministically compute today's paper & learning lab slot from weekday and history."""
+    """Deterministically compute today's 2-day paper cycle & learning lab slot."""
     cadence = prefs.get("cadence", {})
     weekday = target_dt.strftime("%a")
-    papers_days = cadence.get("papers_days", ["Mon", "Wed", "Fri"])
-    is_paper_day = weekday in papers_days
+    interval_days = int(cadence.get("paper_interval_days", 2))
+    papers_per_release = int(cadence.get("papers_per_release", 1))
     blockbuster_min_upvotes = int(cadence.get("blockbuster_min_upvotes", 100))
+
+    days_since_last: int | None = None
+    if latest_paper and latest_paper.get("issue_date"):
+        try:
+            last_dt = dt.date.fromisoformat(str(latest_paper["issue_date"]))
+            days_since_last = (target_dt - last_dt).days
+        except ValueError:
+            days_since_last = None
+
+    is_paper_day = days_since_last is None or days_since_last >= interval_days
 
     if is_paper_day:
         paper_policy: dict[str, Any] = {
             "is_paper_day": True,
-            "required_min": int(cadence.get("min_papers_on_paper_day", 1)),
-            "max": min(2, int(cadence.get("max_papers", 3))),
-            "note": f"{weekday} is a scheduled paper day: include 1-2 standout papers.",
+            "required_min": 1,
+            "max": papers_per_release,
+            "interval_days": interval_days,
+            "stay_day": 1,
+            "stay_total": interval_days,
+            "active_paper": None,
+            "note": (
+                f"New {interval_days}-day paper cycle (Day 1/{interval_days}): "
+                f"select strictly {papers_per_release} standout paper."
+            ),
         }
     else:
+        stay_day = (days_since_last or 0) + 1
+        active_title = (latest_paper or {}).get("title", "")
+        active_date = (latest_paper or {}).get("issue_date", "")
         paper_policy = {
             "is_paper_day": False,
             "default": 0,
+            "interval_days": interval_days,
+            "stay_day": stay_day,
+            "stay_total": interval_days,
+            "active_paper": latest_paper,
             "allow_blockbuster": bool(cadence.get("allow_blockbuster_papers", True)),
             "blockbuster_min_upvotes": blockbuster_min_upvotes,
             "note": (
-                f"{weekday} is NOT a paper day: default to papers=[]. "
-                f"Only add a paper if hf_upvotes >= {blockbuster_min_upvotes} "
-                "or is_official_tech_report=true, AND include blockbuster_reason."
+                f"Paper stay day (Day {stay_day}/{interval_days}): UI continues featuring "
+                f"'{active_title}' ({active_date}). Set papers=[] unless a true blockbuster "
+                f"(hf_upvotes >= {blockbuster_min_upvotes} or is_official_tech_report=true + blockbuster_reason)."
             ),
         }
 
@@ -668,7 +718,8 @@ def main() -> int:
         print(f"ERROR: invalid --date format: {args.date} (expected YYYY-MM-DD)", file=sys.stderr)
         return 2
 
-    today_plan = compute_today_plan(target_dt, prefs, curriculum, history["curriculum_ids"])
+    latest_paper = find_latest_paper_before(args.date)
+    today_plan = compute_today_plan(target_dt, prefs, curriculum, history["curriculum_ids"], latest_paper)
 
     cutoff_date = (target_dt - dt.timedelta(days=14)).isoformat()
 
