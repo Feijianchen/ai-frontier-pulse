@@ -1,0 +1,475 @@
+{
+  "version": "1.0.0",
+  "description": "8-module progressive AI undergraduate curriculum (32 topics) powering Daily Learning Labs and Weekend Mini-Projects.",
+  "modules": [
+    {
+      "id": "m1",
+      "name": "Transformer & Attention 底层原理",
+      "summary": "从零理解现代大模型的骨干结构：注意力机制、多头投影、位置编码与 KV-Cache 显存账本。",
+      "topics": [
+        {
+          "id": "m1-attention",
+          "module_id": "m1",
+          "module_name": "Transformer & Attention 底层原理",
+          "title": "手写 Scaled Dot-Product Attention 与数值稳定性剖析",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["矩阵乘法", "Softmax", "方差基础"],
+          "learning_objectives": [
+            "理解为什么要除以 sqrt(d_k) 防止 Softmax 梯度消失",
+            "掌握 Causal Mask（因果掩码）的矩阵实现",
+            "用纯 Python 跑通数值稳定的 Attention 并打印权重分布"
+          ]
+        },
+        {
+          "id": "m1-mha",
+          "module_id": "m1",
+          "module_name": "Transformer & Attention 底层原理",
+          "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["Scaled Dot-Product Attention"],
+          "learning_objectives": [
+            "理解多头如何在不同子空间捕捉语义关系",
+            "计算 MHA / MQA / GQA 的 KV 参数量与显存压缩比"
+          ]
+        },
+        {
+          "id": "m1-rope",
+          "module_id": "m1",
+          "module_name": "Transformer & Attention 底层原理",
+          "title": "RoPE 旋转位置编码的几何直觉与相对位置性质",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["二维旋转矩阵", "内积性质"],
+          "learning_objectives": [
+            "验证 RoPE 旋转后的 Q·K 点积仅依赖相对位置 m-n",
+            "理解上下文外推（NTK / YaRN）调整基频的基本思路"
+          ]
+        },
+        {
+          "id": "m1-kvcache",
+          "module_id": "m1",
+          "module_name": "Transformer & Attention 底层原理",
+          "title": "KV-Cache 推理加速与显存占用计算器",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["自回归解码", "FP16/BF16 字节数"],
+          "learning_objectives": [
+            "区分 Prefill 与 Decode 两个阶段的计算瓶颈",
+            "编写纯 Python 估算器对比有/无 KV-Cache 的 FLOPs 与显存占用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "name": "分词、采样与生成解码",
+      "summary": "剖析文本如何变成 Token、模型概率分布如何采样出文字，以及加速与结构化输出技巧。",
+      "topics": [
+        {
+          "id": "m2-bpe",
+          "module_id": "m2",
+          "module_name": "分词、采样与生成解码",
+          "title": "从零手写 Byte Pair Encoding (BPE) 分词器",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["Python 字典与字符串", "频率统计"],
+          "learning_objectives": [
+            "理解子词切分如何平衡词表大小与 OOV 问题",
+            "实现 BPE 训练合并表与 encode/decode 全流程"
+          ]
+        },
+        {
+          "id": "m2-sampling",
+          "module_id": "m2",
+          "module_name": "分词、采样与生成解码",
+          "title": "Temperature、Top-k 与 Top-p 采样分布实验",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["概率分布", "Logits"],
+          "learning_objectives": [
+            "定量观察温度系数如何改变概率分布的熵",
+            "理解 Nucleus Sampling (Top-p) 动态截断长尾噪声的原理"
+          ]
+        },
+        {
+          "id": "m2-speculative",
+          "module_id": "m2",
+          "module_name": "分词、采样与生成解码",
+          "title": "Speculative Decoding（投机采样）无损加速模拟",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["条件概率", "拒绝采样直觉"],
+          "learning_objectives": [
+            "理解草稿模型与目标模型如何做到严格无损分布一致",
+            "模拟不同接受率下的平均加速比"
+          ]
+        },
+        {
+          "id": "m2-structured",
+          "module_id": "m2",
+          "module_name": "分词、采样与生成解码",
+          "title": "Structured Output 约束解码与 JSON Schema 迷你引擎",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["有限状态机基础", "Logit Masking"],
+          "learning_objectives": [
+            "理解 Grammar/FSM 如何屏蔽非法 Token 的 logits",
+            "实现一个最小状态机约束生成器验证 JSON 语法合法性"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "name": "高效微调与后训练对齐",
+      "summary": "理解大模型如何从“续写机器”进化为“有用、可靠、会推理的助手”。",
+      "topics": [
+        {
+          "id": "m3-lora",
+          "module_id": "m3",
+          "module_name": "高效微调与后训练对齐",
+          "title": "LoRA 低秩适配原理与零依赖前向/参数量对比",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["矩阵秩与分解", "线性层"],
+          "learning_objectives": [
+            "理解 ΔW = BA 如何用极少参数微调大模型",
+            "验证合并权重 W + (alpha/r)BA 实现零推理额外开销"
+          ]
+        },
+        {
+          "id": "m3-dpo",
+          "module_id": "m3",
+          "module_name": "高效微调与后训练对齐",
+          "title": "DPO 偏好优化损失函数推导与数值实验",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["交叉熵/Logistic 损失", "KL 散度直觉"],
+          "learning_objectives": [
+            "理解 DPO 如何绕开独立 Reward Model 直接优化策略",
+            "实验 beta 参数对 chosen/rejected log-prob 间隔的影响"
+          ]
+        },
+        {
+          "id": "m3-grpo",
+          "module_id": "m3",
+          "module_name": "高效微调与后训练对齐",
+          "title": "GRPO / RLVR 推理强化学习直觉与组内归一化模拟",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["策略梯度基础", "均值与标准差"],
+          "learning_objectives": [
+            "理解为何 GRPO 可以省去 Critic 网络",
+            "模拟可验证奖励（RLVR）下的组内相对优势计算"
+          ]
+        },
+        {
+          "id": "m3-sft-data",
+          "module_id": "m3",
+          "module_name": "高效微调与后训练对齐",
+          "title": "SFT 数据清洗、去重与质量打分流水线迷你项目",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["MinHash/Jaccard 相似度", "JSONL 处理"],
+          "learning_objectives": [
+            "掌握指令微调数据中去重、长度过滤与格式校验策略",
+            "构建可复用的纯 Python 数据质检脚本"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "name": "RAG 与知识检索系统",
+      "summary": "让模型基于真实外部证据作答，系统掌握检索、重排、融合与评测闭环。",
+      "topics": [
+        {
+          "id": "m4-hybrid",
+          "module_id": "m4",
+          "module_name": "RAG 与知识检索系统",
+          "title": "BM25 + Dense 混合检索与 RRF 倒排秩融合",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["TF-IDF 直觉", "余弦相似度"],
+          "learning_objectives": [
+            "理解关键词精确匹配与向量语义检索的互补性",
+            "实现 BM25 与 RRF (Reciprocal Rank Fusion) 融合排序"
+          ]
+        },
+        {
+          "id": "m4-chunking",
+          "module_id": "m4",
+          "module_name": "RAG 与知识检索系统",
+          "title": "文档切块（Chunking）策略对比与重叠窗口实验",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["文本处理基础"],
+          "learning_objectives": [
+            "对比固定长度切块、语义段落切块与 Overlap 窗口对召回的影响",
+            "识别常见“上下文截断”失真案例"
+          ]
+        },
+        {
+          "id": "m4-eval",
+          "module_id": "m4",
+          "module_name": "RAG 与知识检索系统",
+          "title": "检索评测指标 Recall@K、MRR 与 NDCG 从零实现",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["排序与对数函数"],
+          "learning_objectives": [
+            "分清检索指标（Recall@K/MRR/NDCG）与生成忠实度指标的边界",
+            "编写小型评测器对比两组检索结果"
+          ]
+        },
+        {
+          "id": "m4-minirag",
+          "module_id": "m4",
+          "module_name": "RAG 与知识检索系统",
+          "title": "零依赖可观测迷你 RAG 搜索引擎项目",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["BM25", "Recall@K/MRR"],
+          "learning_objectives": [
+            "搭建支持切块、混合检索、引用溯源与离线评测的小型知识库引擎"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "name": "AI Agent 架构与工程",
+      "summary": "理解工具调用、记忆管理、规划与反射如何让大模型真正完成复杂多步任务。",
+      "topics": [
+        {
+          "id": "m5-react",
+          "module_id": "m5",
+          "module_name": "AI Agent 架构与工程",
+          "title": "最小 ReAct (Reason + Act) Agent 循环手写实现",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["函数调用", "状态循环"],
+          "learning_objectives": [
+            "拆解 Thought → Action → Observation → Final Answer 的执行骨架",
+            "添加步数上限与工具报错回填等工程防死循环机制"
+          ]
+        },
+        {
+          "id": "m5-mcp",
+          "module_id": "m5",
+          "module_name": "AI Agent 架构与工程",
+          "title": "Function Calling 与 MCP 协议消息格式剖析",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["JSON-RPC 基础", "JSON Schema"],
+          "learning_objectives": [
+            "理解工具发现、参数校验、调用与结果回传的标准契约",
+            "手写最小 JSON-RPC 工具分发器模拟 MCP Server"
+          ]
+        },
+        {
+          "id": "m5-memory",
+          "module_id": "m5",
+          "module_name": "AI Agent 架构与工程",
+          "title": "Agent 上下文预算管理与滑动窗口压缩策略",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["队列/栈结构", "Token 计数估算"],
+          "learning_objectives": [
+            "设计系统提示、短期工作记忆与历史摘要的三层预算分配",
+            "实现确定性裁剪逻辑避免关键事实丢失"
+          ]
+        },
+        {
+          "id": "m5-planner",
+          "module_id": "m5",
+          "module_name": "AI Agent 架构与工程",
+          "title": "带验证回路的多步任务规划器迷你项目",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["ReAct 循环", "DAG 拓扑排序"],
+          "learning_objectives": [
+            "构建支持依赖关系调度、失败重试与执行 Trace 审计的 Agent 核心"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "name": "多模态与生成模型基础",
+      "summary": "跨越纯文本边界，打通视觉、图文对齐与扩散生成的核心直觉。",
+      "topics": [
+        {
+          "id": "m6-clip",
+          "module_id": "m6",
+          "module_name": "多模态与生成模型基础",
+          "title": "CLIP 图文对比学习（InfoNCE Loss）手写验证",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["余弦相似度", "交叉熵损失"],
+          "learning_objectives": [
+            "理解对称图文相似度矩阵如何拉近正样本、推远负样本",
+            "用纯 Python 跑通 Mini-batch InfoNCE Loss 计算"
+          ]
+        },
+        {
+          "id": "m6-vit",
+          "module_id": "m6",
+          "module_name": "多模态与生成模型基础",
+          "title": "ViT Patch Embedding 图像分块与 Token 数量计算",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["张量形状变换", "Transformer 输入"],
+          "learning_objectives": [
+            "理解图像如何无卷积地切块映射为序列 Token",
+            "计算不同分辨率与 patch_size 下的序列长度与注意力成本"
+          ]
+        },
+        {
+          "id": "m6-diffusion",
+          "module_id": "m6",
+          "module_name": "多模态与生成模型基础",
+          "title": "Diffusion 正向加噪与 DDPM 噪声调度曲线模拟",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["高斯分布", "线性代数基础"],
+          "learning_objectives": [
+            "掌握 closed-form x_t = sqrt(alpha_bar)x_0 + sqrt(1-alpha_bar)eps",
+            "对比 linear 与 cosine 调度下的信噪比变化"
+          ]
+        },
+        {
+          "id": "m6-vlm",
+          "module_id": "m6",
+          "module_name": "多模态与生成模型基础",
+          "title": "VLM 视觉-语言对齐范式对比与多模态实验清单",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["CLIP", "ViT"],
+          "learning_objectives": [
+            "梳理 LLaVA Projector、Q-Former 与原生多模态架构的权衡",
+            "实现视觉 Token 预算估算与投影维度检查脚本"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "name": "推理系统与计算效率",
+      "summary": "理解模型上线后为何快、为何省，掌握量化、分块计算、调度与评测基准。",
+      "topics": [
+        {
+          "id": "m7-quant",
+          "module_id": "m7",
+          "module_name": "推理系统与计算效率",
+          "title": "INT8 / INT4 对称与非对称量化误差实测",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["浮点数范围", "MSE 误差"],
+          "learning_objectives": [
+            "手写 Per-tensor 与 Per-channel 量化/反量化",
+            "直观验证异常值（Outlier）为何导致量化精度骤降"
+          ]
+        },
+        {
+          "id": "m7-flash",
+          "module_id": "m7",
+          "module_name": "推理系统与计算效率",
+          "title": "FlashAttention 分块 Online Softmax 核心算法模拟",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["Softmax", "数值最大值技巧"],
+          "learning_objectives": [
+            "理解 Online Softmax 如何在不存完整 N×N 矩阵的情况下精确算完 Attention",
+            "验证分块输出与全量标准 Softmax 误差趋近 0"
+          ]
+        },
+        {
+          "id": "m7-batching",
+          "module_id": "m7",
+          "module_name": "推理系统与计算效率",
+          "title": "Static Batching vs Continuous Batching 吞吐量模拟器",
+          "type": "micro_lab",
+          "difficulty": "进阶",
+          "prerequisites": ["队列调度", "GPU 利用率直觉"],
+          "learning_objectives": [
+            "定量复现长短不一请求下 Static Batching 的气泡浪费",
+            "比较两者的吞吐量（tok/s）与首字延迟（TTFT）"
+          ]
+        },
+        {
+          "id": "m7-bench",
+          "module_id": "m7",
+          "module_name": "推理系统与计算效率",
+          "title": "LLM 评测基准设计与数据污染检测迷你项目",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["n-gram 重合率", "置信区间"],
+          "learning_objectives": [
+            "实现 n-gram Contamination 检查器与 Pass@k 无偏估计器"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "name": "科研基本功与工程实战",
+      "summary": "帮大三学生把每日信息转化为可复现实验、开源贡献与高含金量简历项目。",
+      "topics": [
+        {
+          "id": "m8-reading",
+          "module_id": "m8",
+          "module_name": "科研基本功与工程实战",
+          "title": "三遍法高效精读 AI 顶会论文 + 笔记模板生成器",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["无特殊前置"],
+          "learning_objectives": [
+            "掌握 5 分钟判断一篇论文值不值得深读的方法",
+            "用脚本自动生成结构化论文阅读卡片"
+          ]
+        },
+        {
+          "id": "m8-ablation",
+          "module_id": "m8",
+          "module_name": "科研基本功与工程实战",
+          "title": "可复现实验设计：随机种子、方差与消融对比",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["均值/标准差", "假设检验直觉"],
+          "learning_objectives": [
+            "学会区分“真实涨点”与“单次运气波动”",
+            "用 Bootstrap 重采样脚本验证两组实验差异显著性"
+          ]
+        },
+        {
+          "id": "m8-eval-kit",
+          "module_id": "m8",
+          "module_name": "科研基本功与工程实战",
+          "title": "最小可复用模型评测框架迷你项目",
+          "type": "mini_project",
+          "difficulty": "进阶",
+          "prerequisites": ["JSONL", "Bootstrap 置信区间"],
+          "learning_objectives": [
+            "搭建支持用例加载、规则打分、回归对比与 Markdown 报告的评测脚本"
+          ]
+        },
+        {
+          "id": "m8-portfolio",
+          "module_id": "m8",
+          "module_name": "科研基本功与工程实战",
+          "title": "如何把日常小项目打磨成高质量 GitHub 开源与简历亮点",
+          "type": "micro_lab",
+          "difficulty": "入门",
+          "prerequisites": ["Git 基础"],
+          "learning_objectives": [
+            "学会用量化指标、清晰 README 与可运行 Demo 呈现工程能力",
+            "梳理参与知名开源仓库 First Issue 的实用路径"
+          ]
+        }
+      ]
+    }
+  ]
+}

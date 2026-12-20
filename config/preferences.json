@@ -1,0 +1,39 @@
+{
+  "site_name": "AI Frontier Pulse",
+  "site_subtitle": "前沿脉搏 · 面向 AI 专业学生的零幻觉每日情报台",
+  "language": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "schedule_cron": "CRON_TZ=Asia/Shanghai 30 7 * * *",
+  "audience": "人工智能专业大三本科生（尚未定细分方向，重基础、重视野、重动手）",
+  "cadence": {
+    "papers_days": ["Mon", "Wed", "Fri"],
+    "allow_blockbuster_papers": true,
+    "min_vendor_news": 0,
+    "max_vendor_news": 4,
+    "min_papers_on_paper_day": 1,
+    "max_papers": 3,
+    "min_github_projects": 0,
+    "max_github_projects": 2,
+    "learning_lab_daily": true,
+    "weekend_mini_project": true,
+    "target_reading_time_min": 15
+  },
+  "focus_domains": [
+    "LLM & Reasoning",
+    "AI Agents & Tool Use",
+    "RAG & Retrieval",
+    "Post-Training & RL",
+    "Multimodal & Vision",
+    "Inference & Systems",
+    "ML Foundations"
+  ],
+  "quality_policy": {
+    "fail_closed": true,
+    "primary_sources_only": true,
+    "require_live_url_check": true,
+    "require_github_api_check": true,
+    "require_arxiv_api_check": true,
+    "require_runnable_code_execution": true,
+    "max_star_drift_ratio": 0.2
+  }
+}

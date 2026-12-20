@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build & generated artifacts
+web/dist/
+web/public/data/
+
+# Pipeline cache & Python
+pipeline/.cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Env & secrets
+.env
+.env.*
+*.local
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

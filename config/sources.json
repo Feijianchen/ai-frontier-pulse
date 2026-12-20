@@ -1,0 +1,104 @@
+{
+  "version": "1.0.0",
+  "description": "Primary official AI sources allowlist for AI Frontier Pulse. Secondary blogs/aggregators are NEVER used as primary citations.",
+  "papers": {
+    "hf_daily_papers": {
+      "enabled": true,
+      "url": "https://huggingface.co/api/daily_papers",
+      "limit": 25
+    },
+    "arxiv_api": {
+      "enabled": true,
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL+OR+cat:cs.CV&sortBy=submittedDate&sortOrder=descending&max_results=30",
+      "categories": ["cs.AI", "cs.LG", "cs.CL", "cs.CV"]
+    }
+  },
+  "vendor_feeds": [
+    {
+      "id": "openai-news",
+      "vendor": "OpenAI",
+      "url": "https://openai.com/news/rss.xml",
+      "type": "rss",
+      "primary": true
+    },
+    {
+      "id": "google-ai-blog",
+      "vendor": "Google AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "type": "rss",
+      "primary": true
+    },
+    {
+      "id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "type": "rss",
+      "primary": true
+    },
+    {
+      "id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "type": "atom",
+      "primary": true
+    },
+    {
+      "id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "url": "https://simonwillison.net/atom/everything/",
+      "type": "atom",
+      "primary": false,
+      "note": "Only used to discover official vendor announcements; never cite as primary source_url."
+    }
+  ],
+  "github_releases": [
+    { "vendor": "OpenAI", "repo": "openai/openai-python", "category": "sdk" },
+    { "vendor": "Anthropic", "repo": "anthropics/anthropic-sdk-python", "category": "sdk" },
+    { "vendor": "Anthropic", "repo": "anthropics/claude-code", "category": "tool" },
+    { "vendor": "Anthropic", "repo": "anthropics/anthropic-cookbook", "category": "cookbook" },
+    { "vendor": "Google", "repo": "googleapis/python-genai", "category": "sdk" },
+    { "vendor": "Hugging Face", "repo": "huggingface/transformers", "category": "library" },
+    { "vendor": "Meta Llama", "repo": "meta-llama/llama-models", "category": "model" },
+    { "vendor": "vLLM", "repo": "vllm-project/vllm", "category": "infra" },
+    { "vendor": "Ollama", "repo": "ollama/ollama", "category": "infra" },
+    { "vendor": "PyTorch", "repo": "pytorch/pytorch", "category": "infra" }
+  ],
+  "github_orgs": [
+    { "vendor": "DeepSeek", "org": "deepseek-ai" },
+    { "vendor": "Qwen", "org": "QwenLM" }
+  ],
+  "github_trending_queries": [
+    "topic:llm stars:>150 archived:false",
+    "topic:ai-agent stars:>150 archived:false",
+    "topic:machine-learning stars:>300 archived:false",
+    "topic:rag stars:>150 archived:false"
+  ],
+  "blocked_secondary_domains": [
+    "medium.com",
+    "towardsdatascience.com",
+    "zhihu.com",
+    "csdn.net",
+    "weixin.qq.com",
+    "mp.weixin.qq.com",
+    "36kr.com",
+    "jiqizhixin.com",
+    "qbitai.com",
+    "baai.ac.cn",
+    "toutiao.com",
+    "juejin.cn",
+    "cnblogs.com",
+    "substack.com",
+    "simonwillison.net"
+  ],
+  "bot_protected_official_domains": [
+    "openai.com",
+    "anthropic.com",
+    "blog.google",
+    "deepmind.google",
+    "ai.meta.com",
+    "x.ai",
+    "mistral.ai",
+    "deepseek.com",
+    "qwenlm.github.io"
+  ]
+}

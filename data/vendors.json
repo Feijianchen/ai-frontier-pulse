@@ -1,0 +1,94 @@
+{
+  "updated_at": "2026-12-20T11:19:09Z",
+  "count": 4,
+  "vendors": [
+    "Anthropic",
+    "Google",
+    "Ollama",
+    "OpenAI"
+  ],
+  "change_types": [
+    "agent_tooling",
+    "infra_release",
+    "model_release",
+    "sdk_update"
+  ],
+  "items": [
+    {
+      "id": "vn-20261220-openai-gpt-live",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 GPT-Live-1.2：将全双工视频引入 ChatGPT 与 API",
+      "change_type": "model_release",
+      "date": "2026-12-18",
+      "summary": "OpenAI 宣布推出 GPT-Live-1.2，正式为 ChatGPT 和 OpenAI API 带来全双工（full-duplex）视频能力：模型可以在实时倾听并回应用户的同时，持续看到用户共享的画面。同日发布的 openai-python v3.74.0 也同步新增了 Live speech eagerness、audio delegation 与 WebRTC video 相关接口。",
+      "why_it_matters": "交互范式正从“回合制问答（Turn-based）”转向“边看边听边说的低延迟全双工流”。对大三 AI 同学而言，后续做多模态 Agent 或实时语音助手时，可以重点关注流式音视频协议（如 WebRTC）与实时打断控制机制。",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source_label": "OpenAI 官方公告",
+      "tags": [
+        "Multimodal",
+        "Realtime",
+        "API"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-20",
+      "issue_number": 1
+    },
+    {
+      "id": "vn-20261220-anthropic-claude-code",
+      "vendor": "Anthropic",
+      "title": "Claude Code v2.1.353 发布：来自 MCP Server 的 Skills 全面可用 (GA)",
+      "change_type": "agent_tooling",
+      "date": "2026-12-18",
+      "summary": "Anthropic 发布 Claude Code v2.1.353：来自 MCP Server 的 Skills 正式进入 GA（全面可用）阶段；同时在 `claude -p --output-format json` 中新增 `earlier_results` 字段（便于后台任务触发新一轮对话时追踪前序结果），并新增 `ctrl+x d` 快捷拒绝被拦截的站点或命令以继续下一条指令，以及 Ghostty/kitty 全屏终端下的图片缩略图预览等体验改进。",
+      "why_it_matters": "Skill 机制与 MCP 协议正在深度合流——工具（Tool）解决“能不能调”，Skill 解决“怎么按规范把一套多步流程做好”。把本项目本身的日报流程封装成 `.agents/skills/` 正是顺应这一工程标准。",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Agent",
+        "MCP",
+        "Skills"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-20",
+      "issue_number": 1
+    },
+    {
+      "id": "vn-20261220-google-python-genai",
+      "vendor": "Google",
+      "title": "googleapis/python-genai v3.12.0：更新 Interactions 模型枚举与云文件下载鉴权",
+      "change_type": "sdk_update",
+      "date": "2026-12-18",
+      "summary": "Google 官方 Python SDK `googleapis/python-genai` 发布 v3.12.0：在 `interactions` 模块中连续两次更新了 SDK 模型枚举（model enum），并修复了使用 Google Cloud 凭据进行文件下载时的鉴权问题。",
+      "why_it_matters": "追踪官方 SDK Release Note 是发现新模型/新接口变更最可靠的一手渠道之一。如果你们课程设计或实验项目在调用 Gemini API，建议固定 SDK 版本并在升级时核对枚举变化。",
+      "source_url": "https://github.com/googleapis/python-genai/releases/tag/v3.12.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Gemini",
+        "SDK",
+        "API"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-20",
+      "issue_number": 1
+    },
+    {
+      "id": "vn-20261220-ollama-04025",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.25：mlxrunner 支持量化主干导入，升级 llama.cpp 至 b13494",
+      "change_type": "infra_release",
+      "date": "2026-12-19",
+      "summary": "本地推理引擎 Ollama 发布 v0.40.25：在 `mlxrunner` 中支持在单次验证期间预起草下一块（draft the next block behind a lone verification），新增支持 NemoChonk（Mistral 5）量化主干导入并修复控制 Token 文本化分词问题；将底层 `llama.cpp` 升级至 `b13494`；新增 `muse-glimmer-1.5` 支持，并优化无头 Linux 环境下跳过打开浏览器登录。",
+      "why_it_matters": "想在笔记本或实验室单卡上研究推理加速，可以看懂 Release Note 里的关键术语——比如 `draft the next block` 就与投机采样（Speculative Decoding）和分块推理一脉相承。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Inference",
+        "Local LLM",
+        "llama.cpp"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-20",
+      "issue_number": 1
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-12-20T11:19:09Z",
+  "count": 2,
+  "domains": [
+    "AI Agents & Tool Use",
+    "RAG & Retrieval"
+  ],
+  "items": [
+    {
+      "id": "repo-graphify-labs-graphify",
+      "full_name": "Graphify-Labs/graphify",
+      "name": "graphify",
+      "repo_url": "https://github.com/Graphify-Labs/graphify",
+      "stars": 162990,
+      "forks": 15770,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-18T09:30:57Z",
+      "domain": "RAG & Retrieval",
+      "summary": "无需向量数据库（no vector store），通过本地确定性 AST 解析，将任意代码仓库连同文档、SQL Schema、配置与 PDF 转换为可查询的知识图谱（每条边都可解释），并提供适配 Claude Code、Cursor、Codex、Gemini CLI 等工具的 `/graphify` skill。",
+      "why_interesting": "对传统“一切都往向量库里塞”的 Naive RAG 是一个极好的反思案例：代码和结构化文档本身具有确定性的调用与依赖图，用 AST + 图谱做索引比纯语义相似度更精确、可解释。",
+      "study_points": [
+        "看它如何用本地确定性 AST 解析器抽取模块/函数依赖边，而不是全靠 LLM 猜",
+        "对比 Graph-based 检索与传统 Chunk + Embedding RAG 在代码问答上的优缺点",
+        "参考它把工具封装为 Agent Skill（如 `/graphify`）的接口设计"
+      ],
+      "issue_date": "2026-12-20",
+      "issue_number": 1
+    },
+    {
+      "id": "repo-qwenlm-qwen-code",
+      "full_name": "QwenLM/qwen-code",
+      "name": "qwen-code",
+      "repo_url": "https://github.com/QwenLM/qwen-code",
+      "stars": 31492,
+      "forks": 3667,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-20T11:14:50Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "QwenLM 开源的跨终端 AI Coding Agent，覆盖终端、IDE、桌面端、浏览器与对话界面，原生支持 MCP、Subagents（子智能体）、Skills、SDK 以及多模型切换（OpenAI / Anthropic / Gemini / Qwen）。",
+      "why_interesting": "想真正搞懂“现代 Coding Agent 内部是怎么写的”，读一个仍在高频迭代（当日仍有提交）且支持多模型与完整 MCP/Subagent 体系的开源项目，比看几十篇概念文章管用得多。",
+      "study_points": [
+        "重点阅读 Subagents 调度与上下文隔离的实现方式",
+        "观察它如何统一抽象 OpenAI / Anthropic / Gemini / Qwen 四套模型协议",
+        "学习 MCP Client 与 Skills 加载机制的工程组织结构"
+      ],
+      "issue_date": "2026-12-20",
+      "issue_number": 1
+    }
+  ]
+}
