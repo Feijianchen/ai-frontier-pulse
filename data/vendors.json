@@ -1,7 +1,94 @@
 {
-  "updated_at": "2026-12-21T05:43:02Z",
-  "count": 0,
-  "vendors": [],
-  "change_types": [],
-  "items": []
+  "updated_at": "2026-12-21T05:46:46Z",
+  "count": 4,
+  "vendors": [
+    "Anthropic",
+    "Ollama",
+    "OpenAI",
+    "PyTorch"
+  ],
+  "change_types": [
+    "infra_release",
+    "model_release",
+    "tool_release"
+  ],
+  "items": [
+    {
+      "id": "vn-20261221-openai-gpt-live-1-2",
+      "vendor": "OpenAI",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "change_type": "model_release",
+      "date": "2026-12-18",
+      "summary": "OpenAI 发布 GPT-Live-1.2，将全双工视频（full-duplex video）能力引入 ChatGPT 与 OpenAI API。根据官方公告摘要，模型可以在实时聆听与回应用户的同时，持续看到用户共享的画面。",
+      "why_it_matters": "相比传统“语音轮次对话 + 静态抽帧传图”的多模态交互，全双工视频把实时视觉输入、听觉理解与流式输出合并在同一交互回路中，值得关注后续在 API 文档中暴露的流媒体协议与交互范式。",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source_label": "OpenAI Official News",
+      "tags": [
+        "Multimodal",
+        "Video",
+        "Realtime API"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 1
+    },
+    {
+      "id": "vn-20261221-pytorch-2-16-0",
+      "vendor": "PyTorch",
+      "title": "PyTorch 2.16.0 发布：移除 TorchScript 前端 API 并引入 C++ FakeTensor",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "PyTorch 2.16.0 正式移除了已弃用的 TorchScript 前端 API（包括 torch.jit.script、trace、load、save、freeze 等），且 torch.load 读取 TorchScript 归档现会报错，官方建议迁移至 torch.export、torch.compile 或 ExecuTorch（ScriptModule、CompilationUnit、C++ torch::jit::load 及普通 tensor/state_dict 检查点仍保留）。同版本中，torch.compiler.precompile 默认启用 DynamoTracer 捕获包含图中断与动态分支的整程序；新增可选的 C++ FakeTensor（设置 torch._dynamo.config.use_cpp_fake_tensor = True 或 CPP_FAKETENSOR=1），单算子 FakeTensor 计算约提速 22x、编译时间最高降低 30%；此外新增公开的 torch.distributed.functional_collectives（支持 autograd，并弃用 torch.distributed.nn.functional）、分布式通信加密（TCPStore TLS 与 NCCL TCP 预共享密钥）、Python 进程组后端基类 dist.BackendBase、AOTInductor CUDA graphs（run_with_lazy_cuda_graphs）、Apple Silicon 原生 Metal 算子（attention、LSTM、FFT、normalization），并提供与默认 CUDA 13.2 并行的 CUDA 13.5 wheel。",
+      "why_it_matters": "对 AI 专业本科生而言，这是理解深度学习框架演进的分水岭：从早年静态图导出（TorchScript）全面转向基于 Dynamo 的编译与导出栈（torch.compile / torch.export / ExecuTorch）。以后写课程项目或部署脚本时应直接避开 torch.jit.script。",
+      "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "source_label": "PyTorch GitHub Release v2.16.0",
+      "tags": [
+        "PyTorch",
+        "Compiler",
+        "Distributed",
+        "Infra"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 1
+    },
+    {
+      "id": "vn-20261221-anthropic-claude-code-2-1-353",
+      "vendor": "Anthropic",
+      "title": "Claude Code v2.1.353：MCP Server Skills 正式 GA",
+      "change_type": "tool_release",
+      "date": "2026-12-18",
+      "summary": "Anthropic 发布 Claude Code v2.1.353：来自 MCP server 的 Skills 现已正式可用（GA）；claude -p --output-format json 新增 earlier_results 字段，用于在后台任务触发新一轮对话时返回此前轮次的回答；新增 ctrl+x d 快捷键拒绝被拦截的站点或命令并继续下一提示；在 Ghostty 与 kitty 全屏模式下支持图片缩略图（可通过 CLAUDE_CODE_IMAGE_THUMBNAILS=0 关闭，第三方提供商除外）；新增 Claude Opus 4.1 退役提醒（将于 2027-01-08 在 Bedrock 退役，已于 2026-09-14 在 Vertex 退役）；并修复多项问题，包括 Bash 工具拒绝同时包含 -prune 与 -delete 的 find 命令，以及修复回复中途切换回退模型时返回空结果的问题。",
+      "why_it_matters": "MCP server 提供 Skills 进入 GA 标志着 Agent 生态正把“工具调用”与“可复用工作流指令”统一到 MCP 协议分发；earlier_results 字段也有助于理解非交互 CLI Agent 在多轮异步编排时的状态结构。",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "source_label": "Anthropic GitHub Release v2.1.353",
+      "tags": [
+        "AI Agents",
+        "MCP",
+        "CLI"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 1
+    },
+    {
+      "id": "vn-20261221-ollama-0-40-24",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.24：新增本地运行 Ai2 开源浏览器 Agent 模型 MolmoWeb2",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "Ollama v0.40.24 宣布本地支持 Ai2 的开源浏览器 Agent 模型家族 molmoweb2，提供 2B、4B、9B 和 27B 四种参数规模，可通过读取网页截图在网站上完成任务（示例命令：ollama pull molmoweb2:9b，需配合 Ai2 的 Chrome 扩展使用）。此外，Clef 2 现已支持 Windows 与 Linux，ollama launch pi 可通过 Ollama 插件完成 Pi 的配置。",
+      "why_it_matters": "把 2B/4B/9B 级别的开源视觉浏览器 Agent 接入本地推理工具，大幅降低了本科生研究 GUI/Browser Agent 的硬件门槛，可以用笔记本或实验室单卡观察基于截图的网页操作循环。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source_label": "Ollama GitHub Release v0.40.24",
+      "tags": [
+        "Local Inference",
+        "Browser Agent",
+        "Open Weights"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 1
+    }
+  ]
 }

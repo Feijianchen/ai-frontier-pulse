@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-21T05:43:02Z",
-  "source_urls": {},
-  "arxiv_ids": {},
-  "github_repos": {},
-  "curriculum_ids": {}
+  "updated_at": "2026-12-21T05:46:46Z",
+  "source_urls": {
+    "https://openai.com/index/introducing-gpt-live-1-2": "2026-12-21",
+    "https://github.com/pytorch/pytorch/releases/tag/v2.16.0": "2026-12-21",
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.353": "2026-12-21",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.24": "2026-12-21"
+  },
+  "arxiv_ids": {
+    "2612.28817": "2026-12-21"
+  },
+  "github_repos": {
+    "deepseek-ai/deepjit": "2026-12-21",
+    "deepseek-ai/flashmla": "2026-12-21"
+  },
+  "curriculum_ids": {
+    "m1-attention": "2026-12-21"
+  }
 }

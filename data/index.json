@@ -4,16 +4,33 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-21T05:43:02Z",
-  "latest_date": null,
+  "updated_at": "2026-12-21T05:46:46Z",
+  "latest_date": "2026-12-21",
   "totals": {
-    "issues": 0,
-    "vendor_news": 0,
-    "papers": 0,
-    "github_projects": 0,
-    "labs_published": 0,
+    "issues": 1,
+    "vendor_news": 4,
+    "papers": 1,
+    "github_projects": 2,
+    "labs_published": 1,
     "hot_labs_published": 0,
     "curriculum_topics": 32
   },
-  "issues": []
+  "issues": [
+    {
+      "issue_number": 1,
+      "date": "2026-12-21",
+      "title": "AI Frontier Pulse #1 · 全双工视频、PyTorch 2.16 移除 TorchScript 与手写 Attention 数值稳定性",
+      "summary": "正式创刊第 1 期：追踪 OpenAI GPT-Live-1.2 全双工视频能力、PyTorch 2.16.0 移除 TorchScript 前端 API、Anthropic Claude Code v2.1.353 与 Ollama 本地支持 MolmoWeb2；2 日精读论文聚焦具身抽象目标评测基准 ARC-AGI-3D；开源精读配合今日课程精选 DeepJIT 与 FlashMLA；动手实验从零手写数值稳定的 Scaled Dot-Product Attention。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    }
+  ]
 }

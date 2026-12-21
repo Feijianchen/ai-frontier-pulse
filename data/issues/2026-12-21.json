@@ -1,0 +1,208 @@
+{
+  "issue_number": 1,
+  "date": "2026-12-21",
+  "title": "AI Frontier Pulse #1 · 全双工视频、PyTorch 2.16 移除 TorchScript 与手写 Attention 数值稳定性",
+  "summary": "正式创刊第 1 期：追踪 OpenAI GPT-Live-1.2 全双工视频能力、PyTorch 2.16.0 移除 TorchScript 前端 API、Anthropic Claude Code v2.1.353 与 Ollama 本地支持 MolmoWeb2；2 日精读论文聚焦具身抽象目标评测基准 ARC-AGI-3D；开源精读配合今日课程精选 DeepJIT 与 FlashMLA；动手实验从零手写数值稳定的 Scaled Dot-Product Attention。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261221-openai-gpt-live-1-2",
+      "vendor": "OpenAI",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "change_type": "model_release",
+      "date": "2026-12-18",
+      "summary": "OpenAI 发布 GPT-Live-1.2，将全双工视频（full-duplex video）能力引入 ChatGPT 与 OpenAI API。根据官方公告摘要，模型可以在实时聆听与回应用户的同时，持续看到用户共享的画面。",
+      "why_it_matters": "相比传统“语音轮次对话 + 静态抽帧传图”的多模态交互，全双工视频把实时视觉输入、听觉理解与流式输出合并在同一交互回路中，值得关注后续在 API 文档中暴露的流媒体协议与交互范式。",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source_label": "OpenAI Official News",
+      "tags": [
+        "Multimodal",
+        "Video",
+        "Realtime API"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261221-pytorch-2-16-0",
+      "vendor": "PyTorch",
+      "title": "PyTorch 2.16.0 发布：移除 TorchScript 前端 API 并引入 C++ FakeTensor",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "PyTorch 2.16.0 正式移除了已弃用的 TorchScript 前端 API（包括 torch.jit.script、trace、load、save、freeze 等），且 torch.load 读取 TorchScript 归档现会报错，官方建议迁移至 torch.export、torch.compile 或 ExecuTorch（ScriptModule、CompilationUnit、C++ torch::jit::load 及普通 tensor/state_dict 检查点仍保留）。同版本中，torch.compiler.precompile 默认启用 DynamoTracer 捕获包含图中断与动态分支的整程序；新增可选的 C++ FakeTensor（设置 torch._dynamo.config.use_cpp_fake_tensor = True 或 CPP_FAKETENSOR=1），单算子 FakeTensor 计算约提速 22x、编译时间最高降低 30%；此外新增公开的 torch.distributed.functional_collectives（支持 autograd，并弃用 torch.distributed.nn.functional）、分布式通信加密（TCPStore TLS 与 NCCL TCP 预共享密钥）、Python 进程组后端基类 dist.BackendBase、AOTInductor CUDA graphs（run_with_lazy_cuda_graphs）、Apple Silicon 原生 Metal 算子（attention、LSTM、FFT、normalization），并提供与默认 CUDA 13.2 并行的 CUDA 13.5 wheel。",
+      "why_it_matters": "对 AI 专业本科生而言，这是理解深度学习框架演进的分水岭：从早年静态图导出（TorchScript）全面转向基于 Dynamo 的编译与导出栈（torch.compile / torch.export / ExecuTorch）。以后写课程项目或部署脚本时应直接避开 torch.jit.script。",
+      "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "source_label": "PyTorch GitHub Release v2.16.0",
+      "tags": [
+        "PyTorch",
+        "Compiler",
+        "Distributed",
+        "Infra"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261221-anthropic-claude-code-2-1-353",
+      "vendor": "Anthropic",
+      "title": "Claude Code v2.1.353：MCP Server Skills 正式 GA",
+      "change_type": "tool_release",
+      "date": "2026-12-18",
+      "summary": "Anthropic 发布 Claude Code v2.1.353：来自 MCP server 的 Skills 现已正式可用（GA）；claude -p --output-format json 新增 earlier_results 字段，用于在后台任务触发新一轮对话时返回此前轮次的回答；新增 ctrl+x d 快捷键拒绝被拦截的站点或命令并继续下一提示；在 Ghostty 与 kitty 全屏模式下支持图片缩略图（可通过 CLAUDE_CODE_IMAGE_THUMBNAILS=0 关闭，第三方提供商除外）；新增 Claude Opus 4.1 退役提醒（将于 2027-01-08 在 Bedrock 退役，已于 2026-09-14 在 Vertex 退役）；并修复多项问题，包括 Bash 工具拒绝同时包含 -prune 与 -delete 的 find 命令，以及修复回复中途切换回退模型时返回空结果的问题。",
+      "why_it_matters": "MCP server 提供 Skills 进入 GA 标志着 Agent 生态正把“工具调用”与“可复用工作流指令”统一到 MCP 协议分发；earlier_results 字段也有助于理解非交互 CLI Agent 在多轮异步编排时的状态结构。",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "source_label": "Anthropic GitHub Release v2.1.353",
+      "tags": [
+        "AI Agents",
+        "MCP",
+        "CLI"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261221-ollama-0-40-24",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.24：新增本地运行 Ai2 开源浏览器 Agent 模型 MolmoWeb2",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "Ollama v0.40.24 宣布本地支持 Ai2 的开源浏览器 Agent 模型家族 molmoweb2，提供 2B、4B、9B 和 27B 四种参数规模，可通过读取网页截图在网站上完成任务（示例命令：ollama pull molmoweb2:9b，需配合 Ai2 的 Chrome 扩展使用）。此外，Clef 2 现已支持 Windows 与 Linux，ollama launch pi 可通过 Ollama 插件完成 Pi 的配置。",
+      "why_it_matters": "把 2B/4B/9B 级别的开源视觉浏览器 Agent 接入本地推理工具，大幅降低了本科生研究 GUI/Browser Agent 的硬件门槛，可以用笔记本或实验室单卡观察基于截图的网页操作循环。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source_label": "Ollama GitHub Release v0.40.24",
+      "tags": [
+        "Local Inference",
+        "Browser Agent",
+        "Open Weights"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-2612-28817",
+      "arxiv_id": "2612.28817",
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "authors": [
+        "Haoyuan Chen",
+        "Shuo Liang",
+        "Hexin Wang",
+        "Yixing Ma",
+        "Zhongjie Lao",
+        "Hongzhan Lin",
+        "Enqiao Lu",
+        "Guangyang Wu",
+        "Zeyu Liang",
+        "Meng Luo",
+        "Jinchang Zhang",
+        "Yanlin Li",
+        "Jixian Liu",
+        "Run Liu",
+        "Bolong Feng",
+        "Yi Zhang",
+        "Chongbin Yu",
+        "Wangbo Zhao",
+        "Lei Wang",
+        "Jun Cheng",
+        "Pengfei Zhou"
+      ],
+      "published_at": "2026-12-17",
+      "domain": "AI Agents & Tool Use",
+      "difficulty": "进阶",
+      "reproducibility": "已开源代码（GitHub）",
+      "hf_upvotes": 89,
+      "core_intuition": "作者提出基于物理仿真的 3D 具身评测基准 ARC-AGI-3D，包含 12 个场景、5 个领域、48 个任务（L1-L4），沿“指令抽象度”（标准指令 vs. 抽象目标，相同起点与判定谓词下构成 96 个变体）与“控制层级”（High-Level vs. Native）两个正交维度检验规则发现、规划、记忆与突发应急处理。High-Level 赛道在能量预算下提供双视角、离散导航与位姿条件交互，以隔离认知决策能力；Native 赛道提供标准化开放接口，在富有接触物理的环境下暴露 5 种仿真机器人的底盘、关节、夹爪与传感器控制。在 10 个配置与 20 名人类的 High-Level 评测中，表现最好的 Agent 仅解决 45.8%（44/96）的独立变体，人类达到 88.1%（846/960）；视觉探索能缩小初始抽象差距，但更强 Agent 仍存在执行损耗，且突发应急情况几乎未被解决（4/240）。Native 赛道在 Quanta X1 Pro/G 上的特权状态回放验证了 48/48 固定起点任务的可解性、稳定性与可形变网格完好性，将自主视觉运动控制留作开放赛道。",
+      "prerequisites": [
+        "多模态视觉-语言 Agent 基础",
+        "任务规划与部分可观测环境（POMDP）直觉",
+        "具身机器人仿真与高层/底层控制接口概念"
+      ],
+      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（89 upvotes），把“抽象目标推理”（ARC 类思路）与 3D 物理交互解耦成双轴基准：既能单独衡量认知决策短板（尤其突发应急 4/240），也为未来研究视觉运动（visuomotor）控制提供了可验证的 Native 赛道。对想了解具身智能与 Agent 评测设计的同学非常值得精读 2 天。",
+      "paper_url": "https://arxiv.org/abs/2612.28817",
+      "hf_url": "https://huggingface.co/papers/2612.28817",
+      "code_url": "https://github.com/Tulirous/ARC-AGI-3D"
+    }
+  ],
+  "github_projects": [
+    {
+      "id": "repo-deepseek-ai-deepjit",
+      "full_name": "deepseek-ai/DeepJIT",
+      "name": "DeepJIT",
+      "repo_url": "https://github.com/deepseek-ai/DeepJIT",
+      "stars": 503,
+      "forks": 98,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-21T03:56:14Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的轻量级 header-only C++20 运行时库，面向 NVIDIA CUDA GPU 与华为昇腾（Ascend）NPU 提供统一的算子（kernel）JIT 编译、内存/磁盘二级缓存、跨进程/多节点共享缓存（原子目录重命名与 fsync）、延迟初始化与 PyTorch 流集成接口。",
+      "why_interesting": "现代大模型推理系统离不开运行时动态编译自定义算子，而 DeepJIT 把最核心的 JIT 基础设施抽象成结构极清晰的 header-only C++20 工程，并同时涵盖 CUDA（NVCC → CUBIN）与 Ascend（Bisheng + ld.lld）两套工具链，非常适合对照学习底层算子缓存与跨平台运行时设计。",
+      "study_points": [
+        "浏览 include/deep_jit/runtime、backend、cache、utils 四个子目录，理解编译器发现、源码/头文件摘要哈希与后端解耦方式",
+        "阅读 include/deep_jit/python_api.hpp 与 csrc/python_api.cpp，学习如何通过 pybind11 将 C++ JIT 运行时暴露给 Python 并默认复用 PyTorch 流",
+        "对照 README 的 Shared cache 章节，理解分布式文件系统上通过临时目录 + fsync + 原子 rename 实现多进程并发编译缓存的原理",
+        "查看 deep_jit/stubgen.py 与 tests/，学习 C++ 扩展类型存根生成与基础测试组织"
+      ]
+    },
+    {
+      "id": "repo-deepseek-ai-flashmla",
+      "full_name": "deepseek-ai/FlashMLA",
+      "name": "FlashMLA",
+      "repo_url": "https://github.com/deepseek-ai/FlashMLA",
+      "stars": 13379,
+      "forks": 1319,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T08:27:58Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的高效 Multi-head Latent Attention（MLA）注意力算子库，覆盖 NVIDIA GPU（如 B200 sm100/sm103）与华为昇腾 950 NPU 的稀疏 Prefill/Decoding 及 fused norm+RoPE+attention+RoPE+cast 融合算子，并附带多篇底层优化技术文档。",
+      "why_interesting": "正好与今天的学习实验（手写 Scaled Dot-Product Attention）形成“从公式到工业级算子”的呼应：你既能在纯 Python 里搞懂 Attention 数值稳定性，也能顺着 FlashMLA 的文档与接口看真实推理系统如何融合 norm、RoPE、Attention 与量化 cast。",
+      "study_points": [
+        "先读 docs/20250422-new-kernel-deep-dive.md 与 docs/20260930-ascend-prefill-deep-dive-zh.md（中文），掌握 Attention 算子访存与计算瓶颈优化思路",
+        "阅读 flash_mla/flash_mla_interface.py 与 flash_mla/fused_norm_rope_attn_rope_cast.py，对照 Python 侧接口与算子融合边界",
+        "查看 csrc/params.h、csrc/cuda_kernels 与 csrc/ascend_kernels 目录结构，了解双后端内核代码组织方式",
+        "对照 tests/test-sparse-prefill.py 与 tests/test-fused-norm-rope-attn-rope-cast.py，学习正确性验证与基准测试的写法"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-20261221-m1-attention",
+    "curriculum_id": "m1-attention",
+    "module_name": "Transformer & Attention 底层原理",
+    "title": "手写 Scaled Dot-Product Attention 与数值稳定性剖析",
+    "type": "micro_lab",
+    "difficulty": "入门",
+    "summary": "不依赖 NumPy/PyTorch，用纯 Python 从零实现数值稳定的 Scaled Dot-Product Attention 与 Causal Mask（因果掩码）。通过定量实验直观验证：为什么维度 d_k 增大时必须除以 sqrt(d_k) 才能防止 Softmax 饱和与梯度消失，以及减最大值技巧（log-sum-exp 平移不变性）如何避免 exp() 溢出。",
+    "concepts": [
+      "Scaled Dot-Product Attention: softmax(QK^T / sqrt(d_k) + M) V",
+      "方差缩放：独立零均值单位方差向量 q·k 的方差为 d_k，除以 sqrt(d_k) 使其回归 ~1",
+      "数值稳定 Softmax：利用 exp(x_i - m) / sum(exp(x_j - m))（m = max(x)）避免浮点上溢",
+      "Causal Mask：对 j > i 的未来位置加 -inf，保证自回归生成只依赖当前与历史 Token"
+    ],
+    "prerequisites": [
+      "矩阵乘法",
+      "Softmax",
+      "方差基础"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\n\n\ndef dot(a: list[float], b: list[float]) -> float:\n    return sum(x * y for x, y in zip(a, b))\n\n\ndef stable_softmax(logits: list[float]) -> list[float]:\n    \"\"\"减去最大值 m，保证 exp 参数 <= 0，避免浮点溢出；支持 -inf 掩码。\"\"\"\n    m = max(logits)\n    if math.isinf(m) and m < 0:\n        raise ValueError(\"Row is completely masked\")\n    exps = [0.0 if math.isinf(x) and x < 0 else math.exp(x - m) for x in logits]\n    total = sum(exps)\n    return [e / total for e in exps]\n\n\ndef softmax_entropy(probs: list[float]) -> float:\n    return -sum(p * math.log(p + 1e-15) for p in probs if p > 0.0)\n\n\ndef scaled_dot_product_attention(\n    Q: list[list[float]],\n    K: list[list[float]],\n    V: list[list[float]],\n    scale: bool = True,\n    causal: bool = True,\n) -> tuple[list[list[float]], list[list[float]]]:\n    d_k = len(Q[0])\n    factor = math.sqrt(d_k) if scale else 1.0\n    weights: list[list[float]] = []\n    outputs: list[list[float]] = []\n    for i, q in enumerate(Q):\n        scores = [\n            float(\"-inf\") if (causal and j > i) else dot(q, k) / factor\n            for j, k in enumerate(K)\n        ]\n        row_w = stable_softmax(scores)\n        weights.append(row_w)\n        d_v = len(V[0])\n        out_row = [sum(row_w[j] * V[j][c] for j in range(len(V))) for c in range(d_v)]\n        outputs.append(out_row)\n    return outputs, weights\n\n\ndef main() -> None:\n    rng = random.Random(42)\n    seq_len, d_k = 4, 64\n    Q = [[rng.gauss(0.0, 1.0) for _ in range(d_k)] for _ in range(seq_len)]\n    K = [[rng.gauss(0.0, 1.0) for _ in range(d_k)] for _ in range(seq_len)]\n    V = [[rng.gauss(0.0, 1.0) for _ in range(4)] for _ in range(seq_len)]\n\n    # 1. 验证未缩放 vs 缩放后的点积方差（最后一行可见全部 4 个 Key）\n    raw_scores = [dot(Q[-1], k) for k in K]\n    scaled_scores = [s / math.sqrt(d_k) for s in raw_scores]\n    _, w_unscaled = scaled_dot_product_attention(Q, K, V, scale=False, causal=True)\n    out_scaled, w_scaled = scaled_dot_product_attention(Q, K, V, scale=True, causal=True)\n\n    def variance(xs: list[float]) -> float:\n        mu = sum(xs) / len(xs)\n        return sum((x - mu) ** 2 for x in xs) / len(xs)\n\n    # 对单行 softmax，自梯度 p_i*(1-p_i) 随分布尖锐度骤降而趋近 0\n    diag_grad_unscaled = max(p * (1.0 - p) for p in w_unscaled[-1])\n    diag_grad_scaled = max(p * (1.0 - p) for p in w_scaled[-1])\n\n    print(f\"d_k={d_k}, sqrt(d_k)={math.sqrt(d_k):.1f}\")\n    print(f\"Unscaled score var={variance(raw_scores):.2f} | entropy={softmax_entropy(w_unscaled[-1]):.4f} | max p(1-p)={diag_grad_unscaled:.4e}\")\n    print(f\"Scaled   score var={variance(scaled_scores):.2f} | entropy={softmax_entropy(w_scaled[-1]):.4f} | max p(1-p)={diag_grad_scaled:.4e}\")\n\n    # 2. 数值稳定性验证：大 logits 下直接 exp 会 OverflowError\n    huge_logits = [1000.0, 1001.0, 1002.0]\n    try:\n        _ = [math.exp(x) for x in huge_logits]\n    except OverflowError:\n        print(\"Naive exp([1000,1001,1002]): OverflowError (expected)\")\n    print(\"Stable softmax([1000,1001,1002]):\", [round(p, 4) for p in stable_softmax(huge_logits)])\n\n    # 3. 打印带 Causal Mask 的缩放注意力权重矩阵\n    print(\"Causal Attention Weights (4x4, row sum check):\")\n    for i, row in enumerate(w_scaled):\n        row_str = \"  \".join(f\"{p:.3f}\" for p in row)\n        print(f\"  t={i}: [{row_str}]  sum={sum(row):.3f}\")\n    print(\"Output[t=3] (dim=4):\", [round(x, 3) for x in out_scaled[-1]])\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "extension_tasks": [
+      "把 d_k 从 16 改为 64、256、1024，用 200 次随机采样统计点积方差与平均 Softmax 熵的变化曲线。",
+      "去掉 Causal Mask（causal=False），对比双向 Encoder（如 BERT）与单向 Decoder（如 GPT）的权重矩阵差异。",
+      "为代码补充数值微分检验：给 q[0] 加减 eps=1e-5，与解析梯度对照验证 Softmax 饱和时梯度确实趋近于 0。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "d_k=64, sqrt(d_k)=8.0\nUnscaled score var=78.15 | entropy=0.0000 | max p(1-p)=1.2908e-07\nScaled   score var=1.22 | entropy=0.7581 | max p(1-p)=1.7269e-01\nNaive exp([1000,1001,1002]): OverflowError (expected)\nStable softmax([1000,1001,1002]): [0.09, 0.2447, 0.6652]\nCausal Attention Weights (4x4, row sum check):\n  t=0: [1.000  0.000  0.000  0.000]  sum=1.000\n  t=1: [0.403  0.597  0.000  0.000]  sum=1.000\n  t=2: [0.397  0.420  0.183  0.000]  sum=1.000\n  t=3: [0.041  0.075  0.778  0.106]  sum=1.000\nOutput[t=3] (dim=4): [0.621, -0.155, -0.636, -1.186]"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "已对照 pipeline/.cache/2026-12-21/raw_sources.json、GitHub Release API（PyTorch v2.16.0、Claude Code v2.1.353、Ollama v0.40.24）、GitHub Contents/README API（deepseek-ai/DeepJIT、deepseek-ai/FlashMLA）及 arXiv API（2612.28817）逐项完成独立核查：4 条 vendor_news 均为官方一手来源（无二手/聚合域名），发布日期与版本号精确一致（OpenAI 仅保留 RSS 摘要中可核实的事实）；1 篇论文（2612.28817，89 upvotes）标题、21 位作者、全部基准数字（12/5/48/96/45.8%/88.1%/4/240/48）及开源仓库链接已核实；2 个开源仓库描述与 study_points 文件路径均经 API 核实；learning_lab（m1-attention）纯 Python 零依赖代码已本地运行通过且数学推导无误。无条目因无法核实被丢弃。",
+    "verified_at": "2026-12-21T05:46:39Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
+    "github_verified_count": 2,
+    "papers_verified_count": 1,
+    "code_verified": true,
+    "sandbox_dns_fallback": false,
+    "verifier_version": "1.1.0"
+  }
+}

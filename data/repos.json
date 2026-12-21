@@ -1,6 +1,53 @@
 {
-  "updated_at": "2026-12-21T05:43:02Z",
-  "count": 0,
-  "domains": [],
-  "items": []
+  "updated_at": "2026-12-21T05:46:46Z",
+  "count": 2,
+  "domains": [
+    "Inference & Systems"
+  ],
+  "items": [
+    {
+      "id": "repo-deepseek-ai-deepjit",
+      "full_name": "deepseek-ai/DeepJIT",
+      "name": "DeepJIT",
+      "repo_url": "https://github.com/deepseek-ai/DeepJIT",
+      "stars": 503,
+      "forks": 98,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-21T03:56:14Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的轻量级 header-only C++20 运行时库，面向 NVIDIA CUDA GPU 与华为昇腾（Ascend）NPU 提供统一的算子（kernel）JIT 编译、内存/磁盘二级缓存、跨进程/多节点共享缓存（原子目录重命名与 fsync）、延迟初始化与 PyTorch 流集成接口。",
+      "why_interesting": "现代大模型推理系统离不开运行时动态编译自定义算子，而 DeepJIT 把最核心的 JIT 基础设施抽象成结构极清晰的 header-only C++20 工程，并同时涵盖 CUDA（NVCC → CUBIN）与 Ascend（Bisheng + ld.lld）两套工具链，非常适合对照学习底层算子缓存与跨平台运行时设计。",
+      "study_points": [
+        "浏览 include/deep_jit/runtime、backend、cache、utils 四个子目录，理解编译器发现、源码/头文件摘要哈希与后端解耦方式",
+        "阅读 include/deep_jit/python_api.hpp 与 csrc/python_api.cpp，学习如何通过 pybind11 将 C++ JIT 运行时暴露给 Python 并默认复用 PyTorch 流",
+        "对照 README 的 Shared cache 章节，理解分布式文件系统上通过临时目录 + fsync + 原子 rename 实现多进程并发编译缓存的原理",
+        "查看 deep_jit/stubgen.py 与 tests/，学习 C++ 扩展类型存根生成与基础测试组织"
+      ],
+      "issue_date": "2026-12-21",
+      "issue_number": 1
+    },
+    {
+      "id": "repo-deepseek-ai-flashmla",
+      "full_name": "deepseek-ai/FlashMLA",
+      "name": "FlashMLA",
+      "repo_url": "https://github.com/deepseek-ai/FlashMLA",
+      "stars": 13379,
+      "forks": 1319,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T08:27:58Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的高效 Multi-head Latent Attention（MLA）注意力算子库，覆盖 NVIDIA GPU（如 B200 sm100/sm103）与华为昇腾 950 NPU 的稀疏 Prefill/Decoding 及 fused norm+RoPE+attention+RoPE+cast 融合算子，并附带多篇底层优化技术文档。",
+      "why_interesting": "正好与今天的学习实验（手写 Scaled Dot-Product Attention）形成“从公式到工业级算子”的呼应：你既能在纯 Python 里搞懂 Attention 数值稳定性，也能顺着 FlashMLA 的文档与接口看真实推理系统如何融合 norm、RoPE、Attention 与量化 cast。",
+      "study_points": [
+        "先读 docs/20250422-new-kernel-deep-dive.md 与 docs/20260930-ascend-prefill-deep-dive-zh.md（中文），掌握 Attention 算子访存与计算瓶颈优化思路",
+        "阅读 flash_mla/flash_mla_interface.py 与 flash_mla/fused_norm_rope_attn_rope_cast.py，对照 Python 侧接口与算子融合边界",
+        "查看 csrc/params.h、csrc/cuda_kernels 与 csrc/ascend_kernels 目录结构，了解双后端内核代码组织方式",
+        "对照 tests/test-sparse-prefill.py 与 tests/test-fused-norm-rope-attn-rope-cast.py，学习正确性验证与基准测试的写法"
+      ],
+      "issue_date": "2026-12-21",
+      "issue_number": 1
+    }
+  ]
 }

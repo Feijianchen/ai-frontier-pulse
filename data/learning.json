@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T05:43:02Z",
-  "published_count": 0,
+  "updated_at": "2026-12-21T05:46:46Z",
+  "published_count": 1,
   "total_topics": 32,
   "hot_labs_count": 0,
   "modules": [
@@ -26,8 +26,16 @@
             "掌握 Causal Mask（因果掩码）的矩阵实现",
             "用纯 Python 跑通数值稳定的 Attention 并打印权重分布"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-21",
+            "issue_number": 1,
+            "title": "手写 Scaled Dot-Product Attention 与数值稳定性剖析",
+            "type": "micro_lab",
+            "difficulty": "入门",
+            "code_verified": true,
+            "summary": "不依赖 NumPy/PyTorch，用纯 Python 从零实现数值稳定的 Scaled Dot-Product Attention 与 Causal Mask（因果掩码）。通过定量实验直观验证：为什么维度 d_k 增大时必须除以 sqrt(d_k) 才能防止 Softmax 饱和与梯度消失，以及减最大值技巧（log-sum-exp 平移不变性）如何避免 exp() 溢出。"
+          }
         },
         {
           "id": "m1-mha",
