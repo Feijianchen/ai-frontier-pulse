@@ -1,39 +1,6 @@
 {
-  "updated_at": "2026-12-21T04:53:44Z",
-  "count": 1,
-  "domains": [
-    "AI Agents & Tool Use"
-  ],
-  "items": [
-    {
-      "id": "paper-2612-28817",
-      "arxiv_id": "2612.28817",
-      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-      "authors": [
-        "Haoyuan Chen",
-        "Shuo Liang",
-        "Hexin Wang",
-        "Yixing Ma",
-        "Zhongjie Lao",
-        "Hongzhan Lin"
-      ],
-      "published_at": "2026-12-17",
-      "domain": "AI Agents & Tool Use",
-      "difficulty": "进阶",
-      "reproducibility": "官方开源基准仓库已附",
-      "hf_upvotes": 84,
-      "core_intuition": "把“从抽象目标出发推理并执行”的评测思路推进到带物理接触的三维仿真环境：构建了 12 个场景、5 个领域、48 个任务（L1–L4），从“指令抽象度（标准指令 vs 抽象提示，共 96 个变体）”和“控制层级（High-Level 离散导航交互 vs Native 底座/关节/夹爪/传感器控制）”两个维度，综合检验智能体的规则发现、规划、记忆与应急处理能力。",
-      "prerequisites": [
-        "强化学习与环境交互基础",
-        "机器人/具身智能基本概念",
-        "评测基准设计"
-      ],
-      "why_it_matters": "位居本期 Hugging Face Daily Papers 热度榜首（84 upvotes）。它揭示了当前大模型向物理世界迁移时的核心考题：不是“复述清晰步骤”，而是在信息不全、受能量预算约束的环境里自主摸索规则并完成任务。",
-      "paper_url": "https://arxiv.org/abs/2612.28817",
-      "hf_url": "https://huggingface.co/papers/2612.28817",
-      "code_url": "https://github.com/Tulirous/ARC-AGI-3D",
-      "issue_date": "2026-12-20",
-      "issue_number": 1
-    }
-  ]
+  "updated_at": "2026-12-21T05:43:02Z",
+  "count": 0,
+  "domains": [],
+  "items": []
 }

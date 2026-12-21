@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T04:53:44Z",
-  "published_count": 2,
+  "updated_at": "2026-12-21T05:43:02Z",
+  "published_count": 0,
   "total_topics": 32,
   "hot_labs_count": 0,
   "modules": [
@@ -26,16 +26,8 @@
             "掌握 Causal Mask（因果掩码）的矩阵实现",
             "用纯 Python 跑通数值稳定的 Attention 并打印权重分布"
           ],
-          "published": true,
-          "published_info": {
-            "issue_date": "2026-12-20",
-            "issue_number": 1,
-            "title": "手写 Scaled Dot-Product Attention 与数值稳定性剖析",
-            "type": "micro_lab",
-            "difficulty": "入门",
-            "code_verified": true,
-            "summary": "创刊第一课从现代大模型最核心的算子出发：不依赖 PyTorch 或 NumPy，仅用 Python 标准库手写支持数值稳定 Softmax 与因果掩码（Causal Mask）的 Scaled Dot-Product Attention，并用实验亲眼验证为什么必须除以 √d_k。"
-          }
+          "published": false,
+          "published_info": null
         },
         {
           "id": "m1-mha",
@@ -51,16 +43,8 @@
             "理解多头如何在不同子空间捕捉语义关系",
             "计算 MHA / MQA / GQA 的 KV 参数量与显存压缩比"
           ],
-          "published": true,
-          "published_info": {
-            "issue_date": "2026-12-21",
-            "issue_number": 2,
-            "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
-            "type": "micro_lab",
-            "difficulty": "入门",
-            "code_verified": true,
-            "summary": "紧接创刊号手写 Scaled Dot-Product Attention，今天用纯 Python 实现多头子空间切分直觉验证，并定量计算 MHA、GQA 与 MQA 在长上下文推理下的 KV 投影参数量与 KV-Cache 显存压缩比。"
-          }
+          "published": false,
+          "published_info": null
         },
         {
           "id": "m1-rope",
