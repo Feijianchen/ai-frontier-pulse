@@ -714,10 +714,11 @@ def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
     except Exception:
         pass
 
-    # Fallback via git fetch (works reliably even in GitHub-only sandbox proxies)
+    # Fallback via git fetch (works reliably even in GitHub-only sandbox proxies;
+    # single-branch clones populate FETCH_HEAD unless a refspec is passed)
     try:
         res_fetch = subprocess.run(
-            ["git", "fetch", "origin", "sources-cache", "--depth=1"],
+            ["git", "fetch", "origin", "sources-cache:refs/remotes/origin/sources-cache", "--depth=1"],
             cwd=str(ROOT_DIR),
             capture_output=True,
             text=True,
@@ -725,19 +726,20 @@ def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
             check=False,
         )
         if res_fetch.returncode == 0:
-            res_show = subprocess.run(
-                ["git", "show", f"origin/sources-cache:snapshots/{date_str}/raw_sources.json"],
-                cwd=str(ROOT_DIR),
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                timeout=10,
-                check=False,
-            )
-            if res_show.returncode == 0 and res_show.stdout.strip():
-                parsed = json.loads(res_show.stdout)
-                if isinstance(parsed, dict) and parsed.get("date") == date_str:
-                    return parsed
+            for ref in ("FETCH_HEAD", "origin/sources-cache"):
+                res_show = subprocess.run(
+                    ["git", "show", f"{ref}:snapshots/{date_str}/raw_sources.json"],
+                    cwd=str(ROOT_DIR),
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    timeout=10,
+                    check=False,
+                )
+                if res_show.returncode == 0 and res_show.stdout.strip():
+                    parsed = json.loads(res_show.stdout)
+                    if isinstance(parsed, dict) and parsed.get("date") == date_str:
+                        return parsed
     except Exception:
         pass
     return None
