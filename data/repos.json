@@ -1,11 +1,55 @@
 {
-  "updated_at": "2026-12-20T11:50:04Z",
-  "count": 2,
+  "updated_at": "2026-12-21T04:53:44Z",
+  "count": 4,
   "domains": [
     "AI Agents & Tool Use",
+    "Inference & Systems",
+    "ML Foundations",
     "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "repo-rasbt-llms-from-scratch",
+      "full_name": "rasbt/LLMs-from-scratch",
+      "name": "LLMs-from-scratch",
+      "repo_url": "https://github.com/rasbt/LLMs-from-scratch",
+      "stars": 110287,
+      "forks": 17066,
+      "language": "Jupyter Notebook",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-17T03:22:48Z",
+      "domain": "ML Foundations",
+      "summary": "用 PyTorch 从零、分步骤手写实现一个类 ChatGPT 的大语言模型（LLM），包含清晰的 Notebook 教学代码，并持续保持更新。",
+      "why_interesting": "对大三 AI 专业同学来说，与其直接调 `transformers` 黑盒，不如跟着这一经典开源项目把分词、Causal Self-Attention、Transformer Block、预训练和微调完整敲一遍，配合今天 `m1-mha` 微实验效果翻倍。",
+      "study_points": [
+        "对照本栏目 M1 路线图，重点精读 Multi-Head Attention 与 Transformer Block 的张量形状变换",
+        "观察 Causal Mask 注册与 Dropout 在训练/推理态的行为差异",
+        "用小语料跑通最小训练循环，建立对 Loss 下降与显存占用的直观体感"
+      ],
+      "issue_date": "2026-12-21",
+      "issue_number": 2
+    },
+    {
+      "id": "repo-deepseek-ai-flashmla",
+      "full_name": "deepseek-ai/FlashMLA",
+      "name": "FlashMLA",
+      "repo_url": "https://github.com/deepseek-ai/FlashMLA",
+      "stars": 13379,
+      "forks": 1318,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-02T08:27:58Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的高效 Multi-head Latent Attention（MLA）算子库（C++/MIT）。",
+      "why_interesting": "刚好串联起今天的学习实验主线：先在 Python 里搞懂 MHA → GQA → MQA 如何压缩 KV-Cache，再看工业界一线开源库 `FlashMLA` 如何通过潜空间压缩与定制 Kernel 进一步榨干硬件带宽。",
+      "study_points": [
+        "先理解 KV-Cache 在长上下文 Decode 阶段为何成为显存带宽瓶颈",
+        "对比 GQA（减少 KV 头数）与 MLA（低秩潜向量压缩）两条技术路线的核心差异",
+        "了解工业级 C++/CUDA 算子仓库的接口设计、基准测试与构建方式"
+      ],
+      "issue_date": "2026-12-21",
+      "issue_number": 2
+    },
     {
       "id": "repo-graphify-labs-graphify",
       "full_name": "Graphify-Labs/graphify",

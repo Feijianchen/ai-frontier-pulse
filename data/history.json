@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-20T11:50:04Z",
+  "updated_at": "2026-12-21T04:53:44Z",
   "source_urls": {
+    "https://openai.com/index/how-we-built-intelligent-ui": "2026-12-21",
+    "https://openai.com/index/faster-inference-with-etched": "2026-12-21",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.24": "2026-12-21",
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.352": "2026-12-21",
     "https://openai.com/index/introducing-gpt-live-1-2": "2026-12-20",
     "https://github.com/anthropics/claude-code/releases/tag/v2.1.353": "2026-12-20",
     "https://github.com/googleapis/python-genai/releases/tag/v3.12.0": "2026-12-20",
@@ -10,10 +14,13 @@
     "2612.28817": "2026-12-20"
   },
   "github_repos": {
+    "rasbt/llms-from-scratch": "2026-12-21",
+    "deepseek-ai/flashmla": "2026-12-21",
     "graphify-labs/graphify": "2026-12-20",
     "qwenlm/qwen-code": "2026-12-20"
   },
   "curriculum_ids": {
+    "m1-mha": "2026-12-21",
     "m1-attention": "2026-12-20"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T11:50:04Z",
-  "count": 4,
+  "updated_at": "2026-12-21T04:53:44Z",
+  "count": 8,
   "vendors": [
     "Anthropic",
     "Google",
@@ -11,9 +11,86 @@
     "agent_tooling",
     "infra_release",
     "model_release",
+    "research",
     "sdk_update"
   ],
   "items": [
+    {
+      "id": "vn-20261221-openai-intelligent-ui",
+      "vendor": "OpenAI",
+      "title": "OpenAI 分享 ChatGPT Intelligent UI 构建架构：新响应格式 + 服务端编译器 + 原生渲染",
+      "change_type": "research",
+      "date": "2026-12-18",
+      "summary": "OpenAI 发布工程博客介绍 ChatGPT 中 Intelligent UI 的实现方式：结合新的响应格式（response format）、服务端编译器（server-side compiler）、客户端运行时（client runtime）以及跨平台原生渲染器（platform-native renderers）。",
+      "why_it_matters": "说明 AI 产品正在从“纯 Markdown 文本框”演进为“结构化协议 + 编译校验 + 原生交互组件”。如果你在做毕业设计或 Agent 应用，设计一份受约束的 UI 响应协议，比让模型直接吐任意 HTML 更安全可控。",
+      "source_url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "source_label": "OpenAI 官方工程博客",
+      "tags": [
+        "UI",
+        "Compiler",
+        "Agent UX"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261221-openai-etched",
+      "vendor": "OpenAI",
+      "title": "OpenAI × Etched：28 小时构建并优化 Kimi-K3 Kernel，达估算性能上限 97%",
+      "change_type": "infra_release",
+      "date": "2026-12-18",
+      "summary": "OpenAI 公布与推理芯片厂商 Etched 的合作进展：利用 OpenAI 模型加速 Etched 芯片上的推理优化，在 28 小时内完成了一个 Kimi-K3 Kernel 的构建与调优，达到了该 Kernel 估算性能上限的 97%。",
+      "why_it_matters": "“AI 帮人类写底层算子（Kernel）并逼近硬件屋顶线（Roofline）”正从论文走向真实工业工程。对本科生而言，理解 GPU/ASIC 显存带宽与算力瓶颈仍是高含金量的长期基本功。",
+      "source_url": "https://openai.com/index/faster-inference-with-etched",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "Inference",
+        "Hardware",
+        "Kernel"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261221-ollama-molmoweb2",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.24：本地支持 Ai2 MolmoWeb2 浏览器 Agent 家族（2B/4B/9B/27B）",
+      "change_type": "model_release",
+      "date": "2026-12-17",
+      "summary": "Ollama 发布 v0.40.24，正式支持本地运行 Ai2 的开源浏览器智能体家族 `molmoweb2`（提供 2B、4B、9B 和 27B 四种尺寸），它通过读取网页截图来执行浏览器任务（可通过 `ollama pull molmoweb2:9b` 拉取并配合 Ai2 Chrome 扩展使用）。此外 Clef 2 现已支持 Windows 和 Linux，并新增 `ollama launch pi` 插件引导。",
+      "why_it_matters": "多尺寸开源视觉浏览器 Agent 直接落到本地 `ollama` 一行命令可跑，意味着大三同学在消费级显卡或实验室机器上也能低成本复现 GUI/Web Agent 交互实验。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Local LLM",
+        "Browser Agent",
+        "Multimodal"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261221-claude-code-352",
+      "vendor": "Anthropic",
+      "title": "Claude Code v2.1.352：新增 `/code-review --stack` 与 MCP 工具参数级权限规则",
+      "change_type": "agent_tooling",
+      "date": "2026-12-17",
+      "summary": "Anthropic 发布 Claude Code v2.1.352：新增 `/code-review --stack`，支持一次审查整条堆叠分支（stacked branches）并按分支分组展示问题（加 `--comment` 可回写到对应分支的 PR）；在 settings 中支持对单个 MCP 工具参数配置 deny/ask 规则（如 `mcp__github__create_pull_request(repo:acme*)`）；新增 `pluginRedirects` 企业托管迁移配置，并给 `/diff` 增加了多仓库标签页支持。",
+      "why_it_matters": "Agent 安全正从“整把放行或整把拒绝一个工具”细化到“按参数前缀最小权限控制（Least Privilege）”。自己写工具调用系统时，这个设计思路非常值得直接借鉴。",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Agent",
+        "MCP",
+        "Security"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-21",
+      "issue_number": 2
+    },
     {
       "id": "vn-20261220-openai-gpt-live",
       "vendor": "OpenAI",

@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-20T11:50:04Z",
-  "latest_date": "2026-12-20",
+  "updated_at": "2026-12-21T04:53:44Z",
+  "latest_date": "2026-12-21",
   "totals": {
-    "issues": 1,
-    "vendor_news": 4,
+    "issues": 2,
+    "vendor_news": 8,
     "papers": 1,
-    "github_projects": 2,
-    "labs_published": 1,
+    "github_projects": 4,
+    "labs_published": 2,
     "hot_labs_published": 0,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 2,
+      "date": "2026-12-21",
+      "title": "Intelligent UI 架构、本地浏览器 Agent 与 MHA / GQA 显存压缩实测",
+      "summary": "本期聚焦 4 条一手官方动态：OpenAI 分享 ChatGPT Intelligent UI 编译渲染架构及与 Etched 合作优化 Kimi-K3 Kernel（达估算上限 97%）；Ollama v0.40.24 本地支持 Ai2 MolmoWeb2 浏览器 Agent 家族；Claude Code v2.1.352 新增 `/code-review --stack` 与 MCP 参数级权限规则。今日为精读论文《ARC-AGI-3D》第 2/2 天停留日（论文栏持续置顶）。开源推荐 `LLMs-from-scratch` 与 `FlashMLA`；学习实验室解锁 `m1-mha`，用纯 Python 定量对比 MHA / GQA / MQA 的 KV 参数量与显存压缩比。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 1,
       "date": "2026-12-20",
