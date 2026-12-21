@@ -18,12 +18,31 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
+    env:
+      PYTHONIOENCODING: utf-8
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify latest issue (Fail-Closed --strict-live)
+        run: |
+          LATEST_DATE=$(python3 -c "import json; d=json.load(open('data/index.json', encoding='utf-8')); print(d.get('latest_date') or '')")
+          if [ -z "$LATEST_DATE" ]; then
+            echo "No published issues found in data/index.json; skipping verification."
+            exit 0
+          fi
+          ISSUE_FILE="data/issues/${LATEST_DATE}.json"
+          echo "Verifying $ISSUE_FILE in strict-live mode..."
+          CACHE_ARGS=""
+          TMP_CACHE="/tmp/raw_sources_${LATEST_DATE}.json"
+          if curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/sources-cache/snapshots/${LATEST_DATE}/raw_sources.json" -o "$TMP_CACHE"; then
+            echo "Loaded raw_sources cache snapshot for $LATEST_DATE"
+            CACHE_ARGS="--raw-cache $TMP_CACHE"
+          else
+            echo "No sources-cache snapshot found for $LATEST_DATE; running pure live checks."
+          fi
+          python3 pipeline/verify_issue.py "$ISSUE_FILE" --strict-live --skip-dedup $CACHE_ARGS
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,9 +52,11 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       - name: Install dependencies
+        working-directory: web
         run: npm ci
 
       - name: Sync data & build static dashboard
+        working-directory: web
         run: npm run build
 
       - name: Upload Pages artifact

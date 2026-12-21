@@ -8,14 +8,19 @@ AI Frontier Pulse 采用**仓库自包含（Repo-native）**设计：所有抓�
 2. 进入左侧 **Automations** 页面，点击新建定时任务（或直接在对话框输入 `/automation`）。
 3. 按以下参数配置：
    - **Display Name**: `AI Frontier Pulse Daily`
-   - **Schedule**: 每天 `07:30`（时区 `Asia/Shanghai`，即 cron：`CRON_TZ=Asia/Shanghai 30 7 * * *`）
-   - **Model**: 推荐使用你的主力 Gemini 模型（如 `pro` / Gemini Neon）以保证解读深度和审校严谨度
+   - **Schedule**: 每天 `07:00`（北京时间；Antigravity Web 仅支持整点选择，如浏览器为 `GMT+4` 则选 `3:00 AM GMT+4`）
+   - **Model**: 推荐使用 `Gemini Pro` 以保证解读深度和审校严谨度
    - **Prompt**: 复制 [`pipeline/prompt_templates/daily_automation_prompt.md`](../pipeline/prompt_templates/daily_automation_prompt.md) 中的完整指令粘贴进去。
-4. 确认权限后点击 **Enable** 开启（新建任务默认处于暂停/Disabled 状态）。
-5. 建议先点一次 **Run Now** 验证云端容器是否能正常访问 GitHub / arXiv / Hugging Face 并执行 `git push`。
+4. 确认权限后点击 **Create / Enable** 开启。
+5. 建议先点一次 **Run Now** 验证云端容器运行状态。
 
-> **提示**：每次云端任务把 `data/` 推送到 `main` 分支后，GitHub Actions（`.github/workflows/deploy-pages.yml`）会在约 1 分钟内自动重新构建并发布到：
-> `https://Feijianchen.github.io/ai-frontier-pulse/`
+## 全公网双保险架构（解决云端沙盒 DNS 限制）
+
+由于 Antigravity 云端沙盒 VM 的 Python 环境仅允许直连 GitHub 域名，本仓库通过两条免费 GitHub Actions 工作流实现 **零 API Key、全公网核验、零断流**：
+
+1. **每天 `06:45` 北京时间（`.github/workflows/fetch-sources.yml`）**：在公网环境运行 `fetch_sources.py --ci-snapshot`，完整抓齐全部 **23/23** 一手信源（OpenAI / Google / DeepMind / Hugging Face / arXiv / GitHub），存入独立的 `sources-cache` 分支（不污染 `main` 提交记录）。
+2. **每天 `07:00` 北京时间（Antigravity Cloud `AI Frontier Pulse Daily`）**：`fetch_sources.py` 检测到沙盒 DNS 无法解析非 GitHub 域名时，自动从 `sources-cache` 合并当天快照；`verify_issue.py` 对 `raw_sources.json` 中原样命中的非 GitHub 链接允许安全通过（标记 `sandbox_dns_fallback: true`），而**任何未出现在原始快照里的编造链接依旧立即拦截**。
+3. **每次推送到 `main`（`.github/workflows/deploy-pages.yml`）**：在构建上线 GitHub Pages 前，自动在公网环境执行 **`verify_issue.py --strict-live`** 对最新一期做**全网实时复检**——任一 URL/GitHub/arXiv/代码校验失败即终止部署！
 
 ## 本地备用运行方式
 

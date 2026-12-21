@@ -1,0 +1,57 @@
+name: Fetch Primary Sources Cache
+
+on:
+  schedule:
+    # 22:45 UTC = 06:45 Asia/Shanghai (15 min before Antigravity Cloud 07:00 CST run)
+    - cron: '45 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sources-cache
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Compute Asia/Shanghai date & fetch all primary sources
+        id: fetch
+        run: |
+          DATE=$(python3 -c "import datetime as d; print(d.datetime.now(d.timezone(d.timedelta(hours=8))).strftime('%Y-%m-%d'))")
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          python3 pipeline/fetch_sources.py --date "$DATE" --ci-snapshot --no-cache-fallback
+
+      - name: Publish snapshot to orphan sources-cache branch
+        run: |
+          DATE="${{ steps.fetch.outputs.date }}"
+          TMP_DIR=$(mktemp -d)
+          mkdir -p "$TMP_DIR/snapshots/$DATE"
+          cp "pipeline/.cache/$DATE/raw_sources.json" "$TMP_DIR/snapshots/$DATE/raw_sources.json"
+          cp "pipeline/.cache/$DATE/candidates.md" "$TMP_DIR/snapshots/$DATE/candidates.md"
+          DATE="$DATE" python3 - "$TMP_DIR/snapshots/latest.json" <<'PY'
+          import datetime as dt, json, os, sys
+          payload = {
+              "date": os.environ["DATE"],
+              "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "origin": "github-actions-sources-cache",
+          }
+          with open(sys.argv[1], "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+          cd "$TMP_DIR"
+          git init -b sources-cache
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/
+          git commit -m "chore(cache): update primary sources snapshot ($DATE)"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sources-cache

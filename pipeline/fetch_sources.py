@@ -700,10 +700,55 @@ def build_candidates_markdown(payload: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
+    """Fetch pre-fetched primary sources snapshot from GitHub Actions sources-cache branch."""
+    raw_url = (
+        f"https://raw.githubusercontent.com/Feijianchen/ai-frontier-pulse/"
+        f"sources-cache/snapshots/{date_str}/raw_sources.json"
+    )
+    try:
+        _, data, _ = http_get_bytes(raw_url, timeout=15)
+        parsed = json.loads(data.decode("utf-8"))
+        if isinstance(parsed, dict) and parsed.get("date") == date_str:
+            return parsed
+    except Exception:
+        pass
+
+    # Fallback via git fetch (works reliably even in GitHub-only sandbox proxies)
+    try:
+        res_fetch = subprocess.run(
+            ["git", "fetch", "origin", "sources-cache", "--depth=1"],
+            cwd=str(ROOT_DIR),
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        if res_fetch.returncode == 0:
+            res_show = subprocess.run(
+                ["git", "show", f"origin/sources-cache:snapshots/{date_str}/raw_sources.json"],
+                cwd=str(ROOT_DIR),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=10,
+                check=False,
+            )
+            if res_show.returncode == 0 and res_show.stdout.strip():
+                parsed = json.loads(res_show.stdout)
+                if isinstance(parsed, dict) and parsed.get("date") == date_str:
+                    return parsed
+    except Exception:
+        pass
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch primary AI intelligence sources.")
     parser.add_argument("--date", default=shanghai_today(), help="Target issue date (YYYY-MM-DD, default Asia/Shanghai today)")
     parser.add_argument("--out", default=None, help="Output JSON path (default pipeline/.cache/<date>/raw_sources.json)")
+    parser.add_argument("--ci-snapshot", action="store_true", help="Tag output as a GitHub Actions sources-cache snapshot")
+    parser.add_argument("--no-cache-fallback", action="store_true", help="Disable automatic fallback merge from sources-cache branch")
     args = parser.parse_args()
 
     sources = json.loads((CONFIG_DIR / "sources.json").read_text(encoding="utf-8"))
@@ -772,6 +817,67 @@ def main() -> int:
             fetch_report.append(rep)
             arxiv_recent.extend(items)
 
+    # Auto-fallback to GitHub Actions sources-cache branch if non-GitHub feeds/papers failed (e.g. sandbox DNS)
+    snapshot_origin = "github-actions-sources-cache" if args.ci_snapshot else "local"
+    non_gh_failed = any(
+        r.get("error") is not None and r.get("kind") in ("feed", "papers")
+        for r in fetch_report
+    )
+    if non_gh_failed and not args.no_cache_fallback and not args.ci_snapshot:
+        cached = fetch_sources_cache_snapshot(args.date)
+        if cached:
+            print(f"[fetch_sources] Non-GitHub DNS/network failure detected; merging fresh sources-cache snapshot for {args.date}...")
+            cached_rep_by_id = {r.get("id"): r for r in cached.get("fetch_report", [])}
+            merged_report: list[dict[str, Any]] = []
+            merged_feed_ids: set[str] = set()
+            merged_hf = False
+            merged_arxiv = False
+
+            for rep in fetch_report:
+                rid = rep.get("id")
+                crep = cached_rep_by_id.get(rid)
+                if rep.get("error") is not None and crep and crep.get("error") is None:
+                    merged_entry = {**crep, "via_cache": True}
+                    merged_report.append(merged_entry)
+                    if rep.get("kind") == "feed":
+                        merged_feed_ids.add(str(rid))
+                    elif rid == "hf-daily-papers":
+                        merged_hf = True
+                    elif rid == "arxiv-recent":
+                        merged_arxiv = True
+                else:
+                    merged_report.append(rep)
+            fetch_report = merged_report
+
+            if merged_feed_ids:
+                existing_feeds = [x for x in vendor_feed_items if x.get("source_id") not in merged_feed_ids]
+                cached_feeds = []
+                for x in cached.get("vendor_feed_items", []):
+                    if x.get("source_id") in merged_feed_ids:
+                        cached_feeds.append({
+                            **x,
+                            "already_published": x.get("url", "") in history["source_urls"],
+                        })
+                vendor_feed_items = existing_feeds + cached_feeds
+
+            if merged_hf:
+                hf_daily_papers = [
+                    {**x, "already_published": str(x.get("arxiv_id", "")) in history["arxiv_ids"]}
+                    for x in cached.get("hf_daily_papers", [])
+                ]
+
+            if merged_arxiv:
+                arxiv_recent = [
+                    {**x, "already_published": str(x.get("arxiv_id", "")) in history["arxiv_ids"]}
+                    for x in cached.get("arxiv_recent", [])
+                ]
+
+            snapshot_origin = "merged-github-actions-sources-cache"
+            ok_after = sum(1 for r in fetch_report if r.get("error") is None)
+            print(f"[fetch_sources] Merged fresh GitHub Actions sources-cache snapshot for {args.date} (OK: {ok_after}/{len(fetch_report)})")
+        else:
+            print(f"[fetch_sources] WARN: No matching sources-cache snapshot found for {args.date}")
+
     # Sort releases newest first
     github_releases.sort(key=lambda x: x.get("published_at", ""), reverse=True)
     # Sort trending candidates by stars descending
@@ -785,7 +891,8 @@ def main() -> int:
     total_sources = len(fetch_report)
 
     payload = {
-        "schema_version": "1.1.0",
+        "schema_version": "1.2.0",
+        "snapshot_origin": snapshot_origin,
         "date": args.date,
         "weekday": target_dt.strftime("%a"),
         "fetched_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

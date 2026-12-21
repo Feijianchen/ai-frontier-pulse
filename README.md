@@ -159,9 +159,13 @@ ai-frontier-pulse/
 
 ## 云端无人值守定时运行
 
-本项目为 **Antigravity Web（Cloud Scheduled Automations）** 原生设计，配置一次后每天北京时间 **`07:30`**（`CRON_TZ=Asia/Shanghai 30 7 * * *`）自动在云端隔离环境执行抓取、核验、索引并 `git push`，约 1 分钟后 GitHub Actions 自动刷新线上站点——**全程无需开电脑**。
+本项目为 **Antigravity Web（Cloud Scheduled Automations）+ GitHub Actions** 双保险架构设计——**无需开电脑、无需额外 API Key**：
 
-- 1 分钟详细配置指南：[`docs/ANTIGRAVITY_CLOUD_SETUP.md`](docs/ANTIGRAVITY_CLOUD_SETUP.md)
+1. **`06:45` 北京时间**：[`fetch-sources.yml`](.github/workflows/fetch-sources.yml) 在公网环境抓齐 23/23 一手信源，写入独立的 `sources-cache` 分支。
+2. **`07:00` 北京时间**：Antigravity 云端 `Gemini Pro` 自动合并当天快照、完成解读/审校/代码实验并推送到 `main`。
+3. **推送即复检**：[`deploy-pages.yml`](.github/workflows/deploy-pages.yml) 在构建网页前执行 `verify_issue.py --strict-live` 全网实时复检，全部通过才上线 GitHub Pages。
+
+- 详细配置指南：[`docs/ANTIGRAVITY_CLOUD_SETUP.md`](docs/ANTIGRAVITY_CLOUD_SETUP.md)
 - 云端定时任务 Prompt 模板：[`pipeline/prompt_templates/daily_automation_prompt.md`](pipeline/prompt_templates/daily_automation_prompt.md)
 
 ---
