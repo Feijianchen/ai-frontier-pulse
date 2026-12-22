@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "count": 4,
+  "updated_at": "2026-12-22T23:05:31Z",
+  "count": 8,
   "vendors": [
     "Anthropic",
+    "Google DeepMind",
     "Ollama",
     "OpenAI",
     "PyTorch"
@@ -10,9 +11,88 @@
   "change_types": [
     "infra_release",
     "model_release",
+    "research",
+    "sdk_update",
     "tool_release"
   ],
   "items": [
+    {
+      "id": "vn-20261223-anthropic-claude-code-2-1-354",
+      "vendor": "Anthropic",
+      "title": "Claude Code v2.1.354：默认接入 Claude Opus 5.6 与 Sonnet 5.6（1M 上下文）",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "Anthropic 发布 Claude Code v2.1.354，新增 Claude Opus 5.6（claude-opus-5-6，1M 上下文，$4/$20 per Mtok）与 Claude Sonnet 5.6（claude-sonnet-5-6，1M 上下文，$2/$10 per Mtok），两者在大多数套餐与提供商上成为新的默认 Opus/Sonnet 模型。两个模型的默认 effort 均从 medium 开始，此前为 5.5 保存的 effort 级别或 auto-compact 窗口不会自动继承（需通过 /effort 或 /autocompact 重设）；Enterprise 套餐默认关闭 5.6，需管理员开启；Amazon Bedrock 的 Mantle 端点（bedrock-mantle）暂不可用。同版本还新增 sandbox.filesystem.ask（需人工批准才允许沙箱命令访问的路径）、Shift+Up/Down 调节 effort 快捷键、MEMORY.md 超出 200 行或 25KB 加载上限时的启动警告与 /status 提示，并修复了 claude -p --json-schema 在内容过滤中止回复时仍报告成功的回归问题（v2.1.353 引入）。",
+      "why_it_matters": "定价透明的 1M 上下文新一代编码默认模型落地，同时 sandbox.filesystem.ask 与 MEMORY.md 容量告警直接反映了长周期 Agent 工程中权限最小化与上下文预算管理的现实痛点。",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "source_label": "Anthropic GitHub Release v2.1.354",
+      "tags": [
+        "Claude",
+        "AI Agents",
+        "Pricing",
+        "CLI"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261223-anthropic-sdk-python-2-25-0",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.25.0：新增响应续写（Resumption）与服务端超时控制",
+      "change_type": "sdk_update",
+      "date": "2026-12-22",
+      "summary": "Anthropic 发布 Python SDK v2.25.0：通过 resumption-2026-10-08 beta 请求头并启用 resumption，可在响应触及限制停止后继续生成；新增 server_timeout_minutes 控制服务端处理时长，以及 BetaAutoResumeMiddleware 中间件。在流式响应中，启用 resumption 且内容块被截断时，beta content_block_stop 事件的 content_block 现可为 BetaIncompleteContentBlock；beta 类型中的 stop_details 改为 union（读取 refusal 字段前需先判断类型），并新增 schema_enforcement_failed。此外，threads 支持凭 token 恢复轮次，新增 Claude Tag Bundle 创建、重命名及凭据/域名支持，并将示例更新为 Claude Opus 5.6 与 Sonnet 5.6。",
+      "why_it_matters": "长输出与多步推理场景极易触及单次请求时限或输出上限；官方 SDK 将断点续写（BetaIncompleteContentBlock + BetaAutoResumeMiddleware）原语化，是学习高可靠 LLM 客户端状态机与流式协议设计的极佳范例。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "source_label": "Anthropic SDK GitHub Release v2.25.0",
+      "tags": [
+        "SDK",
+        "Streaming",
+        "Resumption"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261223-openai-python-3-75-0",
+      "vendor": "OpenAI",
+      "title": "openai-python v3.75.0：新增成本筛选器、429 重试截止时间与异步计费暂停共享",
+      "change_type": "sdk_update",
+      "date": "2026-12-22",
+      "summary": "OpenAI 发布 Python SDK v3.75.0：API 侧新增模型家族（model family）与 API 来源成本筛选器（#4434），并支持通过已保存的 request ID 或图像引用执行图像编辑（#4543）。可靠性方面，embeddings 支持在异步 worker 间共享已验证的计费暂停状态（#4528），为服务端指示的 429 重试设置截止时间（#4544），修复 Responses 工具运行器在取消后仍继续重试的问题（#4534），并用 anyOf 编码互不相交的 Pydantic tagged union（#4531）。同时补充了 Responses 限流协同、embedding/Responses 计费暂停共享等并发示例。",
+      "why_it_matters": "生产级 AI 应用的大部分故障来自并发重试风暴、账单限流扩散与结构化 Schema 兼容问题；读一下 v3.75.0 的 PR 变更清单，能直观理解工业界 SDK 在客户端韧性上关注的细节。",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
+      "source_label": "OpenAI Python SDK Release v3.75.0",
+      "tags": [
+        "SDK",
+        "Reliability",
+        "API"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261223-deepmind-security-oversight",
+      "vendor": "Google DeepMind",
+      "title": "Bringing real-time security oversight to AI agents",
+      "change_type": "research",
+      "date": "2026-12-22",
+      "summary": "Google DeepMind 在官方博客发布关于其内置安全监督智能体（built-in security oversight agent）的早期评估文章。根据官方 RSS 摘要，该文探讨了为 AI Agents 引入实时安全监督机制的初步评估结果。",
+      "why_it_matters": "随着自主 Agent 接入代码执行、浏览器与外部工具，单靠前置静态提示词已不足以防控运行期风险；将独立的实时监督 Agent 作为系统级护栏正成为前沿实验室的重点方向。",
+      "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source_label": "Google DeepMind Official Blog",
+      "tags": [
+        "AI Safety",
+        "AI Agents",
+        "Security"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
     {
       "id": "vn-20261221-openai-gpt-live-1-2",
       "vendor": "OpenAI",

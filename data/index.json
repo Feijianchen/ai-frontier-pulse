@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-21T05:46:46Z",
-  "latest_date": "2026-12-21",
+  "updated_at": "2026-12-22T23:05:31Z",
+  "latest_date": "2026-12-23",
   "totals": {
-    "issues": 1,
-    "vendor_news": 4,
-    "papers": 1,
-    "github_projects": 2,
+    "issues": 2,
+    "vendor_news": 8,
+    "papers": 2,
+    "github_projects": 4,
     "labs_published": 1,
-    "hot_labs_published": 0,
+    "hot_labs_published": 1,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 2,
+      "date": "2026-12-23",
+      "title": "AI Frontier Pulse #2 · Claude Opus/Sonnet 5.6、Resumption 续写 API 与代码检索隐藏正样本",
+      "summary": "第 2 期（周三热点实验日）：追踪 Anthropic Claude Code v2.1.354 默认接入 Claude Opus 5.6 与 Sonnet 5.6（1M 上下文）、anthropic-sdk-python v2.25.0 新增 Resumption 续写与服务端超时控制、openai-python v3.75.0 新增成本过滤与 429 重试截止时间、以及 Google DeepMind 发布内置安全监督 Agent 早期评估；开启新 2 日论文精读周期，聚焦 HF 榜首代码检索评测论文 Hidden Positives（74 upvotes）；开源精读精选 QwenLM/FlashQLA 与 deepseek-ai/DeepInfer；周三热点动手实验用纯 Python 复现不完整标注导致的排名反转偏差。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 1,
       "date": "2026-12-21",

@@ -1,10 +1,54 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "count": 2,
+  "updated_at": "2026-12-22T23:05:31Z",
+  "count": 4,
   "domains": [
     "Inference & Systems"
   ],
   "items": [
+    {
+      "id": "repo-qwenlm-flashqla",
+      "full_name": "QwenLM/FlashQLA",
+      "name": "FlashQLA",
+      "repo_url": "https://github.com/QwenLM/FlashQLA",
+      "stars": 798,
+      "forks": 100,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-22T10:40:17Z",
+      "domain": "Inference & Systems",
+      "summary": "Qwen 团队开源的高性能线性注意力（linear attention）算子库，基于 TileLang 构建。面向 GDN（Gated DeltaNet）Chunked Prefill 的前向与反向过程进行算子融合与代数重构，在单张 NVIDIA Hopper 或 Blackwell GPU 上相对 FLA Triton 内核实现 1.7–3.1x 前向加速和最高 4.4x 反向加速；在 8 卡、最高 1M tokens 上下文下，双层上下文并行（Dual CP）相对 FLA KCP 实现最高 4.8x 前向加速和 4.4x 前后向联合加速。",
+      "why_interesting": "随着长上下文与混合线性注意力架构日益普及，除了标准 Softmax Attention，理解分块 Gated Delta Rule 与上下文并行（inter/intra 两级 CP）正成为大模型系统方向的重要基本功；该项目代码结构紧凑，还附带完整的纯参考实现与单测，学习曲线友好。",
+      "study_points": [
+        "先看 tests/ref_gdr.py 与 tests/ref_cp.py，用参考实现搞懂 Gated Delta Rule 与跨卡/卡内两级 CP 的数学语义",
+        "浏览 flash_qla/ops/gated_delta_rule/chunk/ 下的 hopper/、blackwell/、blackwell_sm120/、cp/ 与 warmup.py，对照不同 GPU 架构的 TileLang 内核组织",
+        "阅读 README 中的 v0.1.4 更新说明，了解 TF32x3/FP32 数值修正与 ZigZag 负载均衡思路，并对照 tests/test_cp_kernels.py 与 tests/test_cp_zigzag_e2e.py",
+        "查看 docs/Userguide_Zhenwu-M890P.md 与 benchmark/ 目录，理解跨硬件后端适配与性能评测组织方式"
+      ],
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
+    {
+      "id": "repo-deepseek-ai-deepinfer",
+      "full_name": "deepseek-ai/DeepInfer",
+      "name": "DeepInfer",
+      "repo_url": "https://github.com/deepseek-ai/DeepInfer",
+      "stars": 28204,
+      "forks": 3545,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:18:04Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的生产级大模型离线推理框架，当前支持 DeepSeek-V4.1-Flash（NVIDIA SM100 GPU 与华为昇腾 950 NPU aarch64 主机）。集成 FlashMLA、DeepGEMM、DeepEP、TileKernels、DeepSelect 及自定义 TileLang 算子，支持 Attention DP/平衡 CP、MoE EP+EPLB、DSpark 与置信度调度验证、SWA 有界重放、异步调度、批不变推理（DEEPINFER_BATCH_INVARIANT=1）、确定性采样及结构化输出；注：该开源版不包含 KV cache 系统、完整的 VE/Prefill/Decode 分离调度及 DP 副本负载均衡。",
+      "why_interesting": "极少有机会直接看到支撑前沿大模型大规模线上服务的真实推理引擎架构；尤其“批不变推理（batch-invariant inference）”与“确定性采样”特性，对做可复现评测和推理系统课程设计极具参考价值。",
+      "study_points": [
+        "先读 doc/inference_deployment_qa.md，把握完整线上部署架构中开源部分与外部组件（KV cache 系统、PD 分离、负载均衡）的边界",
+        "阅读 deepinfer/engine/llm_engine.py、arg_utils.py 与 stats_logger.py，理解异步调度（CPU 调度与设备执行重叠）的主循环结构",
+        "浏览 deepinfer/model_executor/layers/tilelang_ops/（如 dflash.py、fused_sample.py、load_paged_kv_cache.py、structure_output.py、swa_index.py），了解高层引擎如何组织 TileLang 自定义算子",
+        "运行或阅读 examples/offline_inference.py、examples/_structured_output.py 与 examples/benchmark.py，学习结构化输出约束与吞吐评测入口"
+      ],
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
     {
       "id": "repo-deepseek-ai-deepjit",
       "full_name": "deepseek-ai/DeepJIT",
