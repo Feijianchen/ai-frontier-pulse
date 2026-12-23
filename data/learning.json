@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "published_count": 1,
+  "updated_at": "2026-12-23T23:10:52Z",
+  "published_count": 2,
   "total_topics": 32,
   "hot_labs_count": 0,
   "modules": [
@@ -51,8 +51,16 @@
             "理解多头如何在不同子空间捕捉语义关系",
             "计算 MHA / MQA / GQA 的 KV 参数量与显存压缩比"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-24",
+            "issue_number": 2,
+            "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
+            "type": "micro_lab",
+            "difficulty": "入门",
+            "code_verified": true,
+            "summary": "在上一节单头 Scaled Dot-Product Attention 的基础上，用零依赖纯 Python 统一实现 Multi-Head Attention (MHA)、Grouped-Query Attention (GQA) 与 Multi-Query Attention (MQA)。通过代码直接验证：多个注意力头如何在独立投影子空间产生差异化的关注分布，以及共享 KV 头如何按分组比例成倍压缩 KV 参数量与推理期 KV-Cache 显存占用。"
+          }
         },
         {
           "id": "m1-rope",

@@ -1,10 +1,55 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "count": 2,
+  "updated_at": "2026-12-23T23:10:52Z",
+  "count": 4,
   "domains": [
+    "AI Agents & Tool Use",
     "Inference & Systems"
   ],
   "items": [
+    {
+      "id": "repo-deepseek-ai-deepep",
+      "full_name": "deepseek-ai/DeepEP",
+      "name": "DeepEP",
+      "repo_url": "https://github.com/deepseek-ai/DeepEP",
+      "stars": 10545,
+      "forks": 1589,
+      "language": "Cuda",
+      "license": "MIT",
+      "pushed_at": "2026-12-14T05:49:25Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的高性能通信库 DeepEP（DeepEveryParallel），面向机器学习训练与推理提供高吞吐、低延迟的专家并行（EP）all-to-all GPU 内核（用于 MoE dispatch 与 combine，包含 FP8 dispatch），以及面向冗余专家的 NVLink 权重与梯度交换。此外还提供流水线并行（PP）、上下文并行（CP）、数据并行（DP）与远程内存访问（Engram）的实验性原语；通信内核通过 DeepJIT 在运行时编译。V2.5/V2.6 已将缓冲区拆分为 EPBuffer、EngramBuffer、PPBuffer 与 BucketBuffer（共享 BufferBase 生命周期），移除 V1 与 NVSHMEM 依赖，并新增动态冗余专家负载均衡原语与 Ascend 950 对应仓库 DeepEP-Ascend。",
+      "why_interesting": "理解 MoE 大模型为何在分布式集群中存在通信瓶颈，读 DeepEP 比只看论文框图直观得多。它还与创刊第 1 期精选的 DeepJIT 直接衔接，能让你完整串起“运行时编译内核 + 分布式专家通信”两层系统栈。",
+      "study_points": [
+        "阅读 deep_ep/buffers/（base.py、allocator.py、ep.py、bucket.py、engram.py、pp.py），理解对称张量分配与四类通信缓冲区抽象",
+        "浏览 deep_ep/comm/（barrier.py、handle.py、stream.py），学习跨卡同步、句柄传递与 CUDA 流管理方式",
+        "对照 csrc/kernels/（ep/、bucket/、comm/、driver/、engram/、pp/）与 csrc/python_api.cpp，了解 GPU 通信内核与 Python 扩展接口分层",
+        "查看 tests/ep/（test_ep.py、test_lb_get_redundancy_mapping.py、test_prefetch_weights.py、test_reduce_grads.py），结合 README 理解冗余专家权重预取与梯度规约测试"
+      ],
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
+    {
+      "id": "repo-qwenlm-qwen-code",
+      "full_name": "QwenLM/qwen-code",
+      "name": "qwen-code",
+      "repo_url": "https://github.com/QwenLM/qwen-code",
+      "stars": 31545,
+      "forks": 3656,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-23T23:09:38Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "QwenLM 开源的多端 AI 编码代理（覆盖终端、IDE、桌面、浏览器与聊天工具），内置 Auto-Memory、Skills、SubAgents 与 MCP 支持，并提供 SDK；协议层面兼容 OpenAI、Anthropic、Gemini 与 Qwen API 以及本地模型（Ollama / vLLM），可在运行时切换。README 同时介绍 Qwen Code 1.0 Preview 已融合 Qoder 与 Qwen Code 的 agent harness 能力。",
+      "why_interesting": "对想做 AI Agent 工程项目的本科生而言，Qwen Code 是一座结构清晰的工业级 TypeScript 源码范本：可以直接看到真实的 Agent Loop、MCP OAuth 与鉴权刷新、后台 SubAgent 恢复以及多协议模型适配是如何落地的。",
+      "study_points": [
+        "精读 packages/core/src/core/agent-loop.ts 与 baseLlmClient.ts，拆解生产级 Agent 主循环与多模型路由骨架",
+        "阅读 packages/core/src/agents/（如 background-tasks.ts、background-agent-resume.ts、agent-transcript.ts），学习异步子代理任务与会话恢复设计",
+        "查看 packages/core/src/mcp/（oauth-provider.ts、oauth-token-storage.ts、configHash.ts），理解 MCP 客户端配置哈希与 OAuth 令牌存储管理",
+        "浏览 packages/harness/（README.md、cli/、core/），观察独立 agent harness 模块的工程拆分边界"
+      ],
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
     {
       "id": "repo-deepseek-ai-deepjit",
       "full_name": "deepseek-ai/DeepJIT",

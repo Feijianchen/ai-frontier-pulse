@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-21T05:46:46Z",
-  "latest_date": "2026-12-21",
+  "updated_at": "2026-12-23T23:10:52Z",
+  "latest_date": "2026-12-24",
   "totals": {
-    "issues": 1,
-    "vendor_news": 4,
-    "papers": 1,
-    "github_projects": 2,
-    "labs_published": 1,
+    "issues": 2,
+    "vendor_news": 8,
+    "papers": 2,
+    "github_projects": 4,
+    "labs_published": 2,
     "hot_labs_published": 0,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 2,
+      "date": "2026-12-24",
+      "title": "AI Frontier Pulse #2 · Claude 5.6 SDK、GPT-6.2 Cyber、RwR 特征上采样与手写 MHA/GQA 对比",
+      "summary": "追踪 Anthropic Python SDK v2.24.0 新增 claude-opus-5-6 / claude-sonnet-5-6 与 thinking titles（beta）、OpenAI 更新 safety cases 安全评估框架、发布面向漏洞研究与二进制逆向的 GPT-6.2 Cyber，以及 Ollama v0.40.25 升级 mlxrunner 与 llama.cpp b13494；新 2 日精读论文选出 HF Daily Papers 榜首 RwR（免重建损失的通用视觉特征上采样）；开源精选涵盖 MoE 通信库 DeepEP 与多模型开源编码代理 Qwen Code；动手实验对比手写 MHA / GQA / MQA 并核算 KV-Cache 显存压缩比。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 1,
       "date": "2026-12-21",

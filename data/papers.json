@@ -1,10 +1,41 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "count": 1,
+  "updated_at": "2026-12-23T23:10:52Z",
+  "count": 2,
   "domains": [
-    "AI Agents & Tool Use"
+    "AI Agents & Tool Use",
+    "Multimodal & Vision"
   ],
   "items": [
+    {
+      "id": "paper-2612-36271",
+      "arxiv_id": "2612.36271",
+      "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+      "authors": [
+        "MinKyu Lee",
+        "Eunseo Koh",
+        "Kangmin Seo",
+        "Hyun-Cheol Kim",
+        "Hyon-Gon Choo",
+        "Jae-Pil Heo"
+      ],
+      "published_at": "2026-12-22",
+      "domain": "Multimodal & Vision",
+      "difficulty": "进阶",
+      "reproducibility": "代码计划于 2027 年 1 月开源（MIT，GitHub 仓库已建）",
+      "hf_upvotes": 25,
+      "core_intuition": "通用特征上采样器（universal feature upsamplers）通过预测聚合核（predicted kernel）对任意视觉基础模型（VFM）的低分辨率（LR）特征进行加权聚合，从而恢复高分辨率（HR）特征。作者指出，现有方法仅通过输出级重建损失间接监督聚合核，容易学到 RGB 外观或空间邻近度等低层捷径，而非真正的语义一致性。论文发现，直接由 HR–LR 特征亲和度（feature affinity）构造的 oracle kernel 在无需任何训练的情况下，表现就已超过近期 SOTA 学习型特征上采样器。受此启发，作者提出 RwR（Reconstruction without Reconstruction Loss），直接利用 HR–LR 特征相似度来监督预测核，单个检查点即可跨多种视觉基础模型迁移。据官方 GitHub README 公布的对比排名，RwR 在 VOC、ADE20K、NYUv2、RADSeg、COD10K、DIS5K、VOC @4 与 NYUv2 @4 全部 8 项精度指标（@4 表示物体边界 4 像素内精度）排名第 1，且在 RTX 3090 上以 19.24 FPS（仅上采样器本身）成为对比的 4 种通用上采样器（AnyUp、NAF、PixelUp、RwR）中最快的方案。",
+      "prerequisites": [
+        "视觉基础模型（VFM）特征图与空间下采样概念",
+        "基于核函数 / 注意力权重的加权聚合（similarity affinity）",
+        "语义分割与特征重建损失基础"
+      ],
+      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（25 upvotes），提出了一个非常漂亮且可迁移的研究洞见：与其只监督最终输出而放任中间权重学捷径，不如直接寻找并监督更有信息量的“理想聚合核（oracle kernel）”。其“基于特征亲和度做加权聚合”的思路也与今日动手实验的 Attention 机制一脉相承。",
+      "paper_url": "https://arxiv.org/abs/2612.36271",
+      "hf_url": "https://huggingface.co/papers/2612.36271",
+      "code_url": "https://github.com/2minkyulee/RwR",
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
     {
       "id": "paper-2612-28817",
       "arxiv_id": "2612.28817",

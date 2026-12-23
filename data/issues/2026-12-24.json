@@ -1,0 +1,190 @@
+{
+  "issue_number": 2,
+  "date": "2026-12-24",
+  "title": "AI Frontier Pulse #2 · Claude 5.6 SDK、GPT-6.2 Cyber、RwR 特征上采样与手写 MHA/GQA 对比",
+  "summary": "追踪 Anthropic Python SDK v2.24.0 新增 claude-opus-5-6 / claude-sonnet-5-6 与 thinking titles（beta）、OpenAI 更新 safety cases 安全评估框架、发布面向漏洞研究与二进制逆向的 GPT-6.2 Cyber，以及 Ollama v0.40.25 升级 mlxrunner 与 llama.cpp b13494；新 2 日精读论文选出 HF Daily Papers 榜首 RwR（免重建损失的通用视觉特征上采样）；开源精选涵盖 MoE 通信库 DeepEP 与多模型开源编码代理 Qwen Code；动手实验对比手写 MHA / GQA / MQA 并核算 KV-Cache 显存压缩比。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261224-anthropic-sdk-python-2-24-0",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.24.0：新增 claude-opus-5-6、claude-sonnet-5-6 与 thinking titles（beta）",
+      "change_type": "sdk_release",
+      "date": "2026-12-21",
+      "summary": "Anthropic 发布 anthropic-sdk-python v2.24.0，在 API 类型与接口中新增 claude-opus-5-6 与 claude-sonnet-5-6 模型标识、schema_enforcement_failed 停止原因（stop reason）以及 thinking titles（beta）。同版本还包括：为更多删除响应增加按资源命名的 ID 字段并弃用 id、新增 Academy enrollments 支持、为消息创建新增 cmek_not_approved 错误码、移除删除 Admin API keys 的接口、为 Google Cloud 客户端增加 webhook_key 参数，并更新了 frontier_llm 拒答类别说明（提示邻近 AI 研究可能触发 frontier_llm 拒答）。",
+      "why_it_matters": "SDK 变更往往最先暴露生产级模型生态的新契约：schema_enforcement_failed 说明结构化输出约束失败已被提升为一等 stop reason 便于调用方显式处理，thinking titles（beta）也为推理过程展示提供了标准字段。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "source_label": "Anthropic Python SDK Release v2.24.0",
+      "tags": [
+        "SDK",
+        "Structured Output",
+        "API"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261224-openai-safety-cases-update",
+      "vendor": "OpenAI",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "change_type": "safety_policy",
+      "date": "2026-12-22",
+      "summary": "OpenAI 更新了其安全案例（safety cases）方法论说明。根据官方公告摘要，OpenAI 使用 safety cases 来决定何时启动或暂停一次模型训练，并阐述了团队如何围绕对齐（alignment）、隔离约束（containment）与监控（monitoring）进行评估。",
+      "why_it_matters": "随着前沿模型能力提升，AI 安全评估正从“上线前一次性测试”前移到“训练启动与暂停门控”阶段。了解 alignment、containment 与 monitoring 三大支柱有助于建立对前沿实验室治理流程的基本认知。",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "source_label": "OpenAI Official News",
+      "tags": [
+        "AI Safety",
+        "Governance",
+        "Training"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261224-openai-gpt-6-2-cyber",
+      "vendor": "OpenAI",
+      "title": "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "OpenAI 发布面向网络安全领域的新模型 GPT-6.2 Cyber，同时介绍 Daybreak 中的 cyber-critical models。根据官方公告摘要，GPT-6.2 Cyber 面向漏洞研究（vulnerability research）与二进制逆向工程（binary reverse engineering），并通过 Daybreak Red 提供早期访问。",
+      "why_it_matters": "通用大模型之外，面向高风险垂直能力（如漏洞挖掘与逆向分析）的专用模型开始采用受控分级访问机制（如 Daybreak Red）发布，体现了能力演进与安全分发策略的同步分化。",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source_label": "OpenAI Official News",
+      "tags": [
+        "Security",
+        "Model Release",
+        "Access Control"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261224-ollama-0-40-25",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.25：mlxrunner 新增 NemoChonk（Mistral 5）与 muse-glimmer-1.5，llama.cpp 升至 b13494",
+      "change_type": "infra_release",
+      "date": "2026-12-19",
+      "summary": "Ollama 发布 v0.40.25（正式标记非预发布；变更对比链接指向 v0.40.24...v0.40.25-rc0），主要更新包括：mlxrunner 支持在单次验证后继续草稿下一块（draft the next block behind a lone verification，PR #20590）、mlxrunner 新增 NemoChonk（Mistral 5）并支持量化主干权重导入（quantized trunk import，PR #20649）、新增 muse-glimmer-1.5 支持（PR #20680）、llama.cpp 版本升级至 b13494（PR #20676）、在无图形界面 Linux 上跳过登录时打开浏览器（PR #20662），以及修复 mlxrunner 将形似控制 token 的消息文本误判而非按普通文本分词的问题（PR #20661）。",
+      "why_it_matters": "这几条改动都是非常扎实的本地推理工程细节：控制 token 注入防护、无头服务器登录体验、MLX 后端草稿解码流水线优化以及 llama.cpp 上游跟进，很适合本科生对照理解推理引擎的日常演进。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source_label": "Ollama GitHub Release v0.40.25",
+      "tags": [
+        "Local Inference",
+        "MLX",
+        "llama.cpp"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-2612-36271",
+      "arxiv_id": "2612.36271",
+      "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+      "authors": [
+        "MinKyu Lee",
+        "Eunseo Koh",
+        "Kangmin Seo",
+        "Hyun-Cheol Kim",
+        "Hyon-Gon Choo",
+        "Jae-Pil Heo"
+      ],
+      "published_at": "2026-12-22",
+      "domain": "Multimodal & Vision",
+      "difficulty": "进阶",
+      "reproducibility": "代码计划于 2027 年 1 月开源（MIT，GitHub 仓库已建）",
+      "hf_upvotes": 25,
+      "core_intuition": "通用特征上采样器（universal feature upsamplers）通过预测聚合核（predicted kernel）对任意视觉基础模型（VFM）的低分辨率（LR）特征进行加权聚合，从而恢复高分辨率（HR）特征。作者指出，现有方法仅通过输出级重建损失间接监督聚合核，容易学到 RGB 外观或空间邻近度等低层捷径，而非真正的语义一致性。论文发现，直接由 HR–LR 特征亲和度（feature affinity）构造的 oracle kernel 在无需任何训练的情况下，表现就已超过近期 SOTA 学习型特征上采样器。受此启发，作者提出 RwR（Reconstruction without Reconstruction Loss），直接利用 HR–LR 特征相似度来监督预测核，单个检查点即可跨多种视觉基础模型迁移。据官方 GitHub README 公布的对比排名，RwR 在 VOC、ADE20K、NYUv2、RADSeg、COD10K、DIS5K、VOC @4 与 NYUv2 @4 全部 8 项精度指标（@4 表示物体边界 4 像素内精度）排名第 1，且在 RTX 3090 上以 19.24 FPS（仅上采样器本身）成为对比的 4 种通用上采样器（AnyUp、NAF、PixelUp、RwR）中最快的方案。",
+      "prerequisites": [
+        "视觉基础模型（VFM）特征图与空间下采样概念",
+        "基于核函数 / 注意力权重的加权聚合（similarity affinity）",
+        "语义分割与特征重建损失基础"
+      ],
+      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（25 upvotes），提出了一个非常漂亮且可迁移的研究洞见：与其只监督最终输出而放任中间权重学捷径，不如直接寻找并监督更有信息量的“理想聚合核（oracle kernel）”。其“基于特征亲和度做加权聚合”的思路也与今日动手实验的 Attention 机制一脉相承。",
+      "paper_url": "https://arxiv.org/abs/2612.36271",
+      "hf_url": "https://huggingface.co/papers/2612.36271",
+      "code_url": "https://github.com/2minkyulee/RwR"
+    }
+  ],
+  "github_projects": [
+    {
+      "id": "repo-deepseek-ai-deepep",
+      "full_name": "deepseek-ai/DeepEP",
+      "name": "DeepEP",
+      "repo_url": "https://github.com/deepseek-ai/DeepEP",
+      "stars": 10545,
+      "forks": 1589,
+      "language": "Cuda",
+      "license": "MIT",
+      "pushed_at": "2026-12-14T05:49:25Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的高性能通信库 DeepEP（DeepEveryParallel），面向机器学习训练与推理提供高吞吐、低延迟的专家并行（EP）all-to-all GPU 内核（用于 MoE dispatch 与 combine，包含 FP8 dispatch），以及面向冗余专家的 NVLink 权重与梯度交换。此外还提供流水线并行（PP）、上下文并行（CP）、数据并行（DP）与远程内存访问（Engram）的实验性原语；通信内核通过 DeepJIT 在运行时编译。V2.5/V2.6 已将缓冲区拆分为 EPBuffer、EngramBuffer、PPBuffer 与 BucketBuffer（共享 BufferBase 生命周期），移除 V1 与 NVSHMEM 依赖，并新增动态冗余专家负载均衡原语与 Ascend 950 对应仓库 DeepEP-Ascend。",
+      "why_interesting": "理解 MoE 大模型为何在分布式集群中存在通信瓶颈，读 DeepEP 比只看论文框图直观得多。它还与创刊第 1 期精选的 DeepJIT 直接衔接，能让你完整串起“运行时编译内核 + 分布式专家通信”两层系统栈。",
+      "study_points": [
+        "阅读 deep_ep/buffers/（base.py、allocator.py、ep.py、bucket.py、engram.py、pp.py），理解对称张量分配与四类通信缓冲区抽象",
+        "浏览 deep_ep/comm/（barrier.py、handle.py、stream.py），学习跨卡同步、句柄传递与 CUDA 流管理方式",
+        "对照 csrc/kernels/（ep/、bucket/、comm/、driver/、engram/、pp/）与 csrc/python_api.cpp，了解 GPU 通信内核与 Python 扩展接口分层",
+        "查看 tests/ep/（test_ep.py、test_lb_get_redundancy_mapping.py、test_prefetch_weights.py、test_reduce_grads.py），结合 README 理解冗余专家权重预取与梯度规约测试"
+      ]
+    },
+    {
+      "id": "repo-qwenlm-qwen-code",
+      "full_name": "QwenLM/qwen-code",
+      "name": "qwen-code",
+      "repo_url": "https://github.com/QwenLM/qwen-code",
+      "stars": 31545,
+      "forks": 3656,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-23T23:09:38Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "QwenLM 开源的多端 AI 编码代理（覆盖终端、IDE、桌面、浏览器与聊天工具），内置 Auto-Memory、Skills、SubAgents 与 MCP 支持，并提供 SDK；协议层面兼容 OpenAI、Anthropic、Gemini 与 Qwen API 以及本地模型（Ollama / vLLM），可在运行时切换。README 同时介绍 Qwen Code 1.0 Preview 已融合 Qoder 与 Qwen Code 的 agent harness 能力。",
+      "why_interesting": "对想做 AI Agent 工程项目的本科生而言，Qwen Code 是一座结构清晰的工业级 TypeScript 源码范本：可以直接看到真实的 Agent Loop、MCP OAuth 与鉴权刷新、后台 SubAgent 恢复以及多协议模型适配是如何落地的。",
+      "study_points": [
+        "精读 packages/core/src/core/agent-loop.ts 与 baseLlmClient.ts，拆解生产级 Agent 主循环与多模型路由骨架",
+        "阅读 packages/core/src/agents/（如 background-tasks.ts、background-agent-resume.ts、agent-transcript.ts），学习异步子代理任务与会话恢复设计",
+        "查看 packages/core/src/mcp/（oauth-provider.ts、oauth-token-storage.ts、configHash.ts），理解 MCP 客户端配置哈希与 OAuth 令牌存储管理",
+        "浏览 packages/harness/（README.md、cli/、core/），观察独立 agent harness 模块的工程拆分边界"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-20261224-m1-mha",
+    "curriculum_id": "m1-mha",
+    "module_name": "Transformer & Attention 底层原理",
+    "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
+    "type": "micro_lab",
+    "difficulty": "入门",
+    "summary": "在上一节单头 Scaled Dot-Product Attention 的基础上，用零依赖纯 Python 统一实现 Multi-Head Attention (MHA)、Grouped-Query Attention (GQA) 与 Multi-Query Attention (MQA)。通过代码直接验证：多个注意力头如何在独立投影子空间产生差异化的关注分布，以及共享 KV 头如何按分组比例成倍压缩 KV 参数量与推理期 KV-Cache 显存占用。",
+    "concepts": [
+      "Multi-Head Attention (MHA)：将 d_model 拆成 H 个独立子空间（d_head = d_model / H），并行捕捉句法、指代或位置等不同语义关系",
+      "KV Head Sharing：GQA 把 H 个 Query 头分为 G 组，每组共享 1 组 K/V 头（head h 对应 kv_head = h // (H // G)）；G = H 退化为 MHA，G = 1 退化为 MQA",
+      "KV 投影参数量：每层 W_k 与 W_v 合计 2 × d_model × (n_kv_heads × d_head)，压缩比严格等于 n_heads / n_kv_heads",
+      "KV-Cache 显存账本：单条序列总字节数 = 2 × n_layers × seq_len × n_kv_heads × d_head × bytes_per_elem（K 与 V 各占一份）"
+    ],
+    "prerequisites": [
+      "Scaled Dot-Product Attention"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\n\n\ndef stable_softmax(logits: list[float]) -> list[float]:\n    m = max(logits)\n    exps = [0.0 if math.isinf(x) and x < 0 else math.exp(x - m) for x in logits]\n    total = sum(exps)\n    return [e / total for e in exps]\n\n\ndef matmul(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:\n    rows, inner, cols = len(a), len(a[0]), len(b[0])\n    return [\n        [sum(a[r][k] * b[k][c] for k in range(inner)) for c in range(cols)]\n        for r in range(rows)\n    ]\n\n\ndef make_matrix(rng: random.Random, rows: int, cols: int, scale: float) -> list[list[float]]:\n    return [[rng.gauss(0.0, scale) for _ in range(cols)] for _ in range(rows)]\n\n\ndef grouped_query_attention(\n    X: list[list[float]],\n    Wq: list[list[float]],\n    Wk: list[list[float]],\n    Wv: list[list[float]],\n    Wo: list[list[float]],\n    n_heads: int,\n    n_kv_heads: int,\n    causal: bool = True,\n) -> tuple[list[list[float]], list[list[list[float]]]]:\n    \"\"\"统一实现 MHA (n_kv=n_heads)、GQA (1 < n_kv < n_heads) 与 MQA (n_kv=1)。\"\"\"\n    if n_heads % n_kv_heads != 0:\n        raise ValueError(\"n_heads must be divisible by n_kv_heads\")\n    seq_len, d_model = len(X), len(X[0])\n    d_head = d_model // n_heads\n    group_size = n_heads // n_kv_heads\n    inv_sqrt_d = 1.0 / math.sqrt(d_head)\n\n    Q = matmul(X, Wq)  # [T, n_heads * d_head]\n    K = matmul(X, Wk)  # [T, n_kv_heads * d_head]\n    V = matmul(X, Wv)  # [T, n_kv_heads * d_head]\n\n    concat_out = [[] for _ in range(seq_len)]\n    all_weights: list[list[list[float]]] = []\n\n    for h in range(n_heads):\n        kv_h = h // group_size\n        qs, ks = h * d_head, kv_h * d_head\n        head_w: list[list[float]] = []\n        for i in range(seq_len):\n            qi = Q[i][qs : qs + d_head]\n            scores = [\n                float(\"-inf\")\n                if (causal and j > i)\n                else sum(qi[c] * K[j][ks + c] for c in range(d_head)) * inv_sqrt_d\n                for j in range(seq_len)\n            ]\n            probs = stable_softmax(scores)\n            head_w.append(probs)\n            head_vec = [\n                sum(probs[j] * V[j][ks + c] for j in range(seq_len))\n                for c in range(d_head)\n            ]\n            concat_out[i].extend(head_vec)\n        all_weights.append(head_w)\n\n    return matmul(concat_out, Wo), all_weights\n\n\ndef kv_budget_mib(\n    n_layers: int, seq_len: int, n_kv_heads: int, d_head: int, bytes_per_elem: int = 2\n) -> float:\n    total_bytes = 2 * n_layers * seq_len * n_kv_heads * d_head * bytes_per_elem\n    return total_bytes / (1024 * 1024)\n\n\ndef main() -> None:\n    rng = random.Random(7)\n    seq_len, d_model, n_heads = 5, 16, 4\n    d_head = d_model // n_heads\n    scale = 1.0 / math.sqrt(d_model)\n    X = make_matrix(rng, seq_len, d_model, 1.0)\n    Wq = make_matrix(rng, d_model, d_model, scale)\n    Wo = make_matrix(rng, d_model, d_model, scale)\n\n    # 1. 同一套底层代码跑通 MHA / GQA / MQA，并观察不同头在最后一行 Token 上的权重分化\n    print(f\"Toy Forward Check (T={seq_len}, d_model={d_model}, n_heads={n_heads}, d_head={d_head}):\")\n    for label, n_kv in ((\"MHA\", 4), (\"GQA\", 2), (\"MQA\", 1)):\n        kv_dim = n_kv * d_head\n        Wk = make_matrix(rng, d_model, kv_dim, scale)\n        Wv = make_matrix(rng, d_model, kv_dim, scale)\n        out, weights = grouped_query_attention(X, Wq, Wk, Wv, Wo, n_heads, n_kv, causal=True)\n        row_sums_ok = all(abs(sum(row) - 1.0) < 1e-9 for h_w in weights for row in h_w)\n        kv_params = 2 * d_model * kv_dim\n        print(f\"  {label} (n_kv={n_kv}): out_shape=({len(out)}, {len(out[0])}) | kv_proj_params={kv_params:3d} | row_sums_ok={row_sums_ok}\")\n        if label == \"MHA\":\n            last_rows = [w[-1] for w in weights]\n            diffs = [\n                sum(abs(a - b) for a, b in zip(last_rows[i], last_rows[j])) / 2.0\n                for i in range(n_heads)\n                for j in range(i + 1, n_heads)\n            ]\n            print(f\"    MHA last-token head weights (4 heads): {[[round(p, 3) for p in r] for r in last_rows]}\")\n            print(f\"    Mean pairwise TV distance across heads = {sum(diffs) / len(diffs):.3f} (>0 => distinct subspaces)\")\n\n    # 2. 示例配置显存账本（仅用于公式演示，不对应特定商用模型）\n    layers, d, h, hd, t_len = 32, 4096, 32, 128, 8192\n    base_kv = kv_budget_mib(layers, t_len, h, hd, bytes_per_elem=2)\n    print(f\"\\nIllustrative BF16 KV-Cache Budget (L={layers}, d={d}, H={h}, d_head={hd}, T={t_len}, batch=1):\")\n    for label, n_kv in ((\"MHA\", 32), (\"GQA-8\", 8), (\"GQA-4\", 4), (\"MQA\", 1)):\n        kv_params_layer = 2 * d * (n_kv * hd)\n        cache_mib = kv_budget_mib(layers, t_len, n_kv, hd, bytes_per_elem=2)\n        ratio = base_kv / cache_mib\n        print(f\"  {label:5s} (n_kv={n_kv:2d}, group={h // n_kv:2d}): kv_params/layer={kv_params_layer:>10,} | KV-Cache={cache_mib:7.1f} MiB | compression={ratio:4.1f}x\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "extension_tasks": [
+      "把 GQA 中 kv_h 的映射方式从连续分组 (h // group_size) 改为交错分组 (h % n_kv_heads)，验证参数量不变但每个 KV 组聚合的 Query 子空间位置变化。",
+      "构造一组与真实推理一致的 KV-Cache：固定 batch=16、seq_len=32768、BF16，统计 MHA 与 GQA-8 各自需要多少 GiB 显存，对比单张 80 GB GPU 容量。",
+      "补充数值验证：令 n_kv_heads=n_heads 并构造与标准独立多头实现相同的 Wq/Wk/Wv/Wo，用 assert 验证输出最大绝对误差 < 1e-12。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "Toy Forward Check (T=5, d_model=16, n_heads=4, d_head=4):\n  MHA (n_kv=4): out_shape=(5, 16) | kv_proj_params=512 | row_sums_ok=True\n    MHA last-token head weights (4 heads): [[0.098, 0.242, 0.015, 0.03, 0.614], [0.037, 0.446, 0.196, 0.109, 0.212], [0.336, 0.335, 0.077, 0.223, 0.029], [0.129, 0.198, 0.259, 0.088, 0.325]]\n    Mean pairwise TV distance across heads = 0.424 (>0 => distinct subspaces)\n  GQA (n_kv=2): out_shape=(5, 16) | kv_proj_params=256 | row_sums_ok=True\n  MQA (n_kv=1): out_shape=(5, 16) | kv_proj_params=128 | row_sums_ok=True\n\nIllustrative BF16 KV-Cache Budget (L=32, d=4096, H=32, d_head=128, T=8192, batch=1):\n  MHA   (n_kv=32, group= 1): kv_params/layer=33,554,432 | KV-Cache= 4096.0 MiB | compression= 1.0x\n  GQA-8 (n_kv= 8, group= 4): kv_params/layer= 8,388,608 | KV-Cache= 1024.0 MiB | compression= 4.0x\n  GQA-4 (n_kv= 4, group= 8): kv_params/layer= 4,194,304 | KV-Cache=  512.0 MiB | compression= 8.0x\n  MQA   (n_kv= 1, group=32): kv_params/layer= 1,048,576 | KV-Cache=  128.0 MiB | compression=32.0x"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "已对照 pipeline/.cache/2026-12-24/raw_sources.json（22/23 源成功合并自 GitHub Actions sources-cache run #51460200385，仅 deepmind-blog 遇到 DNS 故障未采到）、GitHub Releases API（anthropics/anthropic-sdk-python v2.24.0、ollama/ollama v0.40.25）及 GitHub Contents/README API（2minkyulee/RwR、deepseek-ai/DeepEP、QwenLM/qwen-code）逐项完成独立核查：4 条 vendor_news 均为官方一手来源且不在禁用二手域名列表中，发布日期、版本号、PR 编号（#20590/#20649/#20661/#20662/#20676/#20680）及 OpenAI 摘要表述均与原文严格一致（OpenAI 两条仅引用 RSS 摘要可核实事实）；1 篇论文（2612.36271，HF Daily Papers 榜首 25 upvotes）标题、6 位作者、发布日期 2026-12-22 与开源仓库地址逐字匹配，README 中的 8 项精度指标第一名、RTX 3090 19.24 FPS 与 2027 年 1 月计划开源均核实无误；2 个开源仓库全部 study_points 路径经 API 核实（独立核查发现并修正了一处不存在的路径 oauth-provider-runtime.ts -> oauth-token-storage.ts）；learning_lab（m1-mha）严格遵循今日周四 curriculum_micro_lab 计划，仅使用 math/random 标准库，本地运行输出与数学公式核验一致。无条目因无法核实被丢弃。",
+    "verified_at": "2026-12-23T23:10:49Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
+    "github_verified_count": 2,
+    "papers_verified_count": 1,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

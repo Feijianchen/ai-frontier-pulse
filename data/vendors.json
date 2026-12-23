@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "count": 4,
+  "updated_at": "2026-12-23T23:10:52Z",
+  "count": 8,
   "vendors": [
     "Anthropic",
     "Ollama",
@@ -10,9 +10,87 @@
   "change_types": [
     "infra_release",
     "model_release",
+    "safety_policy",
+    "sdk_release",
     "tool_release"
   ],
   "items": [
+    {
+      "id": "vn-20261224-anthropic-sdk-python-2-24-0",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.24.0：新增 claude-opus-5-6、claude-sonnet-5-6 与 thinking titles（beta）",
+      "change_type": "sdk_release",
+      "date": "2026-12-21",
+      "summary": "Anthropic 发布 anthropic-sdk-python v2.24.0，在 API 类型与接口中新增 claude-opus-5-6 与 claude-sonnet-5-6 模型标识、schema_enforcement_failed 停止原因（stop reason）以及 thinking titles（beta）。同版本还包括：为更多删除响应增加按资源命名的 ID 字段并弃用 id、新增 Academy enrollments 支持、为消息创建新增 cmek_not_approved 错误码、移除删除 Admin API keys 的接口、为 Google Cloud 客户端增加 webhook_key 参数，并更新了 frontier_llm 拒答类别说明（提示邻近 AI 研究可能触发 frontier_llm 拒答）。",
+      "why_it_matters": "SDK 变更往往最先暴露生产级模型生态的新契约：schema_enforcement_failed 说明结构化输出约束失败已被提升为一等 stop reason 便于调用方显式处理，thinking titles（beta）也为推理过程展示提供了标准字段。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "source_label": "Anthropic Python SDK Release v2.24.0",
+      "tags": [
+        "SDK",
+        "Structured Output",
+        "API"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261224-openai-safety-cases-update",
+      "vendor": "OpenAI",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "change_type": "safety_policy",
+      "date": "2026-12-22",
+      "summary": "OpenAI 更新了其安全案例（safety cases）方法论说明。根据官方公告摘要，OpenAI 使用 safety cases 来决定何时启动或暂停一次模型训练，并阐述了团队如何围绕对齐（alignment）、隔离约束（containment）与监控（monitoring）进行评估。",
+      "why_it_matters": "随着前沿模型能力提升，AI 安全评估正从“上线前一次性测试”前移到“训练启动与暂停门控”阶段。了解 alignment、containment 与 monitoring 三大支柱有助于建立对前沿实验室治理流程的基本认知。",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "source_label": "OpenAI Official News",
+      "tags": [
+        "AI Safety",
+        "Governance",
+        "Training"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261224-openai-gpt-6-2-cyber",
+      "vendor": "OpenAI",
+      "title": "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "OpenAI 发布面向网络安全领域的新模型 GPT-6.2 Cyber，同时介绍 Daybreak 中的 cyber-critical models。根据官方公告摘要，GPT-6.2 Cyber 面向漏洞研究（vulnerability research）与二进制逆向工程（binary reverse engineering），并通过 Daybreak Red 提供早期访问。",
+      "why_it_matters": "通用大模型之外，面向高风险垂直能力（如漏洞挖掘与逆向分析）的专用模型开始采用受控分级访问机制（如 Daybreak Red）发布，体现了能力演进与安全分发策略的同步分化。",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source_label": "OpenAI Official News",
+      "tags": [
+        "Security",
+        "Model Release",
+        "Access Control"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261224-ollama-0-40-25",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.25：mlxrunner 新增 NemoChonk（Mistral 5）与 muse-glimmer-1.5，llama.cpp 升至 b13494",
+      "change_type": "infra_release",
+      "date": "2026-12-19",
+      "summary": "Ollama 发布 v0.40.25（正式标记非预发布；变更对比链接指向 v0.40.24...v0.40.25-rc0），主要更新包括：mlxrunner 支持在单次验证后继续草稿下一块（draft the next block behind a lone verification，PR #20590）、mlxrunner 新增 NemoChonk（Mistral 5）并支持量化主干权重导入（quantized trunk import，PR #20649）、新增 muse-glimmer-1.5 支持（PR #20680）、llama.cpp 版本升级至 b13494（PR #20676）、在无图形界面 Linux 上跳过登录时打开浏览器（PR #20662），以及修复 mlxrunner 将形似控制 token 的消息文本误判而非按普通文本分词的问题（PR #20661）。",
+      "why_it_matters": "这几条改动都是非常扎实的本地推理工程细节：控制 token 注入防护、无头服务器登录体验、MLX 后端草稿解码流水线优化以及 llama.cpp 上游跟进，很适合本科生对照理解推理引擎的日常演进。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source_label": "Ollama GitHub Release v0.40.25",
+      "tags": [
+        "Local Inference",
+        "MLX",
+        "llama.cpp"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-24",
+      "issue_number": 2
+    },
     {
       "id": "vn-20261221-openai-gpt-live-1-2",
       "vendor": "OpenAI",
