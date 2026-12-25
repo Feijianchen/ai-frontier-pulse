@@ -1,11 +1,53 @@
 {
-  "updated_at": "2026-12-25T07:14:31Z",
-  "count": 2,
+  "updated_at": "2026-12-25T23:12:37Z",
+  "count": 4,
   "domains": [
     "Inference & Systems",
     "ML Foundations"
   ],
   "items": [
+    {
+      "id": "repo-qwenlm-flashqla",
+      "full_name": "QwenLM/FlashQLA",
+      "name": "FlashQLA",
+      "repo_url": "https://github.com/QwenLM/FlashQLA",
+      "stars": 801,
+      "forks": 102,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-25T04:36:42Z",
+      "domain": "Inference & Systems",
+      "summary": "Qwen 团队开源的基于 TileLang 构建的高性能线性注意力（Linear Attention）算子库，专注加速 GDN Chunked Prefill 的前向与反向计算。根据仓库 README，其在单张 NVIDIA Hopper/Blackwell GPU 上相对 FLA Triton kernel 实现 1.7–3.1x 前向加速和最高 4.4x 反向加速，在 8 卡、最长 1M token 下 Dual CP 相对 FLA KCP 实现最高 4.8x 前向与 4.4x 前反向综合加速。",
+      "why_interesting": "昨天精读论文《ReSink》剖析了混合架构（线性循环层 + Softmax Attention）的状态边界问题，今天就能直接对照看一线团队如何用 TileLang 编写融合 warp-specialized 线性注意力核与 Dual CP 序列并行。",
+      "study_points": [
+        "先读 README 中的四个关键特性（自动卡内 CP、Dual CP、代数重排、TileLang 算子融合），建立优化全景图",
+        "浏览 `flash_qla/ops/gated_delta_rule/` 目录，理解 Chunked Prefill 算子的接口拆分方式",
+        "查看 `benchmark/` 与 `docs/Userguide_Zhenwu-M890P.md`，了解算子库如何做跨硬件（SM90/SM100/SM120 等）评测与文档化"
+      ],
+      "issue_date": "2026-12-26",
+      "issue_number": 2
+    },
+    {
+      "id": "repo-deepseek-ai-deepinfer",
+      "full_name": "deepseek-ai/DeepInfer",
+      "name": "DeepInfer",
+      "repo_url": "https://github.com/deepseek-ai/DeepInfer",
+      "stars": 28239,
+      "forks": 3560,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:18:04Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的大规模生产级推理框架（当前开源版提供离线推理，支持 DeepSeek-V4.1-Flash，适配 NVIDIA SM100 GPU 与华为昇腾 Ascend 950 NPU）。包含 Attention DP / balanced CP、MoE EP + EPLB、DSpark 置信度调度校验、SWA 有界重放、异步调度、批不变推理、确定性采样与结构化输出；README 亦明确标注完整在线服务所需的 KV-Cache 系统未包含在该开源发布中。",
+      "why_interesting": "与 `vLLM v0.36.0` 和今日 `m1-kvcache` 迷你项目形成绝佳对照：能亲眼看清工业级推理框架的模块边界（引擎、执行器、结构化输出、异步调度），以及为什么 KV-Cache 系统是独立而核心的一环。",
+      "study_points": [
+        "对照 `deepinfer/sequence.py` 与 `deepinfer/sampling_params.py`，学习请求生命周期与确定性采样参数设计",
+        "进入 `deepinfer/engine/` 与 `deepinfer/worker/`，拆解异步调度（CPU 调度与设备执行重叠）的分层职责",
+        "查看 `examples/_structured_output.py` 与 `deepinfer/model_executor/`，理解推理框架如何集成正则/JSON Schema/EBNF 约束与自定义 TileLang 算子"
+      ],
+      "issue_date": "2026-12-26",
+      "issue_number": 2
+    },
     {
       "id": "repo-rasbt-llms-from-scratch",
       "full_name": "rasbt/LLMs-from-scratch",

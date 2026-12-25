@@ -1,0 +1,161 @@
+{
+  "issue_number": 2,
+  "date": "2026-12-26",
+  "title": "周末实战期：vLLM v0.36.0 升级低精度 KV-Cache、FlashQLA/DeepInfer 与 KV-Cache 计算器",
+  "summary": "正式第 2 期（2026-12-26，周六）：追踪 4 条一手官方更新（vLLM v0.36.0、Anthropic Python SDK v2.25.0、OpenAI 安全案例方法论更新与 GPT-6.2 Cyber）；按 2 天论文精读节奏，今日继续精选《ReSink》（`2612.32186`，Day 2/2 停留日）；开源推荐 `QwenLM/FlashQLA` 与 `deepseek-ai/DeepInfer`；周末迷你项目进入 `m1-kvcache`，用纯 Python 实现 KV-Cache 显存与 FLOPs 估算器并验证增量解码数值等价性。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261226-vllm-0360",
+      "vendor": "vLLM",
+      "title": "vLLM v0.36.0：支持原生 FP8/NVFP4 KV-Cache、Qwen4 MoE 与约 3 倍加速 Triton 采样器",
+      "change_type": "infra_release",
+      "date": "2026-12-25",
+      "summary": "vLLM 发布 v0.36.0（包含 427 位贡献者的 1,055 次提交，其中 107 位为新贡献者）。核心亮点包括：在 NVIDIA、AMD ROCm 与 Intel XPU 上新增 Qwen4 MoE 支持，并新增 Molmo3 多模态、Amazon-FMR Ergo、Cohere Transcribe 2.0、SigLIP2 NaFlex 等模型支持；注意力与缓存层引入 Hopper SM90 上基于 FlashAttention 4 的原生 FP8-KV 注意力、全注意力 NVFP4 KV-Cache 搭配滑动窗口层 FP8 的混合配置、`--attention-backend CAKE` 及 Intel XPU Extensible KV Cache；NVIDIA 端实现 GLM-5.3-Flash 专用解码吞吐提升 11.8–12.0%、Humming WNA16 线性层 1.1–3.4x 端到端吞吐提升，以及约 3x 加速的精确 Triton top-k/top-p 采样器。",
+      "why_it_matters": "把 FP8/NVFP4 低精度 KV-Cache、滑动窗口分层缓存与专用采样核同时放进一次主版本升级，直观展现了现代推理引擎如何压榨显存带宽与端到端吞吐——正好与今天 `m1-kvcache` 迷你项目呼应。",
+      "source_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Inference",
+        "KV-Cache",
+        "vLLM"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261226-anthropic-sdk-2250",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.25.0：新增响应续传（Resumption）与服务端超时控制",
+      "change_type": "sdk_release",
+      "date": "2026-12-22",
+      "summary": "Anthropic 发布 Python SDK v2.25.0：新增 `resumption-2026-10-08` beta 与 `resumption` 参数，用于续传因达到限制而停止的响应；新增 `server_timeout_minutes` 控制服务端处理时长；添加 `BetaAutoResumeMiddleware` 与流式事件中的 `BetaIncompleteContentBlock`（在启用 `resumption` 且内容块被截断时出现）；同时支持通过 token 续传 thread 回合，并在 beta `stop_details` 类型（现已改为 union 类型）中新增 `schema_enforcement_failed`，以及支持 Claude Tag Bundle 凭据、域名与创建/重命名接口。",
+      "why_it_matters": "长输出与多步 Agent 任务最容易撞上单次请求的上限或超时。通过协议级 `resumption` 与不完整块标记实现断点续传，是构建可靠 Agent SDK 的典型工程模式（同时注意 beta 类型变为 union 后需先判断类型）。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "SDK",
+        "Streaming",
+        "Agent"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261226-openai-safety-cases",
+      "vendor": "OpenAI",
+      "title": "OpenAI 更新 Safety Cases（安全案例）评估方法，用于决定何时启动或暂停训练",
+      "change_type": "policy_safety",
+      "date": "2026-12-22",
+      "summary": "OpenAI 发布方法论更新文章称，其使用 safety cases（安全案例）来决定何时启动或暂停一次模型训练任务（training run），并说明了团队如何评估对齐（alignment）、遏制隔离（containment）与监控（monitoring）三个维度。",
+      "why_it_matters": "工程上除了训练效率与基准分数，前沿实验室正越来越多地把“可审计的安全论证”前置到训练启动/暂停决策里；对想了解 AI Safety 治理框架的同学是一份简洁的一手入口。",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "AI Safety",
+        "Alignment",
+        "Governance"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261226-openai-gpt62-cyber",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 GPT-6.2 Cyber 及 Daybreak 中的网络安全关键模型",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "OpenAI 宣布推出最新网络安全专项模型 GPT-6.2 Cyber，面向漏洞研究（vulnerability research）与二进制逆向工程（binary reverse engineering）场景，并通过 Daybreak Red 提供早期访问。",
+      "why_it_matters": "垂直专项前沿模型（网络安全、科研等）正与受控访问项目（如 Daybreak Red）绑定发布，体现出“高风险高价值能力”在模型分化与分级分发上的行业趋势。",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "Model Release",
+        "Cybersecurity",
+        "Daybreak"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [],
+  "github_projects": [
+    {
+      "id": "repo-qwenlm-flashqla",
+      "full_name": "QwenLM/FlashQLA",
+      "name": "FlashQLA",
+      "repo_url": "https://github.com/QwenLM/FlashQLA",
+      "stars": 801,
+      "forks": 102,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-25T04:36:42Z",
+      "domain": "Inference & Systems",
+      "summary": "Qwen 团队开源的基于 TileLang 构建的高性能线性注意力（Linear Attention）算子库，专注加速 GDN Chunked Prefill 的前向与反向计算。根据仓库 README，其在单张 NVIDIA Hopper/Blackwell GPU 上相对 FLA Triton kernel 实现 1.7–3.1x 前向加速和最高 4.4x 反向加速，在 8 卡、最长 1M token 下 Dual CP 相对 FLA KCP 实现最高 4.8x 前向与 4.4x 前反向综合加速。",
+      "why_interesting": "昨天精读论文《ReSink》剖析了混合架构（线性循环层 + Softmax Attention）的状态边界问题，今天就能直接对照看一线团队如何用 TileLang 编写融合 warp-specialized 线性注意力核与 Dual CP 序列并行。",
+      "study_points": [
+        "先读 README 中的四个关键特性（自动卡内 CP、Dual CP、代数重排、TileLang 算子融合），建立优化全景图",
+        "浏览 `flash_qla/ops/gated_delta_rule/` 目录，理解 Chunked Prefill 算子的接口拆分方式",
+        "查看 `benchmark/` 与 `docs/Userguide_Zhenwu-M890P.md`，了解算子库如何做跨硬件（SM90/SM100/SM120 等）评测与文档化"
+      ]
+    },
+    {
+      "id": "repo-deepseek-ai-deepinfer",
+      "full_name": "deepseek-ai/DeepInfer",
+      "name": "DeepInfer",
+      "repo_url": "https://github.com/deepseek-ai/DeepInfer",
+      "stars": 28239,
+      "forks": 3560,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:18:04Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的大规模生产级推理框架（当前开源版提供离线推理，支持 DeepSeek-V4.1-Flash，适配 NVIDIA SM100 GPU 与华为昇腾 Ascend 950 NPU）。包含 Attention DP / balanced CP、MoE EP + EPLB、DSpark 置信度调度校验、SWA 有界重放、异步调度、批不变推理、确定性采样与结构化输出；README 亦明确标注完整在线服务所需的 KV-Cache 系统未包含在该开源发布中。",
+      "why_interesting": "与 `vLLM v0.36.0` 和今日 `m1-kvcache` 迷你项目形成绝佳对照：能亲眼看清工业级推理框架的模块边界（引擎、执行器、结构化输出、异步调度），以及为什么 KV-Cache 系统是独立而核心的一环。",
+      "study_points": [
+        "对照 `deepinfer/sequence.py` 与 `deepinfer/sampling_params.py`，学习请求生命周期与确定性采样参数设计",
+        "进入 `deepinfer/engine/` 与 `deepinfer/worker/`，拆解异步调度（CPU 调度与设备执行重叠）的分层职责",
+        "查看 `examples/_structured_output.py` 与 `deepinfer/model_executor/`，理解推理框架如何集成正则/JSON Schema/EBNF 约束与自定义 TileLang 算子"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-m1-kvcache",
+    "curriculum_id": "m1-kvcache",
+    "module_name": "Transformer & Attention 底层原理",
+    "title": "KV-Cache 推理加速与显存占用计算器",
+    "type": "mini_project",
+    "difficulty": "进阶",
+    "summary": "周末 1–2 小时迷你项目：用纯 Python 标准库搭建 KV-Cache 显存与 FLOPs 估算器，定量区分 Prefill（计算密集）与 Decode（访存密集）两个阶段，对比 MHA vs GQA、BF16 vs FP8 vs INT4/NVFP4 的显存账本，并用微型张量实验严格校验有/无 KV-Cache 的自回归解码输出数值等价。",
+    "concepts": [
+      "Prefill vs Decode：Prefill 并行处理长度为 P 的 Prompt，计算强度（Arithmetic Intensity）高，偏 Compute-bound；Decode 每步只生成 1 个 Token，却需读取全部模型权重和历史 KV-Cache，偏 Memory-bandwidth-bound。",
+      "KV-Cache 显存公式：每 Token 字节数 = 2 × n_layers × n_kv_heads × d_head × bytes_per_elem（2 代表 K 和 V）；总显存 = batch_size × (P + G) × 每 Token 字节数。使用 GQA 时，n_kv_heads 减小可直接按比例压缩 KV-Cache。",
+      "计算量复杂度：无缓存时，生成第 L 个 Token 需重算全部 L 个 Token 的 Q/K/V/O 投影及因果注意力（O(L²)）；启用 KV-Cache 后每步只需算 1 个新 Token 的投影并与缓存做 1×L 注意力（O(L)），累计生成 G 个 Token 的复杂度大幅下降。",
+      "数值等价性：KV-Cache 只是复用历史位置上不变的 K、V 投影向量，在数学上与全量重算完全等价（浮点误差通常在 1e-12 级）。"
+    ],
+    "prerequisites": [
+      "自回归解码",
+      "FP16/BF16 字节数"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass ModelSpec:\n    \"\"\"Illustrative architecture specs for educational estimation (not vendor disclosures).\"\"\"\n    name: str\n    n_layers: int\n    d_model: int\n    n_heads: int\n    n_kv_heads: int\n    d_head: int\n\n    @property\n    def d_kv(self) -> int:\n        return self.n_kv_heads * self.d_head\n\ndef kv_bytes_per_token(spec: ModelSpec, elem_bytes: float) -> float:\n    # 2 accounts for both Key and Value tensors across all Transformer layers.\n    return 2.0 * spec.n_layers * spec.n_kv_heads * spec.d_head * elem_bytes\n\ndef total_kv_gb(spec: ModelSpec, batch_size: int, seq_len: int, elem_bytes: float) -> float:\n    total_bytes = batch_size * seq_len * kv_bytes_per_token(spec, elem_bytes)\n    return total_bytes / (1024 ** 3)\n\ndef attn_block_flops_prefill(spec: ModelSpec, prompt_len: int) -> int:\n    # Per layer: Q/O = 2*(2*P*d*d), K/V = 2*(2*P*d*d_kv); causal qK^T + wV = 2*P*(P+1)*d\n    d, d_kv = spec.d_model, spec.d_kv\n    per_layer = 4 * prompt_len * d * (d + d_kv) + 2 * prompt_len * (prompt_len + 1) * d\n    return spec.n_layers * per_layer\n\ndef attn_block_flops_decode_total(spec: ModelSpec, prompt_len: int, gen_len: int, use_kv_cache: bool) -> int:\n    d, d_kv = spec.d_model, spec.d_kv\n    total = 0\n    for step in range(1, gen_len + 1):\n        L = prompt_len + step\n        if use_kv_cache:\n            # Only project 1 new token and attend 1 query to L cached K/V entries.\n            per_layer = 4 * d * (d + d_kv) + 4 * L * d\n        else:\n            # Recompute projections and causal attention for all L tokens.\n            per_layer = 4 * L * d * (d + d_kv) + 2 * L * (L + 1) * d\n        total += spec.n_layers * per_layer\n    return total\n\n# --- Part 1: Memory & Precision Table (Illustrative Specs) ---\nspecs = [\n    ModelSpec(\"Toy-7B-MHA\", n_layers=32, d_model=4096, n_heads=32, n_kv_heads=32, d_head=128),\n    ModelSpec(\"Toy-8B-GQA8\", n_layers=32, d_model=4096, n_heads=32, n_kv_heads=8, d_head=128),\n    ModelSpec(\"Toy-32B-GQA8\", n_layers=64, d_model=5120, n_heads=40, n_kv_heads=8, d_head=128),\n]\n\nbatch, P, G = 4, 4096, 512\ntotal_len = P + G\nprint(f\"[KV-Cache Memory | batch={batch}, seq={total_len} (P={P}, G={G})]\")\nfor spec in specs:\n    kb_bf16 = kv_bytes_per_token(spec, 2.0) / 1024\n    gb_bf16 = total_kv_gb(spec, batch, total_len, 2.0)\n    gb_fp8 = total_kv_gb(spec, batch, total_len, 1.0)\n    gb_fp4 = total_kv_gb(spec, batch, total_len, 0.5)\n    print(f\"  {spec.name:<13} | {kb_bf16:6.1f} KB/tok (BF16) | BF16={gb_bf16:5.2f} GiB | FP8={gb_fp8:5.2f} GiB | INT4/FP4={gb_fp4:5.2f} GiB\")\n\n# --- Part 2: Prefill vs Decode FLOPs (with vs without KV-Cache) ---\nprint(f\"\\n[Attention+QKVO FLOPs | Toy-8B-GQA8, P={P}, G={G}, batch=1]\")\ns = specs[1]\nf_prefill = attn_block_flops_prefill(s, P)\nf_no_cache = attn_block_flops_decode_total(s, P, G, use_kv_cache=False)\nf_cache = attn_block_flops_decode_total(s, P, G, use_kv_cache=True)\nprint(f\"  Prefill once   : {f_prefill / 1e12:8.3f} TFLOPs\")\nprint(f\"  Decode w/o KV  : {f_no_cache / 1e12:8.3f} TFLOPs (recomputes entire prefix each step)\")\nprint(f\"  Decode w/  KV  : {f_cache / 1e12:8.4f} TFLOPs ({f_no_cache / f_cache:.0f}x fewer decode FLOPs!)\")\n\n# --- Part 3: Arithmetic Intensity (Prefill vs Decode Step 1) ---\n# Weight + KV-Cache HBM traffic only (BF16 = 2 bytes/elem; ignores activation reads/writes).\nattn_weight_bytes = s.n_layers * (2 * s.d_model * s.d_model + 2 * s.d_model * s.d_kv) * 2\nprefill_ai = f_prefill / (attn_weight_bytes + P * kv_bytes_per_token(s, 2.0))\ndecode_step1_ai = (s.n_layers * (4 * s.d_model * (s.d_model + s.d_kv) + 4 * (P + 1) * s.d_model)) / (\n    attn_weight_bytes + (P + 1) * kv_bytes_per_token(s, 2.0)\n)\nprint(\"\\n[Arithmetic Intensity (FLOPs/Byte, batch=1, BF16)]\")\nprint(f\"  Prefill (P={P}): {prefill_ai:7.1f} FLOPs/Byte -> Compute-bound\")\nprint(f\"  Decode  (step1): {decode_step1_ai:7.2f} FLOPs/Byte -> Memory-bandwidth-bound\")\n\n# --- Part 4: Exact Numerical Equivalence Verification ---\ndef matvec(W, x):\n    return [sum(w * xi for w, xi in zip(row, x)) for row in W]\n\ndef softmax(xs):\n    m = max(xs)\n    exps = [math.exp(v - m) for v in xs]\n    z = sum(exps)\n    return [e / z for e in exps]\n\ndef dot(a, b):\n    return sum(u * v for u, v in zip(a, b))\n\ndef causal_attn_step(q, ks, vs):\n    scale = math.sqrt(len(q))\n    weights = softmax([dot(q, k) / scale for k in ks])\n    d_v = len(vs[0])\n    return [sum(weights[j] * vs[j][c] for j in range(len(ks))) for c in range(d_v)]\n\nrandom.seed(7)\nd = 8\nW_q = [[random.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\nW_k = [[random.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\nW_v = [[random.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\ntokens = [[random.gauss(0, 1.0) for _ in range(d)] for _ in range(12)]\n\n# Naive full recomputation at every decoding step\nnaive_outs = []\nfor t in range(len(tokens)):\n    prefix = tokens[: t + 1]\n    qs = [matvec(W_q, tok) for tok in prefix]\n    ks = [matvec(W_k, tok) for tok in prefix]\n    vs = [matvec(W_v, tok) for tok in prefix]\n    naive_outs.append(causal_attn_step(qs[-1], ks, vs))\n\n# Incremental KV-Cache decoding\nk_cache, v_cache, cached_outs = [], [], []\nfor tok in tokens:\n    q = matvec(W_q, tok)\n    k_cache.append(matvec(W_k, tok))\n    v_cache.append(matvec(W_v, tok))\n    cached_outs.append(causal_attn_step(q, k_cache, v_cache))\n\nmax_diff = max(abs(a - b) for r1, r2 in zip(naive_outs, cached_outs) for a, b in zip(r1, r2))\nassert max_diff < 1e-12, f\"Mismatch: {max_diff}\"\nprint(f\"\\n[Numerical Check] 12-step causal decode max |naive - kv_cache| = {max_diff:.2e} (PASS)\")\n",
+    "extension_tasks": [
+      "扩充命令行交互版：接受 `--layers`、`--n-heads`、`--n-kv-heads`、`--d-head`、`--batch`、`--prompt`、`--gen`、`--dtype (bf16|fp8|fp4)` 与 `--vram-gb`，自动输出最大并发 Batch Size（参考显存预算减去模型权重）。",
+      "加入混合架构估算：模拟 3/4 线性循环层 + 1/4 全注意力层的 KV-Cache 与固定状态显存账本，并结合昨日论文《ReSink》思考滑窗驱逐时的边界状态处理。",
+      "模拟 Roofline 瓶颈：给定假设 GPU 峰值算力（TFLOPs/s）与显存带宽（TB/s），画出不同 batch_size 下 Decode 阶段从 Memory-bound 过渡到 Compute-bound 的拐点。",
+      "对照今日推荐仓库 `QwenLM/FlashQLA` 与 `vLLM v0.36.0` 的混合 FP8/NVFP4 KV-Cache 特性，写一页 `README.md` 总结你的实测表与结论，整理成可放进简历的开源小工具。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[KV-Cache Memory | batch=4, seq=4608 (P=4096, G=512)]\n  Toy-7B-MHA    |  512.0 KB/tok (BF16) | BF16= 9.00 GiB | FP8= 4.50 GiB | INT4/FP4= 2.25 GiB\n  Toy-8B-GQA8   |  128.0 KB/tok (BF16) | BF16= 2.25 GiB | FP8= 1.12 GiB | INT4/FP4= 0.56 GiB\n  Toy-32B-GQA8  |  256.0 KB/tok (BF16) | BF16= 4.50 GiB | FP8= 2.25 GiB | INT4/FP4= 1.12 GiB\n\n[Attention+QKVO FLOPs | Toy-8B-GQA8, P=4096, G=512, batch=1]\n  Prefill once   :   15.394 TFLOPs\n  Decode w/o KV  : 8528.202 TFLOPs (recomputes entire prefix each step)\n  Decode w/  KV  :   2.5428 TFLOPs (3354x fewer decode FLOPs!)\n\n[Arithmetic Intensity (FLOPs/Byte, batch=1, BF16)]\n  Prefill (P=4096):  4779.0 FLOPs/Byte -> Compute-bound\n  Decode  (step1):    1.50 FLOPs/Byte -> Memory-bandwidth-bound\n\n[Numerical Check] 12-step causal decode max |naive - kv_cache| = 0.00e+00 (PASS)"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2026-12-26/raw_sources.json, live gh api release/README checks, and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items use primary official URLs only (vllm-project/vllm v0.36.0 published 2026-12-25, anthropics/anthropic-sdk-python v2.25.0 published 2026-12-22, OpenAI safety cases update 2026-12-22, OpenAI GPT-6.2 Cyber 2026-12-21); every number, identifier, and model name is copied verbatim with zero extrapolation. Day 2/2 paper stay day honored (papers=[] so ReSink 2612.32186 remains featured for 2 full days; RSIBench 2612.41450 at exact threshold 100 HF upvotes / 9 GitHub stars intentionally deferred rather than cutting Issue #1's spotlight short). Both GitHub repos (QwenLM/FlashQLA, deepseek-ai/DeepInfer) verified live via gh api including directory paths in study_points and README benchmarks (FlashQLA speedups relative to FLA Triton kernel and FLA KCP). Learning lab follows today_plan strictly (curriculum_id=m1-kvcache, type=mini_project), uses Python stdlib only (math, random, dataclasses), and explicitly labels Toy-* specs as illustrative educational configs.",
+    "verified_at": "2026-12-25T23:12:29Z",
+    "url_checks_passed": 6,
+    "url_checks_total": 6,
+    "github_verified_count": 2,
+    "papers_verified_count": 0,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

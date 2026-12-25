@@ -1,17 +1,97 @@
 {
-  "updated_at": "2026-12-25T07:14:31Z",
-  "count": 4,
+  "updated_at": "2026-12-25T23:12:37Z",
+  "count": 8,
   "vendors": [
     "Anthropic",
     "Ollama",
-    "OpenAI"
+    "OpenAI",
+    "vLLM"
   ],
   "change_types": [
     "agent_tooling",
     "infra_release",
-    "research"
+    "model_release",
+    "policy_safety",
+    "research",
+    "sdk_release"
   ],
   "items": [
+    {
+      "id": "vn-20261226-vllm-0360",
+      "vendor": "vLLM",
+      "title": "vLLM v0.36.0：支持原生 FP8/NVFP4 KV-Cache、Qwen4 MoE 与约 3 倍加速 Triton 采样器",
+      "change_type": "infra_release",
+      "date": "2026-12-25",
+      "summary": "vLLM 发布 v0.36.0（包含 427 位贡献者的 1,055 次提交，其中 107 位为新贡献者）。核心亮点包括：在 NVIDIA、AMD ROCm 与 Intel XPU 上新增 Qwen4 MoE 支持，并新增 Molmo3 多模态、Amazon-FMR Ergo、Cohere Transcribe 2.0、SigLIP2 NaFlex 等模型支持；注意力与缓存层引入 Hopper SM90 上基于 FlashAttention 4 的原生 FP8-KV 注意力、全注意力 NVFP4 KV-Cache 搭配滑动窗口层 FP8 的混合配置、`--attention-backend CAKE` 及 Intel XPU Extensible KV Cache；NVIDIA 端实现 GLM-5.3-Flash 专用解码吞吐提升 11.8–12.0%、Humming WNA16 线性层 1.1–3.4x 端到端吞吐提升，以及约 3x 加速的精确 Triton top-k/top-p 采样器。",
+      "why_it_matters": "把 FP8/NVFP4 低精度 KV-Cache、滑动窗口分层缓存与专用采样核同时放进一次主版本升级，直观展现了现代推理引擎如何压榨显存带宽与端到端吞吐——正好与今天 `m1-kvcache` 迷你项目呼应。",
+      "source_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Inference",
+        "KV-Cache",
+        "vLLM"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-26",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261226-anthropic-sdk-2250",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.25.0：新增响应续传（Resumption）与服务端超时控制",
+      "change_type": "sdk_release",
+      "date": "2026-12-22",
+      "summary": "Anthropic 发布 Python SDK v2.25.0：新增 `resumption-2026-10-08` beta 与 `resumption` 参数，用于续传因达到限制而停止的响应；新增 `server_timeout_minutes` 控制服务端处理时长；添加 `BetaAutoResumeMiddleware` 与流式事件中的 `BetaIncompleteContentBlock`（在启用 `resumption` 且内容块被截断时出现）；同时支持通过 token 续传 thread 回合，并在 beta `stop_details` 类型（现已改为 union 类型）中新增 `schema_enforcement_failed`，以及支持 Claude Tag Bundle 凭据、域名与创建/重命名接口。",
+      "why_it_matters": "长输出与多步 Agent 任务最容易撞上单次请求的上限或超时。通过协议级 `resumption` 与不完整块标记实现断点续传，是构建可靠 Agent SDK 的典型工程模式（同时注意 beta 类型变为 union 后需先判断类型）。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "SDK",
+        "Streaming",
+        "Agent"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-26",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261226-openai-safety-cases",
+      "vendor": "OpenAI",
+      "title": "OpenAI 更新 Safety Cases（安全案例）评估方法，用于决定何时启动或暂停训练",
+      "change_type": "policy_safety",
+      "date": "2026-12-22",
+      "summary": "OpenAI 发布方法论更新文章称，其使用 safety cases（安全案例）来决定何时启动或暂停一次模型训练任务（training run），并说明了团队如何评估对齐（alignment）、遏制隔离（containment）与监控（monitoring）三个维度。",
+      "why_it_matters": "工程上除了训练效率与基准分数，前沿实验室正越来越多地把“可审计的安全论证”前置到训练启动/暂停决策里；对想了解 AI Safety 治理框架的同学是一份简洁的一手入口。",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "AI Safety",
+        "Alignment",
+        "Governance"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-26",
+      "issue_number": 2
+    },
+    {
+      "id": "vn-20261226-openai-gpt62-cyber",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 GPT-6.2 Cyber 及 Daybreak 中的网络安全关键模型",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "OpenAI 宣布推出最新网络安全专项模型 GPT-6.2 Cyber，面向漏洞研究（vulnerability research）与二进制逆向工程（binary reverse engineering）场景，并通过 Daybreak Red 提供早期访问。",
+      "why_it_matters": "垂直专项前沿模型（网络安全、科研等）正与受控访问项目（如 Daybreak Red）绑定发布，体现出“高风险高价值能力”在模型分化与分级分发上的行业趋势。",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "Model Release",
+        "Cybersecurity",
+        "Daybreak"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-26",
+      "issue_number": 2
+    },
     {
       "id": "vn-20261225-ollama-04026",
       "vendor": "Ollama",
