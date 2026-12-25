@@ -76,7 +76,7 @@ export function VendorNewsCard({
   onToggleBookmark: (b: Omit<SavedBookmark, 'saved_at'>) => void;
 }) {
   return (
-    <article className={`card p-5 flex flex-col gap-3 ${read ? 'opacity-80' : ''}`}>
+    <article className={`card-featured p-5 flex flex-col gap-3 ${read ? 'opacity-80' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-md bg-slate-900 px-2 py-0.5 text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-900">
@@ -161,7 +161,7 @@ export function PaperCard({
   onToggleBookmark: (b: Omit<SavedBookmark, 'saved_at'>) => void;
 }) {
   return (
-    <article className={`card p-5 flex flex-col gap-3.5 ${read ? 'opacity-80' : ''}`}>
+    <article className={`card-featured p-5 sm:p-6 flex flex-col gap-3.5 ${read ? 'opacity-80' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30">
@@ -287,7 +287,7 @@ export function GithubRepoCard({
   onToggleBookmark: (b: Omit<SavedBookmark, 'saved_at'>) => void;
 }) {
   return (
-    <article className={`card p-5 flex flex-col gap-3 ${read ? 'opacity-80' : ''}`}>
+    <article className={`card-featured p-5 flex flex-col gap-3 ${read ? 'opacity-80' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700 border border-teal-200 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/30">

@@ -3,7 +3,6 @@ import {
   Archive,
   Bookmark,
   Calendar,
-  CheckCircle2,
   Clock,
   Download,
   ExternalLink,
@@ -23,14 +22,14 @@ import type {
   UserState,
   VendorsIndex,
 } from '../types';
-import { GithubRepoCard, PaperCard, VendorNewsCard } from '../components/Cards';
+import { CompactPaperRow, CompactRepoRow, CompactVendorRow } from '../components/CompactRows';
 import { difficultyStyle } from '../lib/format';
 import type { RouteKey } from '../components/Navbar';
 
 export type ArchiveHubTab = 'archive' | 'saved';
 export type ArchiveFilterType = 'all' | 'issues' | 'vendors' | 'papers' | 'repos' | 'labs';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 25;
 
 const KIND_LABEL: Record<SavedBookmark['kind'], string> = {
   vendor: '厂商动态',
@@ -240,7 +239,7 @@ export function ArchiveSavedPage({
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight">归档检索与收藏笔记</h1>
             <p className="text-sm text-[var(--fg-subtle)]">
-              每天独立 JSON 永久存档 · 个人收藏与笔记存于浏览器本地（支持 JSON 导入/导出）
+              紧凑清单式归档 · 点击任意条目即可原地展开完整内容
             </p>
           </div>
         </div>
@@ -271,9 +270,9 @@ export function ArchiveSavedPage({
 
       {hubTab === 'archive' ? (
         <div className="space-y-6">
-          <div className="card p-4 space-y-3">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 space-y-2.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--fg-subtle)]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--fg-subtle)]" />
               <input
                 type="text"
                 value={query}
@@ -282,52 +281,53 @@ export function ArchiveSavedPage({
                   setVisibleLimit(PAGE_SIZE);
                 }}
                 placeholder="全文检索历期日报、厂商动态、论文、arXiv ID、GitHub 仓库或实验主题…"
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] py-2.5 pl-10 pr-4 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:border-indigo-500 focus:bg-[var(--surface)] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] py-2 pl-9 pr-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:border-indigo-500 focus:bg-[var(--surface)] focus:outline-none"
               />
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {([
-                ['all', '全部'],
-                ['issues', `日报 (${issues.length})`],
-                ['vendors', `厂商 (${vendors?.count ?? 0})`],
-                ['papers', `论文 (${papers?.count ?? 0})`],
-                ['repos', `开源 (${repos?.count ?? 0})`],
-                ['labs', `实验 (${allLabTopics.filter((t) => t.published).length})`],
-              ] as const).map(([key, label]) => (
-                <button
-                  key={key}
-                  onClick={() => {
-                    setFilterType(key);
-                    setVisibleLimit(PAGE_SIZE);
-                  }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                    filterType === key
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg)]'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-[var(--fg-subtle)]">月份：</span>
-              {['ALL', ...allMonths].map((m) => (
-                <button
-                  key={m}
-                  onClick={() => {
-                    setMonth(m);
-                    setVisibleLimit(PAGE_SIZE);
-                  }}
-                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium cursor-pointer ${
-                    month === m
-                      ? 'border-indigo-500 bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'border-[var(--border)] text-[var(--fg-subtle)] hover:text-[var(--fg)]'
-                  }`}
-                >
-                  {m === 'ALL' ? '全部月份' : m}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1">
+                {([
+                  ['all', '全部'],
+                  ['issues', `日报 (${issues.length})`],
+                  ['vendors', `厂商 (${vendors?.count ?? 0})`],
+                  ['papers', `论文 (${papers?.count ?? 0})`],
+                  ['repos', `开源 (${repos?.count ?? 0})`],
+                  ['labs', `实验 (${allLabTopics.filter((t) => t.published).length})`],
+                ] as const).map(([key, label]) => (
+                  <button
+                    key={key}
+                    onClick={() => {
+                      setFilterType(key);
+                      setVisibleLimit(PAGE_SIZE);
+                    }}
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                      filterType === key
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-1">
+                {['ALL', ...allMonths].map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => {
+                      setMonth(m);
+                      setVisibleLimit(PAGE_SIZE);
+                    }}
+                    className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium cursor-pointer ${
+                      month === m
+                        ? 'border-indigo-500 bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'border-[var(--border)] text-[var(--fg-subtle)] hover:text-[var(--fg)]'
+                    }`}
+                  >
+                    {m === 'ALL' ? '全月份' : m}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -336,78 +336,69 @@ export function ArchiveSavedPage({
               没有找到匹配内容{query ? ` “${query}”` : ''}。
             </div>
           ) : (
-            <div className="space-y-8">
+            <div className="space-y-6">
+              {/* 1. Compact Monthly Issues List */}
               {groupedIssues.length > 0 && (
-                <section className="space-y-3">
-                  <h2 className="text-sm font-bold text-[var(--fg-muted)]">
-                    历期日报存档 ({matchedIssues.length})
-                  </h2>
+                <section className="space-y-2.5">
+                  <h2 className="section-eyebrow px-1">历期日报 ({matchedIssues.length})</h2>
                   {groupedIssues.map(([mKey, list]) => (
-                    <div key={mKey} className="space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--fg-subtle)]">
-                        <Calendar className="h-3.5 w-3.5 text-indigo-500" />
+                    <div key={mKey} className="space-y-1.5">
+                      <div className="flex items-center gap-1.5 px-1 text-[11px] font-mono font-semibold text-[var(--fg-subtle)]">
+                        <Calendar className="h-3 w-3 text-indigo-500" />
                         <span>{mKey}</span>
                         <span className="font-sans font-normal">({list.length} 期)</span>
                       </div>
-                      {list.map((iss) => (
-                        <article
-                          key={iss.date}
-                          className="card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                        >
-                          <div className="space-y-1.5 min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
-                                #{String(iss.issue_number).padStart(3, '0')}
-                              </span>
-                              <span className="font-mono text-xs text-[var(--fg-subtle)]">{iss.date}</span>
-                              <span className="inline-flex items-center gap-1 text-[11px] text-[var(--fg-subtle)]">
-                                <Clock className="h-3 w-3" />约 {iss.reading_time_min} 分钟
-                              </span>
-                              {iss.verified && (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                                  <ShieldCheck className="h-3 w-3" />已核验
-                                </span>
-                              )}
-                            </div>
-                            <h3 className="text-base font-bold leading-snug">{iss.title}</h3>
-                            <p className="text-xs text-[var(--fg-muted)] line-clamp-2">{iss.summary}</p>
-                            <div className="flex flex-wrap gap-2 text-[11px] text-[var(--fg-subtle)]">
-                              <button onClick={() => onOpenIssueDate(iss.date, 'vendors')} className="hover:text-indigo-500 cursor-pointer">
-                                厂商 {iss.counts.vendor_news}
-                              </button>
-                              <span>·</span>
-                              <button onClick={() => onOpenIssueDate(iss.date, 'papers')} className="hover:text-indigo-500 cursor-pointer">
-                                论文 {iss.counts.papers}
-                              </button>
-                              <span>·</span>
-                              <button onClick={() => onOpenIssueDate(iss.date, 'repos')} className="hover:text-indigo-500 cursor-pointer">
-                                开源 {iss.counts.github_projects}
-                              </button>
-                              <span>·</span>
-                              <button onClick={() => onOpenIssueDate(iss.date, 'lab')} className="hover:text-indigo-500 cursor-pointer">
-                                实验 {iss.counts.learning_lab}
-                              </button>
-                            </div>
-                          </div>
-                          <button
-                            onClick={() => onOpenIssueDate(iss.date, 'vendors')}
-                            className="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 cursor-pointer"
+                      <div className="archive-list">
+                        {list.map((iss) => (
+                          <div
+                            key={iss.date}
+                            className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 px-4 py-3 hover:bg-[var(--surface-subtle)]/65 transition-colors"
                           >
-                            切换到本期 →
-                          </button>
-                        </article>
-                      ))}
+                            <span className="shrink-0 rounded-full bg-indigo-600 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                              #{String(iss.issue_number).padStart(3, '0')}
+                            </span>
+                            <span className="shrink-0 font-mono text-[11px] text-[var(--fg-subtle)]">
+                              {iss.date}
+                            </span>
+                            <span className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--fg)]">
+                              {iss.title}
+                            </span>
+                            <span className="hidden lg:inline-flex shrink-0 items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]">
+                              <span>厂{iss.counts.vendor_news}</span>
+                              <span>·</span>
+                              <span>论{iss.counts.papers}</span>
+                              <span>·</span>
+                              <span>源{iss.counts.github_projects}</span>
+                              <span>·</span>
+                              <span>实{iss.counts.learning_lab}</span>
+                              <span className="ml-1 inline-flex items-center gap-0.5">
+                                <Clock className="h-3 w-3" />{iss.reading_time_min}m
+                              </span>
+                            </span>
+                            {iss.verified && (
+                              <ShieldCheck className="hidden sm:block h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            )}
+                            <button
+                              onClick={() => onOpenIssueDate(iss.date, 'vendors')}
+                              className="shrink-0 rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+                            >
+                              阅读 →
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </section>
               )}
 
+              {/* 2. Vendors */}
               {matchedVendors.length > 0 && (
-                <section className="space-y-3">
-                  <h2 className="text-sm font-bold text-[var(--fg-muted)]">厂商动态 ({matchedVendors.length})</h2>
-                  <div className="grid gap-4 md:grid-cols-2">
+                <section className="space-y-2">
+                  <h2 className="section-eyebrow px-1">厂商动态 ({matchedVendors.length})</h2>
+                  <div className="archive-list">
                     {matchedVendors.slice(0, visibleLimit).map((item) => (
-                      <VendorNewsCard
+                      <CompactVendorRow
                         key={item.id}
                         item={item}
                         read={isRead(item.id)}
@@ -420,12 +411,13 @@ export function ArchiveSavedPage({
                 </section>
               )}
 
+              {/* 3. Papers */}
               {matchedPapers.length > 0 && (
-                <section className="space-y-3">
-                  <h2 className="text-sm font-bold text-[var(--fg-muted)]">论文 ({matchedPapers.length})</h2>
-                  <div className="grid gap-4 md:grid-cols-2">
+                <section className="space-y-2">
+                  <h2 className="section-eyebrow px-1">论文 ({matchedPapers.length})</h2>
+                  <div className="archive-list">
                     {matchedPapers.slice(0, visibleLimit).map((p) => (
-                      <PaperCard
+                      <CompactPaperRow
                         key={p.id}
                         paper={p}
                         read={isRead(p.id)}
@@ -438,12 +430,13 @@ export function ArchiveSavedPage({
                 </section>
               )}
 
+              {/* 4. GitHub Repos */}
               {matchedRepos.length > 0 && (
-                <section className="space-y-3">
-                  <h2 className="text-sm font-bold text-[var(--fg-muted)]">GitHub 开源 ({matchedRepos.length})</h2>
-                  <div className="grid gap-4 md:grid-cols-2">
+                <section className="space-y-2">
+                  <h2 className="section-eyebrow px-1">GitHub 开源 ({matchedRepos.length})</h2>
+                  <div className="archive-list">
                     {matchedRepos.slice(0, visibleLimit).map((r) => (
-                      <GithubRepoCard
+                      <CompactRepoRow
                         key={r.id}
                         repo={r}
                         read={isRead(r.id)}
@@ -456,47 +449,44 @@ export function ArchiveSavedPage({
                 </section>
               )}
 
+              {/* 5. Labs */}
               {matchedLabs.length > 0 && (
-                <section className="space-y-3">
-                  <h2 className="text-sm font-bold text-[var(--fg-muted)]">学习实验 ({matchedLabs.length})</h2>
-                  <div className="grid gap-4 md:grid-cols-2">
+                <section className="space-y-2">
+                  <h2 className="section-eyebrow px-1">学习实验 ({matchedLabs.length})</h2>
+                  <div className="archive-list">
                     {matchedLabs.slice(0, visibleLimit).map((topic) => (
-                      <article key={topic.id} className="card p-5 flex flex-col gap-2.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                              topic.published
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-[var(--surface-subtle)] text-[var(--fg-subtle)] border border-[var(--border)]'
-                            }`}
-                          >
-                            <FlaskConical className="h-3 w-3" />
-                            {topic.published ? '已发布' : '待解锁'}
-                          </span>
-                          <span className="text-xs text-[var(--fg-subtle)]">{topic.module_name}</span>
-                          <span className={`rounded-md border px-1.5 py-0.5 text-[11px] font-medium ${difficultyStyle(topic.difficulty)}`}>
-                            {topic.difficulty}
-                          </span>
-                        </div>
-                        <h3 className="text-base font-bold leading-snug">{topic.title}</h3>
-                        <p className="text-xs text-[var(--fg-muted)]">
-                          {topic.published_info?.summary || topic.learning_objectives.join('；')}
-                        </p>
+                      <div
+                        key={topic.id}
+                        className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 px-4 py-3 text-xs hover:bg-[var(--surface-subtle)]/65 transition-colors"
+                      >
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                            topic.published
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-[var(--surface-subtle)] text-[var(--fg-subtle)] border border-[var(--border)]'
+                          }`}
+                        >
+                          <FlaskConical className="h-2.5 w-2.5" />
+                          {topic.published ? '已发布' : '待解锁'}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--fg)]">
+                          {topic.title}
+                        </span>
+                        <span className="hidden md:inline-block shrink-0 text-[11px] text-[var(--fg-subtle)]">
+                          {topic.module_name}
+                        </span>
+                        <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${difficultyStyle(topic.difficulty)}`}>
+                          {topic.difficulty}
+                        </span>
                         {topic.published && topic.published_info && (
-                          <div className="mt-auto pt-2 flex items-center justify-between border-t border-[var(--border)] text-xs">
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400">
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                              #{String(topic.published_info.issue_number).padStart(3, '0')} · {topic.published_info.issue_date}
-                            </span>
-                            <button
-                              onClick={() => onOpenIssueDate(topic.published_info!.issue_date, 'lab')}
-                              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400 cursor-pointer"
-                            >
-                              打开实验 →
-                            </button>
-                          </div>
+                          <button
+                            onClick={() => onOpenIssueDate(topic.published_info!.issue_date, 'lab')}
+                            className="shrink-0 font-semibold text-indigo-600 hover:underline dark:text-indigo-400 cursor-pointer"
+                          >
+                            #{String(topic.published_info.issue_number).padStart(3, '0')} →
+                          </button>
                         )}
-                      </article>
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -506,7 +496,7 @@ export function ArchiveSavedPage({
                 <div className="text-center">
                   <button
                     onClick={() => setVisibleLimit((v) => v + PAGE_SIZE)}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-xs font-semibold hover:border-indigo-400 cursor-pointer"
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2 text-xs font-semibold hover:border-indigo-400 cursor-pointer"
                   >
                     加载更多（每类当前显示前 {visibleLimit} 条）
                   </button>
@@ -562,22 +552,22 @@ export function ArchiveSavedPage({
             <div className="card p-10 text-center space-y-2 text-[var(--fg-muted)]">
               <p className="text-sm font-medium">还没有收藏任何条目</p>
               <p className="text-xs text-[var(--fg-subtle)]">
-                在各专栏任意卡片右上角点击书签图标，即可在此沉淀笔记。
+                在各专栏任意卡片或列表行右上角点击书签图标，即可在此沉淀笔记。
               </p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {userState.bookmarks.map((bm) => (
-                <article key={bm.id} className="card p-5 space-y-3">
+                <article key={bm.id} className="card p-4 space-y-2.5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="space-y-1">
+                    <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                        <span className="rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
                           {KIND_LABEL[bm.kind]}
                         </span>
-                        <span className="text-xs text-[var(--fg-subtle)]">{bm.subtitle}</span>
+                        <span className="text-[11px] text-[var(--fg-subtle)]">{bm.subtitle}</span>
                       </div>
-                      <h3 className="text-base font-bold">{bm.title}</h3>
+                      <h3 className="text-sm font-bold">{bm.title}</h3>
                     </div>
                     <div className="flex items-center gap-2">
                       {bm.url && (
@@ -585,7 +575,7 @@ export function ArchiveSavedPage({
                           href={bm.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-indigo-600 hover:bg-[var(--surface-subtle)] dark:text-indigo-400"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-2 py-1 text-[11px] font-medium text-indigo-600 hover:bg-[var(--surface-subtle)] dark:text-indigo-400"
                         >
                           原文 <ExternalLink className="h-3 w-3" />
                         </a>
@@ -604,7 +594,7 @@ export function ArchiveSavedPage({
                     onChange={(e) => onSetNote(bm.id, e.target.value)}
                     rows={2}
                     placeholder="写下你的理解、疑问或后续想复现的思路（自动保存在本地）…"
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-xs leading-relaxed text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:border-indigo-500 focus:bg-[var(--surface)] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-xs leading-relaxed text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:border-indigo-500 focus:bg-[var(--surface)] focus:outline-none"
                   />
                 </article>
               ))}

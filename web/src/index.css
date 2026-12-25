@@ -15,13 +15,13 @@
 }
 
 .dark {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-subtle: #1e293b;
-  --border: #1e293b;
+  --bg: #090d16;
+  --surface: #0f1623;
+  --surface-subtle: #162032;
+  --border: #1e2a3f;
   --fg: #f1f5f9;
   --fg-muted: #cbd5e1;
-  --fg-subtle: #94a3b8;
+  --fg-subtle: #8b9bb4;
   --accent: #818cf8;
   --accent-soft: rgba(99, 102, 241, 0.14);
 }
@@ -43,7 +43,46 @@ code, pre, .font-mono {
 }
 
 .card:hover {
-  border-color: rgba(99, 102, 241, 0.45);
+  border-color: rgba(99, 102, 241, 0.42);
+}
+
+/* Elevated spotlight card for today's primary featured content */
+.card-featured {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.125rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.dark .card-featured {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+}
+
+.card-featured:hover {
+  border-color: rgba(99, 102, 241, 0.48);
+  transform: translateY(-1px);
+}
+
+/* Flat, compact hairline-divided container for past archives */
+.archive-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.archive-list > * + * {
+  border-top: 1px solid var(--border);
+}
+
+/* Subtle section eyebrow label */
+.section-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
 }
 
 /* Custom slim scrollbars for code blocks */
