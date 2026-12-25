@@ -9,8 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  pages: write
-  id-token: write
+  actions: write
 
 concurrency:
   group: auto-merge-pulse-${{ github.event.pull_request.number }}
@@ -92,10 +91,8 @@ jobs:
             --squash \
             --delete-branch
 
-  deploy-pages:
-    needs: verify-and-merge
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/deploy-pages.yml
+      - name: Trigger Deploy GitHub Pages on main ref
+        run: |
+          gh workflow run deploy-pages.yml \
+            --repo "${{ github.repository }}" \
+            --ref main
