@@ -1,11 +1,41 @@
 {
-  "updated_at": "2026-12-25T07:01:58Z",
-  "count": 2,
+  "updated_at": "2026-12-25T07:03:36Z",
+  "count": 3,
   "domains": [
     "AI Agents & Tool Use",
+    "Inference & Systems",
     "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "paper-2612-32186",
+      "arxiv_id": "2612.32186",
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "authors": [
+        "Mingfei Lu",
+        "Xixuan Hao",
+        "Zinuo Li",
+        "Xichong Zhang",
+        "Zhuo Cai"
+      ],
+      "published_at": "2026-12-19",
+      "domain": "Inference & Systems",
+      "difficulty": "进阶",
+      "reproducibility": "免训练推理规则（arXiv 原文可复现）",
+      "hf_upvotes": 46,
+      "core_intuition": "混合架构大模型（Hybrid LLM）交替使用固定大小的线性循环层与 Softmax Attention，本意是在长上下文推理时限制 KV-Cache 显存。但实验发现（覆盖 9 个混合模型家族），如果在驱逐历史 KV 条目时保留了有效循环状态，反而会把模型逼入严重重复循环：原因在于“零初始线性状态”会把边界词映射到一个共享的 sink key 与非零 sink value；一旦跨驱逐接缝携带短卷积或循环状态，这个触发器就被抹掉并波及多层。ReSink 提出一种免训练规则，仅对边界 Token 从零线性状态出发重新评估以恢复稳定。",
+      "prerequisites": [
+        "Attention Sink 现象直觉",
+        "KV-Cache 驱逐与滑动窗口",
+        "线性循环/SSM 状态基础"
+      ],
+      "why_it_matters": "位列本期 HF Daily Papers 热度榜首（46 upvotes）。非常经典的“现象诊断 → 机制解释 → 极简免训练修复”好论文，能帮大三同学真正理解混合架构部署时隐藏的边界陷阱。",
+      "paper_url": "https://arxiv.org/abs/2612.32186",
+      "hf_url": "https://huggingface.co/papers/2612.32186",
+      "code_url": null,
+      "issue_date": "2026-12-25",
+      "issue_number": 4
+    },
     {
       "id": "paper-2612-33656",
       "arxiv_id": "2612.33656",

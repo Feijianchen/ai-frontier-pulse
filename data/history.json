@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-25T07:01:58Z",
+  "updated_at": "2026-12-25T07:03:36Z",
   "source_urls": {
+    "https://github.com/ollama/ollama/releases/tag/v0.40.26": "2026-12-25",
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.358": "2026-12-25",
+    "https://openai.com/index/surprising-agent-behavior-in-eim1": "2026-12-25",
+    "https://openai.com/index/gpt-ada-physics": "2026-12-25",
     "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0": "2026-12-24",
     "https://openai.com/index/openai-safety-cases-update": "2026-12-24",
     "https://openai.com/index/introducing-gpt-6-2-cyber": "2026-12-24",
@@ -15,10 +19,13 @@
     "https://github.com/ollama/ollama/releases/tag/v0.40.24": "2026-12-21"
   },
   "arxiv_ids": {
+    "2612.32186": "2026-12-25",
     "2612.33656": "2026-12-23",
     "2612.28817": "2026-12-21"
   },
   "github_repos": {
+    "rasbt/llms-from-scratch": "2026-12-25",
+    "deepseek-ai/3fs": "2026-12-25",
     "deepseek-ai/deepep": "2026-12-24",
     "qwenlm/qwen-code": "2026-12-24",
     "qwenlm/flashqla": "2026-12-23",
@@ -27,6 +34,7 @@
     "deepseek-ai/flashmla": "2026-12-21"
   },
   "curriculum_ids": {
+    "m1-rope": "2026-12-25",
     "m1-mha": "2026-12-24",
     "hot-2026-12-23-hidden-positives-eval": "2026-12-23",
     "m1-attention": "2026-12-21"

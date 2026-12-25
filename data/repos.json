@@ -1,11 +1,54 @@
 {
-  "updated_at": "2026-12-25T07:01:58Z",
-  "count": 6,
+  "updated_at": "2026-12-25T07:03:36Z",
+  "count": 8,
   "domains": [
     "AI Agents & Tool Use",
-    "Inference & Systems"
+    "Inference & Systems",
+    "ML Foundations"
   ],
   "items": [
+    {
+      "id": "repo-rasbt-llms-from-scratch",
+      "full_name": "rasbt/LLMs-from-scratch",
+      "name": "LLMs-from-scratch",
+      "repo_url": "https://github.com/rasbt/LLMs-from-scratch",
+      "stars": 110487,
+      "forks": 17093,
+      "language": "Jupyter Notebook",
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-17T03:22:48Z",
+      "domain": "ML Foundations",
+      "summary": "用 PyTorch 分步骤从零手写实现一个类 ChatGPT 的大语言模型（LLM），包含清晰的 Notebook 教学代码，并持续保持更新。",
+      "why_interesting": "非常适合与本仓库 M1 路线图同步刷：从手写分词、Causal Self-Attention、位置编码到 Transformer Block 和微调循环，把每一个模块亲手敲一遍能彻底破除“调包黑盒感”。",
+      "study_points": [
+        "对照今日 `m1-rope` 实验，比较经典绝对位置编码与现代旋转位置编码（RoPE）在代码中的接入位置",
+        "逐行跟读 Transformer Block 中 LayerNorm / RMSNorm 与残差连接的张量形状",
+        "跑通最小训练循环，记录显存、吞吐与 Loss 曲线变化"
+      ],
+      "issue_date": "2026-12-25",
+      "issue_number": 4
+    },
+    {
+      "id": "repo-deepseek-ai-3fs",
+      "full_name": "deepseek-ai/3FS",
+      "name": "3FS",
+      "repo_url": "https://github.com/deepseek-ai/3FS",
+      "stars": 12733,
+      "forks": 1335,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-25T06:24:54Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的高性能分布式文件系统（C++/MIT），专为应对 AI 训练与推理工作负载（含 KV-Cache 与 RDMA 等标签方向）的数据吞吐挑战而设计。",
+      "why_interesting": "大模型不止是算法公式——大规模训练 Checkpoint、数据加载与跨节点 KV-Cache 卸载背后都离不开高性能存储系统。关注这个当天仍有提交的一线 infra 仓库，能帮你打开“系统视角”。",
+      "study_points": [
+        "先读 README 中的架构定位，弄清它要解决 AI 训练/推理里的哪些 IO 瓶颈",
+        "对照仓库主题标签了解 `rdma`、`erasure-coding`、`kvcache` 各自在分布式存储中的角色",
+        "感受工业级 C++ AI Infra 仓库的模块分层与文档规范"
+      ],
+      "issue_date": "2026-12-25",
+      "issue_number": 4
+    },
     {
       "id": "repo-deepseek-ai-deepep",
       "full_name": "deepseek-ai/DeepEP",

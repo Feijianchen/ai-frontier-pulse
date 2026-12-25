@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-25T07:01:58Z",
-  "latest_date": "2026-12-24",
+  "updated_at": "2026-12-25T07:03:36Z",
+  "latest_date": "2026-12-25",
   "totals": {
-    "issues": 3,
-    "vendor_news": 12,
-    "papers": 2,
-    "github_projects": 6,
-    "labs_published": 2,
+    "issues": 4,
+    "vendor_news": 16,
+    "papers": 3,
+    "github_projects": 8,
+    "labs_published": 3,
     "hot_labs_published": 1,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 4,
+      "date": "2026-12-25",
+      "title": "混合架构 Attention Sinks 解析、Ollama MLX 缓存提速与 RoPE 旋转位置编码实测",
+      "summary": "本期追踪 4 条一手官方更新：Ollama v0.40.26 保留 MLX prompt cache 并加速 Responses 流式输出；Anthropic Claude Code v2.1.358 优化 Windows Git Bash 自动安全检查；OpenAI 发布多智能体异常行为研究《A Sonnet for Another Machine》及面向科研/企业的 Voyager 计划。新一轮 2 天精读论文选出 HF Daily Papers 榜首《ReSink》（`2612.32186`，剖析混合架构 LLM 中的 Attention Sink 失效机制）。开源推荐 `LLMs-from-scratch` 与 `deepseek-ai/3FS`；学习实验室解锁 `m1-rope`，用纯 Python 亲手验证 RoPE 旋转后的点积仅依赖相对位置 `m-n`。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 3,
       "date": "2026-12-24",
