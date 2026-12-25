@@ -1,0 +1,188 @@
+# AI Frontier Pulse Candidates — 2026-12-26 (Sat)
+
+- Generated at: `2026-12-25T22:18:50Z`
+- Sources OK: `23/23`
+- Only **unpublished** items from **primary official** sources are listed below. Use `raw_sources.json` only to double-check a verbatim excerpt.
+
+## Today's Deterministic Plan (MUST FOLLOW)
+- **Papers**: Paper stay day (Day 2/2): UI continues featuring 'ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM' (2026-12-25). Set papers=[] unless a true blockbuster (hf_upvotes >= 100 or is_official_tech_report=true + blockbuster_reason).
+- **Learning Lab (`curriculum_mini_project`)**: MUST use `curriculum_id: "m1-kvcache"` and `type: "mini_project"` — **KV-Cache 推理加速与显存占用计算器** (Transformer & Attention 底层原理, 进阶)
+  - Objectives: 区分 Prefill 与 Decode 两个阶段的计算瓶颈; 编写纯 Python 估算器对比有/无 KV-Cache 的 FLOPs 与显存占用
+- **Curriculum Progress**: `1/32` completed (remaining micro_labs: `23`, mini_projects: `8`)
+
+## Primary Vendor Feeds (15)
+- **[OpenAI]** `Wed, 23 Dec 2026` | Animating worlds | https://openai.com/index/animating-worlds
+  - A deeper preview of how artists can use AI to create and refine fully editable animations.
+- **[OpenAI]** `Tue, 22 Dec 2026` | The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra | https://openai.com/index/chatgpt-financial-services-updates
+  - Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expand…
+- **[OpenAI]** `Tue, 22 Dec 2026` | An update on OpenAI’s approach to safety cases | https://openai.com/index/openai-safety-cases-update
+  - OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.
+- **[OpenAI]** `Tue, 22 Dec 2026` | Opening an OpenAI Office in Canada | https://openai.com/index/opening-an-openai-office-in-canada
+  - OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.
+- **[OpenAI]** `Mon, 21 Dec 2026` | Introducing OpenAI Voyager | https://openai.com/index/voyager
+  - OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve p…
+- **[OpenAI]** `Mon, 21 Dec 2026` | The next generation of game development | https://openai.com/index/next-generation-game-development
+  - OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.
+- **[OpenAI]** `Mon, 21 Dec 2026` | Hebbia gets the right answer in 40% fewer steps with GPT-6.3 | https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra
+  - With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.
+- **[OpenAI]** `Mon, 21 Dec 2026` | Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak | https://openai.com/index/introducing-gpt-6-2-cyber
+  - Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.
+- **[Google AI]** `Mon, 21 Dec 2026` | 70 of our most helpful tips and prompts of 2026 | https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/
+  - Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.
+- **[Google AI]** `Fri, 18 Dec 2026` | Google’s 2026 year in review: Research breakthroughs for the agentic era | https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/
+  - Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.
+- **[Google AI]** `Thu, 17 Dec 2026` | Introducing EmbeddingGemma for Biomedicine | https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
+  - EmbeddingGemma for Biomedicine
+- **[Google AI]** `Thu, 17 Dec 2026` | Try the new Google Finance app on iOS for real-time market data and instant insights. | https://blog.google/products-and-platforms/products/search/google-finance-ios-app/
+  - The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.
+- **[Google AI]** `Thu, 17 Dec 2026` | What artists taught us about creative tools in 2026 | https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/
+  - Scrolling collage of various artistic works
+- **[Google AI]** `Wed, 16 Dec 2026` | Advancing frontier cyber defense with Gemini Titanium | https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+  - Gemini Titanium logo on a metallic blue background
+- **[Google AI]** `Tue, 15 Dec 2026` | A more helpful creative agent in Google Flow | https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
+  - a video showing the flow launch film
+
+## Official GitHub Releases (15)
+- **[vLLM]** `2026-12-25` | `vllm-project/vllm` `v0.36.0` | https://github.com/vllm-project/vllm/releases/tag/v0.36.0
+  - # v0.36.0 ## Highlights This release features 1,055 commits from 427 contributors (107 new)! * **New models & multimodal support**: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XP…
+- **[OpenAI]** `2026-12-23` | `openai/openai-python` `v3.76.1` | https://github.com/openai/openai-python/releases/tag/v3.76.1
+  - ## [3.76.1](https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1) (2026-12-23) ### Bug Fixes * **api:** remove source fields from project rate limits ([#4549](https:/…
+- **[Anthropic]** `2026-12-23` | `anthropics/claude-code` `v2.1.357` | https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+  - ## What's changed - Bug fixes and reliability improvements
+- **[OpenAI]** `2026-12-23` | `openai/openai-python` `v3.76.0` | https://github.com/openai/openai-python/releases/tag/v3.76.0
+  - ## [3.76.0](https://github.com/openai/openai-python/compare/v3.75.0...v3.76.0) (2026-12-23) ### Features * **api:** show which project rate limits inherit organization defaults ([…
+- **[OpenAI]** `2026-12-22` | `openai/openai-python` `v3.75.0` | https://github.com/openai/openai-python/releases/tag/v3.75.0
+  - ## [3.75.0](https://github.com/openai/openai-python/compare/v3.74.1...v3.75.0) (2026-12-22) ### Features * **api:** add model family and API source cost filters ([#4434](https://g…
+- **[Anthropic]** `2026-12-22` | `anthropics/claude-code` `v2.1.356` | https://github.com/anthropics/claude-code/releases/tag/v2.1.356
+  - ## What's changed - Bug fixes and reliability improvements
+- **[Anthropic]** `2026-12-22` | `anthropics/anthropic-sdk-python` `v2.25.0` | https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0
+  - ### Features * **api:** add schema_enforcement_failed to the beta stop_details types * **api:** add support for Claude Tag Bundle credentials and domains * **api:** add support fo…
+- **[Anthropic]** `2026-12-21` | `anthropics/anthropic-sdk-python` `v2.24.0` | https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0
+  - ### Features * **api:** add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) * **api:** add resource-named ID fields to mo…
+- **[Ollama]** `2026-12-19` | `ollama/ollama` `v0.40.25` | https://github.com/ollama/ollama/releases/tag/v0.40.25
+  - ## What's Changed * mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 * mlxrunner: add NemoChonk (Mistral 5)…
+- **[Anthropic]** `2026-12-18` | `anthropics/anthropic-sdk-python` `v2.23.0` | https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0
+  - ### Features * **api:** add Claude Science to the product filter of the usage and cost reports * **api:** add connector file upload and download counts to user analytics * **api:*…
+- **[Google]** `2026-12-18` | `googleapis/python-genai` `v3.12.0` | https://github.com/googleapis/python-genai/releases/tag/v3.12.0
+  - ## [3.12.0](https://github.com/googleapis/python-genai/compare/v3.11.1...v3.12.0) (2026-12-18) ### Features * **interactions:** Update sdk model enum ([63b31ea](https://github.com…
+- **[Ollama]** `2026-12-17` | `ollama/ollama` `v0.40.24` | https://github.com/ollama/ollama/releases/tag/v0.40.24
+  - ## MolmoWeb2 Ai2's [molmoweb2](https://ollama.com/library/molmoweb2) is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that c…
+- **[PyTorch]** `2026-12-17` | `pytorch/pytorch` `v2.16.0` | https://github.com/pytorch/pytorch/releases/tag/v2.16.0
+  - # PyTorch 2.16.0 Release Notes - [Highlights](#highlights) - [Backwards Incompatible Changes](#backwards-incompatible-changes) - [Deprecations](#deprecations) - [New Features](#ne…
+- **[Google]** `2026-12-16` | `googleapis/python-genai` `v3.11.1` | https://github.com/googleapis/python-genai/releases/tag/v3.11.1
+  - ## [3.11.1](https://github.com/googleapis/python-genai/compare/v3.11.0...v3.11.1) (2026-12-16) ### Bug Fixes * Remove unused Live Interactions fields from generated GenAI SDKs ([1…
+- **[Google]** `2026-12-16` | `googleapis/python-genai` `v3.11.0` | https://github.com/googleapis/python-genai/releases/tag/v3.11.0
+  - ## [3.11.0](https://github.com/googleapis/python-genai/compare/v3.10.0...v3.11.0) (2026-12-16) ### Features * Expose "auto" video processing mode in Interactions API SDKs ([db4735…
+
+## Official Org Repos (10)
+- **[DeepSeek]** `deepseek-ai/deepseek-harness` (300331*, TypeScript, MIT, pushed `2026-12-23`) | https://github.com/deepseek-ai/deepseek-harness
+  - DeepSeek Harness: Everything is a Plugin.
+- **[DeepSeek]** `deepseek-ai/DeepEP-Ascend` (392*, C++, None, pushed `2026-12-23`) | https://github.com/deepseek-ai/DeepEP-Ascend
+  - A high-performance communication library for machine learning training and inference on Huawei Ascend NPUs.
+- **[DeepSeek]** `deepseek-ai/DeepJIT` (507*, C++, MIT, pushed `2026-12-22`) | https://github.com/deepseek-ai/DeepJIT
+  - A lightweight library for xPU kernel JIT compilation
+- **[DeepSeek]** `deepseek-ai/DeepInfer` (28239*, Python, Apache-2.0, pushed `2026-12-16`) | https://github.com/deepseek-ai/DeepInfer
+  - DeepInfer: High-performance, large-scale inference framework for DeepSeek models
+- **[DeepSeek]** `deepseek-ai/DeepEP` (10555*, Cuda, MIT, pushed `2026-12-14`) | https://github.com/deepseek-ai/DeepEP
+  - DeepEP: an efficient expert-parallel communication library
+- **[Qwen]** `QwenLM/qwen-code` (31587*, TypeScript, Apache-2.0, pushed `2026-12-25`) | https://github.com/QwenLM/qwen-code
+  - Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.
+- **[Qwen]** `QwenLM/FlashQLA` (801*, Python, MIT, pushed `2026-12-25`) | https://github.com/QwenLM/FlashQLA
+  - high-performance linear attention kernel library built on TileLang
+- **[Qwen]** `QwenLM/Qwen-Live-Delivery-Plugin` (62*, TypeScript, Apache-2.0, pushed `2026-12-24`) | https://github.com/QwenLM/Qwen-Live-Delivery-Plugin
+- **[Qwen]** `QwenLM/qwen-code-docs` (74*, MDX, None, pushed `2026-12-23`) | https://github.com/QwenLM/qwen-code-docs
+  - A documentation translation tool specifically designed for Qwen Code
+- **[Qwen]** `QwenLM/qwen-code-action` (46*, Shell, Apache-2.0, pushed `2026-12-22`) | https://github.com/QwenLM/qwen-code-action
+  - A GitHub Action that integrates Qwen Code into your development workflow.
+
+## HF Daily Papers (12)
+- `2612.41450` (100 up) | **RSIBench: Can AI Agents Improve Their Own Harnesses?** | https://arxiv.org/abs/2612.41450 | code: https://github.com/AgentExams/RSIBench
+  - Authors: Yuxuan Zhang, Haoxiang Cao, Weicheng Gu, Weichu Xie
+  - A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.
+- `2612.41291` (96 up) | **3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements** | https://arxiv.org/abs/2612.41291 | code: https://github.com/suyoumo/3DGameAgentBench
+  - Authors: Yuanhang Xiao, Weijia Zhang, Qiyi Wang, Dongming Zhang
+  - Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest reques…
+- `2612.41368` (30 up) | **RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents** | https://arxiv.org/abs/2612.41368
+  - Authors: Yingxin Li, Mingqiao Liu, Kaiyu Jiang, Yiyang Fan
+  - Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and conte…
+- `2612.41441` (14 up) | **Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?** | https://arxiv.org/abs/2612.41441 | code: https://github.com/VVeiCao/RetakeBench
+  - Authors: Wei Cao, Hao Zhang, Jiapeng Tang, Yuxuan Xue
+  - Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video…
+- `2612.39025` (11 up) | **Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work** | https://arxiv.org/abs/2612.39025
+  - Authors: Xilin Xia, Qianzhen Chen, Tianfu Wang, Zhezheng Hao
+  - A benchmark of 60 inference tasks across five real-world settings demonstrates that a general-purpose coding agent can recover hidden information from side channels, with GPT-6.3 Astra achieving a 77…
+- `2612.38130` (9 up) | **Adaptive Gradient Descent Breaks the Silver Rate** | https://arxiv.org/abs/2612.38130 | code: https://github.com/sizzziy/adaptive-gd-break-silver
+  - Authors: Maxim Divilkovskiy
+  - Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the op…
+- `2612.40502` (9 up) | **The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache** | https://arxiv.org/abs/2612.40502 | code: https://github.com/hashgrid-labs/kvbits
+  - Authors: Lucian Bicsi
+  - Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token…
+- `2612.40097` (9 up) | **State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs** | https://arxiv.org/abs/2612.40097
+  - Authors: Yiheng Sun, Huifei Wang, Yancheng Zhu, Zhenyu Li
+  - LLM agents that pass work through natural-language handoffs can filter noise but also discard critical context, causing unwarranted shifts in claim status and reversals of decisions, with presentatio…
+- `2612.31909` (8 up) | **BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representation** | https://arxiv.org/abs/2612.31909 | code: https://github.com/SeanDF333/BambooSR
+  - Authors: Xiaoyan Fan, Lin Gu, Youhui Yun, Chencheng Han
+  - Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded in a second…
+- `2612.41332` (8 up) | **CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows** | https://arxiv.org/abs/2612.41332 | code: https://github.com/wangyuchi369/CADFlow_Bench
+  - Authors: Yuchi Wang, Xinyu Fang, Rongyao Fang, Tiancheng Gu
+  - A benchmark of 130 professional computer-aided design tasks shows that even the best multimodal large language model agents struggle to complete long-horizon workflows and meet professional assembly…
+- `2612.40749` (7 up) | **What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast** | https://arxiv.org/abs/2612.40749
+  - Authors: Yongkang Yang, Zhezheng Hao, Jiarui Yu, Hong Wang
+  - On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or envir…
+- `2612.37326` (7 up) | **SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring** | https://arxiv.org/abs/2612.37326
+  - Authors: Hongjian Zhou, Sean Wu, Jinge Wu, Jaewon Lee
+  - A shared activation-based reader can score multiple safety behaviours from a frozen language model’s activations, improving knowledge-denial detection while adding modest latency and reducing off-tar…
+
+## arXiv Recent (10)
+- `2612.41457` [cs.CV] | **Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions** | https://arxiv.org/abs/2612.41457
+  - Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed…
+- `2612.41456` [cs.CV] | **One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction** | https://arxiv.org/abs/2612.41456
+  - Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Y…
+- `2612.41455` [cs.CV,cs.AI] | **WorldShop: Training-Free Scene Editing for Interactive World Models** | https://arxiv.org/abs/2612.41455
+  - Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. Howev…
+- `2612.41454` [cs.RO,cs.AI,cs.CV] | **WAM Beats VLA on Most Tasks in a Controlled Comparison** | https://arxiv.org/abs/2612.41454
+  - Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, a…
+- `2612.41453` [cs.CV] | **StreamFork: Ultra-Fast Parallel Streaming Video Reasoning** | https://arxiv.org/abs/2612.41453
+  - Streaming video assistants decide at every update whether to stay silent, record or reply, but replies are rare, so their cost is dominated by waiting. Common…
+- `2612.41450` [cs.CL] | **RSIBench: Can AI Agents Improve Their Own Harnesses?** | https://arxiv.org/abs/2612.41450
+  - Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increas…
+- `2612.41449` [cs.CV] | **RGBX-SR: RGB-Guided Intrinsic Super-Resolution** | https://arxiv.org/abs/2612.41449
+  - Intrinsic properties such as depth, surface normals, albedo, and irradiance support a range of vision and graphics tasks, yet existing prediction models often…
+- `2612.41447` [cs.CV,cs.AI] | **Strongly Language-Centric Causal World Models** | https://arxiv.org/abs/2612.41447
+  - World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's vid…
+- `2612.41443` [cs.CV] | **PixRenderer: VAE-Free Streaming Generative Reference Rendering** | https://arxiv.org/abs/2612.41443
+  - Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each c…
+- `2612.41441` [cs.CV] | **Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?** | https://arxiv.org/abs/2612.41441
+  - Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations…
+
+## GitHub Trending AI Candidates (15)
+- `affaan-m/ECC` (328850*, JavaScript, MIT, pushed `2026-12-23`) | https://github.com/affaan-m/ECC
+  - The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Openco…
+- `NousResearch/hermes-agent` (276211*, Python, NOASSERTION, pushed `2026-12-25`) | https://github.com/NousResearch/hermes-agent
+  - The agent that grows with you
+- `firecrawl/firecrawl` (224000*, TypeScript, AGPL-3.0, pushed `2026-12-25`) | https://github.com/firecrawl/firecrawl
+  - Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythi…
+- `DietrichGebert/ponytail` (219694*, JavaScript, MIT, pushed `2026-12-14`) | https://github.com/DietrichGebert/ponytail
+  - Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.
+- `tensorflow/tensorflow` (200286*, C++, Apache-2.0, pushed `2026-12-25`) | https://github.com/tensorflow/tensorflow
+  - An Open Source Machine Learning Framework for Everyone
+- `ollama/ollama` (191400*, Go, MIT, pushed `2026-12-25`) | https://github.com/ollama/ollama
+  - Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.
+- `Significant-Gravitas/AutoGPT` (188726*, Python, NOASSERTION, pushed `2026-12-25`) | https://github.com/Significant-Gravitas/AutoGPT
+  - AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructu…
+- `f/prompts.chat` (181516*, MDX, NOASSERTION, pushed `2026-12-24`) | https://github.com/f/prompts.chat
+  - f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with…
+- `huggingface/transformers` (170290*, Python, Apache-2.0, pushed `2026-12-25`) | https://github.com/huggingface/transformers
+  - 🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both i…
+- `Graphify-Labs/graphify` (164948*, Python, Apache-2.0, pushed `2026-12-23`) | https://github.com/Graphify-Labs/graphify
+  - Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex,…
+- `open-webui/open-webui` (162085*, Svelte, NOASSERTION, pushed `2026-12-25`) | https://github.com/open-webui/open-webui
+  - User-friendly AI Interface (Supports Ollama, OpenAI API, ...)
+- `langchain-ai/langchain` (151188*, Python, MIT, pushed `2026-12-25`) | https://github.com/langchain-ai/langchain
+  - The agent engineering platform.
+- `Shubhamsaboo/awesome-llm-apps` (149366*, Python, Apache-2.0, pushed `2026-12-25`) | https://github.com/Shubhamsaboo/awesome-llm-apps
+  - 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.
+- `thedotmack/claude-mem` (124139*, TypeScript, Apache-2.0, pushed `2026-12-25`) | https://github.com/thedotmack/claude-mem
+  - Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant…
+- `Panniantong/Agent-Reach` (123632*, Python, MIT, pushed `2026-12-24`) | https://github.com/Panniantong/Agent-Reach
+  - Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.

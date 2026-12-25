@@ -1,0 +1,2961 @@
+{
+  "schema_version": "1.2.0",
+  "snapshot_origin": "github-actions-sources-cache",
+  "date": "2026-12-26",
+  "weekday": "Sat",
+  "fetched_at": "2026-12-25T22:18:50Z",
+  "github_authenticated": true,
+  "today_plan": {
+    "date": "2026-12-26",
+    "weekday": "Sat",
+    "paper_policy": {
+      "is_paper_day": false,
+      "default": 0,
+      "interval_days": 2,
+      "stay_day": 2,
+      "stay_total": 2,
+      "active_paper": {
+        "issue_date": "2026-12-25",
+        "arxiv_id": "2612.32186",
+        "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM"
+      },
+      "allow_blockbuster": true,
+      "blockbuster_min_upvotes": 100,
+      "note": "Paper stay day (Day 2/2): UI continues featuring 'ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM' (2026-12-25). Set papers=[] unless a true blockbuster (hf_upvotes >= 100 or is_official_tech_report=true + blockbuster_reason)."
+    },
+    "learning_plan": {
+      "scheduled_slot": "curriculum_mini_project",
+      "mode": "curriculum_mini_project",
+      "expected_type": "mini_project",
+      "assigned_topic": {
+        "id": "m1-kvcache",
+        "module_name": "Transformer & Attention 底层原理",
+        "title": "KV-Cache 推理加速与显存占用计算器",
+        "difficulty": "进阶",
+        "prerequisites": [
+          "自回归解码",
+          "FP16/BF16 字节数"
+        ],
+        "learning_objectives": [
+          "区分 Prefill 与 Decode 两个阶段的计算瓶颈",
+          "编写纯 Python 估算器对比有/无 KV-Cache 的 FLOPs 与显存占用"
+        ]
+      },
+      "expected_id_prefix": null,
+      "fallback_reason": null
+    },
+    "curriculum_progress": {
+      "completed": 1,
+      "total": 32,
+      "remaining_micro_labs": 23,
+      "remaining_mini_projects": 8
+    }
+  },
+  "summary": {
+    "sources_ok": 23,
+    "sources_total": 23,
+    "vendor_feed_items": 50,
+    "github_releases": 27,
+    "github_org_repos": 12,
+    "github_trending_candidates": 29,
+    "hf_daily_papers": 25,
+    "arxiv_recent": 30
+  },
+  "fetch_report": [
+    {
+      "id": "openai-news",
+      "kind": "feed",
+      "status": 200,
+      "count": 10,
+      "error": null
+    },
+    {
+      "id": "google-ai-blog",
+      "kind": "feed",
+      "status": 200,
+      "count": 10,
+      "error": null
+    },
+    {
+      "id": "deepmind-blog",
+      "kind": "feed",
+      "status": 200,
+      "count": 10,
+      "error": null
+    },
+    {
+      "id": "huggingface-blog",
+      "kind": "feed",
+      "status": 200,
+      "count": 10,
+      "error": null
+    },
+    {
+      "id": "simon-willison-tracker",
+      "kind": "feed",
+      "status": 200,
+      "count": 10,
+      "error": null
+    },
+    {
+      "id": "gh-rel:openai/openai-python",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:anthropics/anthropic-sdk-python",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:anthropics/claude-code",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:anthropics/anthropic-cookbook",
+      "kind": "github_release",
+      "status": 200,
+      "count": 0,
+      "error": null
+    },
+    {
+      "id": "gh-rel:googleapis/python-genai",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:huggingface/transformers",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:meta-llama/llama-models",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:vllm-project/vllm",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:ollama/ollama",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-rel:pytorch/pytorch",
+      "kind": "github_release",
+      "status": 200,
+      "count": 3,
+      "error": null
+    },
+    {
+      "id": "gh-org:deepseek-ai",
+      "kind": "github_org",
+      "status": 200,
+      "count": 6,
+      "error": null
+    },
+    {
+      "id": "gh-org:QwenLM",
+      "kind": "github_org",
+      "status": 200,
+      "count": 6,
+      "error": null
+    },
+    {
+      "id": "gh-search:topic:llm stars:>150 archived:false",
+      "kind": "github_search",
+      "status": 200,
+      "count": 8,
+      "error": null
+    },
+    {
+      "id": "gh-search:topic:ai-agent stars:>150 archived:false",
+      "kind": "github_search",
+      "status": 200,
+      "count": 8,
+      "error": null
+    },
+    {
+      "id": "gh-search:topic:machine-learning stars:>300 archived:false",
+      "kind": "github_search",
+      "status": 200,
+      "count": 8,
+      "error": null
+    },
+    {
+      "id": "gh-search:topic:rag stars:>150 archived:false",
+      "kind": "github_search",
+      "status": 200,
+      "count": 8,
+      "error": null
+    },
+    {
+      "id": "hf-daily-papers",
+      "kind": "papers",
+      "status": 200,
+      "count": 25,
+      "error": null
+    },
+    {
+      "id": "arxiv-recent",
+      "kind": "papers",
+      "status": 200,
+      "count": 30,
+      "error": null
+    }
+  ],
+  "vendor_feed_items": [
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "published_at": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "published_at": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "already_published": true
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "published_at": "Tue, 22 Dec 2026 19:00:00 GMT",
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "published_at": "Tue, 22 Dec 2026 12:00:00 GMT",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "published_at": "Tue, 22 Dec 2026 00:00:00 GMT",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "published_at": "Mon, 21 Dec 2026 14:00:00 GMT",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "published_at": "Mon, 21 Dec 2026 06:00:00 GMT",
+      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "already_published": true
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "published_at": "Mon, 21 Dec 2026 05:44:00 GMT",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "published_at": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "already_published": false
+    },
+    {
+      "source_id": "openai-news",
+      "vendor": "OpenAI",
+      "primary": true,
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published_at": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "published_at": "Mon, 21 Dec 2026 16:00:00 +0000",
+      "summary": "Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "published_at": "Fri, 18 Dec 2026 16:00:00 +0000",
+      "summary": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "published_at": "Thu, 17 Dec 2026 17:00:00 +0000",
+      "summary": "EmbeddingGemma for Biomedicine",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "published_at": "Thu, 17 Dec 2026 17:00:00 +0000",
+      "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "What artists taught us about creative tools in 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+      "published_at": "Thu, 17 Dec 2026 14:00:00 +0000",
+      "summary": "Scrolling collage of various artistic works",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 +0000",
+      "summary": "Gemini Titanium logo on a metallic blue background",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "A more helpful creative agent in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "published_at": "Tue, 15 Dec 2026 18:00:00 +0000",
+      "summary": "a video showing the flow launch film",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "published_at": "Tue, 15 Dec 2026 17:30:00 +0000",
+      "summary": "Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a gradient blue background.",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "How scientists really use AI, according to new data",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "published_at": "Tue, 15 Dec 2026 15:00:00 +0000",
+      "summary": "Dark blue graphic with a glowing mesh of connected dots and the text “Google AI & Economy. AI in Science: Early insights.”",
+      "already_published": false
+    },
+    {
+      "source_id": "google-ai-blog",
+      "vendor": "Google AI",
+      "primary": true,
+      "title": "3 things we learned from 60 million AI interactions",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "published_at": "Tue, 15 Dec 2026 14:00:00 +0000",
+      "summary": "Text \"AI & Economy ATLAS v2.0 2026\" over a wireframe globe shape. At the top right is the Google G",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "published_at": "Tue, 22 Dec 2026 14:02:46 +0000",
+      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "published_at": "Wed, 16 Dec 2026 20:03:38 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "published_at": "Wed, 16 Dec 2026 16:00:35 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "published_at": "Tue, 15 Dec 2026 18:01:30 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "published_at": "Tue, 15 Dec 2026 17:53:30 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "published_at": "Tue, 15 Dec 2026 09:55:26 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "published_at": "Fri, 11 Dec 2026 14:59:34 +0000",
+      "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Accurate, robust transcription for real-world audio",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "published_at": "Thu, 10 Dec 2026 17:06:40 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "published_at": "Thu, 10 Dec 2026 13:59:25 +0000",
+      "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+      "already_published": false
+    },
+    {
+      "source_id": "deepmind-blog",
+      "vendor": "Google DeepMind",
+      "primary": true,
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "published_at": "Tue, 08 Dec 2026 14:20:38 +0000",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "published_at": "Mon, 21 Dec 2026 18:12:39 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "published_at": "Mon, 21 Dec 2026 17:08:49 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "published_at": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "published_at": "Thu, 17 Dec 2026 19:24:18 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "published_at": "Thu, 17 Dec 2026 17:52:43 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "published_at": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "published_at": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "Hugging Face Memo Series",
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "published_at": "Wed, 16 Dec 2026 12:20:44 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "published_at": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "huggingface-blog",
+      "vendor": "Hugging Face",
+      "primary": true,
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "published_at": "Tue, 15 Dec 2026 15:47:52 GMT",
+      "summary": "",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "Pelican brass band Christmas carols",
+      "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+      "published_at": "2026-12-25T15:45:33+00:00",
+      "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "published_at": "2026-12-25T11:31:54+00:00",
+      "summary": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite . Tags: youtube , datasette",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "published_at": "2026-12-24T22:58:15+00:00",
+      "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service. Tags: sqlite , youtube , datasette , datasette-lite , alex-garcia ,…",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "Datasette Edit (Datasette Advent Day 23)",
+      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "published_at": "2026-12-23T23:55:15+00:00",
+      "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly and Pyodide - but with the new goal of supporting private file manipulation using editing tools that run entirely in your browser. Datasette Edit can optionally provide AI-powered exploration and cleaning operations, usin…",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "Quoting Boris Cherny",
+      "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "published_at": "2026-12-23T10:29:47+00:00",
+      "summary": "When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100% , and I haven’t written a line by hand in over a year. [...] When I started the Claude Code team, we built six-month roadmaps to plot the course for where the product is going. Our first roadmap took 4-6 months to complete; the one after took 2-3 months; then one month; we have since given up on long-term roa…",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+      "url": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+      "published_at": "2026-12-22T23:58:27+00:00",
+      "summary": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22) Alex Garcia added OpenTelemetry support to Datasette earlier this year. In today's Datasette Advent video he uses it to track down a slow SQL query in a dashboard built on 7 million flights, then fixes it with indexes. The video features these plugins, all created by Alex: datasette-otel-viewer for debugging traces locally datasette-otel-otlp-exporter for sending them to OTLP endpoints datasette-otel-file-exporter…",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "datasette-export-database 0.3a3",
+      "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+      "published_at": "2026-12-22T23:57:20+00:00",
+      "summary": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project.",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "llm-anthropic 0.32",
+      "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+      "published_at": "2026-12-22T23:53:09+00:00",
+      "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "asgi-gzip 0.4",
+      "url": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+      "published_at": "2026-12-22T23:49:26+00:00",
+      "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including running compression tasks for large responses in a thread (except for in Pyodide, since that platform doesn't support additional threads). Tags: starlette , gzip , asgi , pyodide",
+      "already_published": false
+    },
+    {
+      "source_id": "simon-willison-tracker",
+      "vendor": "Community Radar (Secondary Tracker Only)",
+      "primary": false,
+      "title": "Quoting Artificial Analysis",
+      "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+      "published_at": "2026-12-21T23:59:32+00:00",
+      "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). — Artificial Analysis Tags: anthropic , claude , artificial-analy…",
+      "already_published": false
+    }
+  ],
+  "github_releases": [
+    {
+      "vendor": "vLLM",
+      "repo": "vllm-project/vllm",
+      "category": "infra",
+      "tag_name": "v0.36.0",
+      "name": "v0.36.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "published_at": "2026-12-25T10:21:27Z",
+      "prerelease": false,
+      "body_excerpt": "# v0.36.0 ## Highlights This release features 1,055 commits from 427 contributors (107 new)! * **New models & multimodal support**: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode (#71117, #71232, #72370, #72928, #72980, #73069); Molmo3 multimodal (#73788); Cohere Transcribe 2.0 and Sirocco-ASR-v1 (#73094, #71707); SigLIP2 NaFlex embeddings (#72034, #74548); Alpamayo 2 Edge (#67585); OmniEVIE-4B (#71616); Kanana-2-v-decide (#68878) and NemotronForDecision (#69723); Inkling 2 Small o…",
+      "already_published": false
+    },
+    {
+      "vendor": "Ollama",
+      "repo": "ollama/ollama",
+      "category": "infra",
+      "tag_name": "v0.40.26",
+      "name": "v0.40.26",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "published_at": "2026-12-24T04:43:37Z",
+      "prerelease": false,
+      "body_excerpt": "## What's Changed * More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) * Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) * Faster streaming of long responses through the OpenAI-compatible Responses API (#20733) * `/v1/chat/completions` no longer returns an error when an earlier tool call has empty arguments (#20595) * Fixed the macOS install script failing to launch Ollama on some systems (#16640) * Clearer docs on cloud model authentication (#20763) ## New Contributors * @BeauDevCode made their first contribution in https://github.com/ollama/ollama/pull/16640 **Full Changelog*…",
+      "already_published": true
+    },
+    {
+      "vendor": "Anthropic",
+      "repo": "anthropics/claude-code",
+      "category": "tool",
+      "tag_name": "v2.1.358",
+      "name": "v2.1.358",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "published_at": "2026-12-24T03:55:01Z",
+      "prerelease": false,
+      "body_excerpt": "## What's changed - Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing",
+      "already_published": true
+    },
+    {
+      "vendor": "OpenAI",
+      "repo": "openai/openai-python",
+      "category": "sdk",
+      "tag_name": "v3.76.1",
+      "name": "v3.76.1",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.76.1",
+      "published_at": "2026-12-23T03:12:19Z",
+      "prerelease": false,
+      "body_excerpt": "## [3.76.1](https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1) (2026-12-23) ### Bug Fixes * **api:** remove source fields from project rate limits ([#4549](https://github.com/openai/openai-python/issues/4549)) ([bd0b6f5](https://github.com/openai/openai-python/commit/bd0b6f51b859466393fbefa0a4ec46d689efd795))",
+      "already_published": false
+    },
+    {
+      "vendor": "Anthropic",
+      "repo": "anthropics/claude-code",
+      "category": "tool",
+      "tag_name": "v2.1.357",
+      "name": "v2.1.357",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+      "published_at": "2026-12-23T03:05:04Z",
+      "prerelease": false,
+      "body_excerpt": "## What's changed - Bug fixes and reliability improvements",
+      "already_published": false
+    },
+    {
+      "vendor": "OpenAI",
+      "repo": "openai/openai-python",
+      "category": "sdk",
+      "tag_name": "v3.76.0",
+      "name": "v3.76.0",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.76.0",
+      "published_at": "2026-12-23T00:37:11Z",
+      "prerelease": false,
+      "body_excerpt": "## [3.76.0](https://github.com/openai/openai-python/compare/v3.75.0...v3.76.0) (2026-12-23) ### Features * **api:** show which project rate limits inherit organization defaults ([#4547](https://github.com/openai/openai-python/issues/4547)) ([11629a3](https://github.com/openai/openai-python/commit/11629a3033f0bbaaf8249eccd5c2a6c0be7eaab7))",
+      "already_published": false
+    },
+    {
+      "vendor": "OpenAI",
+      "repo": "openai/openai-python",
+      "category": "sdk",
+      "tag_name": "v3.75.0",
+      "name": "v3.75.0",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
+      "published_at": "2026-12-22T19:29:29Z",
+      "prerelease": false,
+      "body_excerpt": "## [3.75.0](https://github.com/openai/openai-python/compare/v3.74.1...v3.75.0) (2026-12-22) ### Features * **api:** add model family and API source cost filters ([#4434](https://github.com/openai/openai-python/issues/4434)) ([0f1856b](https://github.com/openai/openai-python/commit/0f1856bcae86860967a1025f242cc92c9aae57e5)) * **api:** support image edits by saved request ID or image reference ([#4543](https://github.com/openai/openai-python/issues/4543)) ([309c255](https://github.com/openai/openai-python/commit/309c25535c453c73124d7e5fa7e1cd10e0ebe759)) * **embeddings:** share verified billing pauses across async workers ([#4528](https://github.com/openai/openai-python/issues/4528)) ([16c8f4…",
+      "already_published": false
+    },
+    {
+      "vendor": "Anthropic",
+      "repo": "anthropics/claude-code",
+      "category": "tool",
+      "tag_name": "v2.1.356",
+      "name": "v2.1.356",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+      "published_at": "2026-12-22T18:45:18Z",
+      "prerelease": false,
+      "body_excerpt": "## What's changed - Bug fixes and reliability improvements",
+      "already_published": false
+    },
+    {
+      "vendor": "Anthropic",
+      "repo": "anthropics/anthropic-sdk-python",
+      "category": "sdk",
+      "tag_name": "v2.25.0",
+      "name": "v2.25.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "published_at": "2026-12-22T18:33:11Z",
+      "prerelease": false,
+      "body_excerpt": "### Features * **api:** add schema_enforcement_failed to the beta stop_details types * **api:** add support for Claude Tag Bundle credentials and domains * **api:** add support for creating and renaming Claude Tag Bundles * **api:** add support for resumption and server timeouts Send the `resumption-2026-10-08` beta and enable `resumption` to continue a response that stopped at a limit. `server_timeout_minutes` sets how long the server works on a request. In the beta types, `stop_details` is now a union, so check its type before reading a refusal's fields. * **middleware:** add BetaAutoResumeMiddleware * **streaming:** handle incomplete blocks and replayed output The `content_block` of the…",
+      "already_published": false
+    },
+    {
+      "vendor": "Anthropic",
+      "repo": "anthropics/anthropic-sdk-python",
+      "category": "sdk",
+      "tag_name": "v2.24.0",
+      "name": "v2.24.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "published_at": "2026-12-21T19:31:37Z",
+      "prerelease": false,
+      "body_excerpt": "### Features * **api:** add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) * **api:** add resource-named ID fields to more delete responses and deprecate `id` * **api:** add support for Academy enrollments * **api:** add the cmek_not_approved error code to message creation * **api:** remove the endpoint that deletes Admin API keys * **client:** accept `webhook_key` on the Google Cloud client ### Chores * **internal:** check every resource that the Vertex and Bedrock Mantle clients lack ### Documentation * **api:** note that adjacent AI research can trigger frontier_llm refusals * **api:** say which credentials can read a compliance…",
+      "already_published": false
+    },
+    {
+      "vendor": "Ollama",
+      "repo": "ollama/ollama",
+      "category": "infra",
+      "tag_name": "v0.40.25",
+      "name": "v0.40.25",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "published_at": "2026-12-19T09:09:59Z",
+      "prerelease": false,
+      "body_excerpt": "## What's Changed * mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 * mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649 * cmd: skip opening a browser for signin on headless Linux by @BruceMacD in https://github.com/ollama/ollama/pull/20662 * mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in https://github.com/ollama/ollama/pull/20661 * llama.cpp: version bump b13494 by @pdevine in https://github.com/ollama/ollama/pull/20676 * Add muse-glimmer-1.5 by @pdevine in https://github.com/ollama/ollama/pull/20680 **…",
+      "already_published": false
+    },
+    {
+      "vendor": "Anthropic",
+      "repo": "anthropics/anthropic-sdk-python",
+      "category": "sdk",
+      "tag_name": "v2.23.0",
+      "name": "v2.23.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+      "published_at": "2026-12-18T18:43:12Z",
+      "prerelease": false,
+      "body_excerpt": "### Features * **api:** add Claude Science to the product filter of the usage and cost reports * **api:** add connector file upload and download counts to user analytics * **api:** add each user's tagged request count to the analytics users report * **api:** add images in MCP tool results Send `mcp-client-2026-11-21` in place of earlier MCP beta headers. In the beta types, the items of `mcp_tool_result` content are now text or image blocks, so code that assumes text needs to check each item's type. * **api:** add none to Workspace safeguards_storage for zero data retention * **api:** add organization_mcp_servers_disabled and organization_media_urls_disabled error codes * **api:** add resour…",
+      "already_published": false
+    },
+    {
+      "vendor": "Google",
+      "repo": "googleapis/python-genai",
+      "category": "sdk",
+      "tag_name": "v3.12.0",
+      "name": "v3.12.0",
+      "url": "https://github.com/googleapis/python-genai/releases/tag/v3.12.0",
+      "published_at": "2026-12-18T16:29:31Z",
+      "prerelease": false,
+      "body_excerpt": "## [3.12.0](https://github.com/googleapis/python-genai/compare/v3.11.1...v3.12.0) (2026-12-18) ### Features * **interactions:** Update sdk model enum ([63b31ea](https://github.com/googleapis/python-genai/commit/63b31ea41b9454b27c201c8d6839a0fd56e6a385)) * **interactions:** Update sdk model enum ([a2c9ff2](https://github.com/googleapis/python-genai/commit/a2c9ff2884f14507c3bbd4e677ca86fb5bb4f965)) ### Bug Fixes * Authenticate file downloads that use Google Cloud credentials ([feb5afa](https://github.com/googleapis/python-genai/commit/feb5afa74555c74546546d3d8c5699e17f76f72a))",
+      "already_published": false
+    },
+    {
+      "vendor": "Ollama",
+      "repo": "ollama/ollama",
+      "category": "infra",
+      "tag_name": "v0.40.24",
+      "name": "v0.40.24",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "published_at": "2026-12-17T22:05:01Z",
+      "prerelease": false,
+      "body_excerpt": "## MolmoWeb2 Ai2's [molmoweb2](https://ollama.com/library/molmoweb2) is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. ``` ollama pull molmoweb2:9b ``` Note: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page. ## What's Changed * Clef 2 now runs on Windows and Linux by [@dhiltgen](https://github.com/dhiltgen) in [#20602](https://github.com/ollama/ollama/pull/20602) * `ollama launch pi` now sets up Pi through the Ollama plugin by [@hoyyeva](https://github.com/hoyyeva) in [#19798](https://github.com/ollama/ollama/pull/19798) * More…",
+      "already_published": false
+    },
+    {
+      "vendor": "PyTorch",
+      "repo": "pytorch/pytorch",
+      "category": "infra",
+      "tag_name": "v2.16.0",
+      "name": "PyTorch 2.16.0 Release",
+      "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "published_at": "2026-12-17T17:10:21Z",
+      "prerelease": false,
+      "body_excerpt": "# PyTorch 2.16.0 Release Notes - [Highlights](#highlights) - [Backwards Incompatible Changes](#backwards-incompatible-changes) - [Deprecations](#deprecations) - [New Features](#new-features) - [Improvements](#improvements) - [Bug fixes](#bug-fixes) - [Performance](#performance) - [Security](#security) - [Developers](#developers) # Highlights - **Deprecated TorchScript frontend APIs are removed:** `torch.jit.script`, `trace`, `load`, `save`, `freeze` and related APIs, and `torch.load` of TorchScript archives, now raise errors; migrate to `torch.export`, `torch.compile` or ExecuTorch, as appropriate (#203621) - **`torch.compiler.precompile` captures whole programs:** `DynamoTracer` is the def…",
+      "already_published": false
+    },
+    {
+      "vendor": "Google",
+      "repo": "googleapis/python-genai",
+      "category": "sdk",
+      "tag_name": "v3.11.1",
+      "name": "v3.11.1",
+      "url": "https://github.com/googleapis/python-genai/releases/tag/v3.11.1",
+      "published_at": "2026-12-16T23:25:51Z",
+      "prerelease": false,
+      "body_excerpt": "## [3.11.1](https://github.com/googleapis/python-genai/compare/v3.11.0...v3.11.1) (2026-12-16) ### Bug Fixes * Remove unused Live Interactions fields from generated GenAI SDKs ([1637d2d](https://github.com/googleapis/python-genai/commit/1637d2d412f1b17ee6e563c1b65bc2d415b29474)) ### Documentation * Update discovery doc ([e74a5bd](https://github.com/googleapis/python-genai/commit/e74a5bd516e9dcfaf267bf3e2c7b9fe8c5678f79))",
+      "already_published": false
+    },
+    {
+      "vendor": "Google",
+      "repo": "googleapis/python-genai",
+      "category": "sdk",
+      "tag_name": "v3.11.0",
+      "name": "v3.11.0",
+      "url": "https://github.com/googleapis/python-genai/releases/tag/v3.11.0",
+      "published_at": "2026-12-16T17:06:52Z",
+      "prerelease": false,
+      "body_excerpt": "## [3.11.0](https://github.com/googleapis/python-genai/compare/v3.10.0...v3.11.0) (2026-12-16) ### Features * Expose \"auto\" video processing mode in Interactions API SDKs ([db47352](https://github.com/googleapis/python-genai/commit/db47352a07c73da1184d4ef919a6b97e29e532df)) * Publish Live Interactions audio, transcript, standby, and input_mode surface to public SDKs ([acce1f3](https://github.com/googleapis/python-genai/commit/acce1f3554ee3f73c33932d2c610a72a2e255d0b)) ### Bug Fixes * Allow multiSpeakerVoiceConfig in Live API speechConfig ([038027e](https://github.com/googleapis/python-genai/commit/038027e6aaff6e826da35b086b2d28d98a608321))",
+      "already_published": false
+    },
+    {
+      "vendor": "Hugging Face",
+      "repo": "huggingface/transformers",
+      "category": "library",
+      "tag_name": "v5.27.1",
+      "name": "Patch release v5.27.1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "published_at": "2026-12-11T15:38:15Z",
+      "prerelease": false,
+      "body_excerpt": "# Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: - Keep the Inkling 2 Loop message gates' down_proj out of quantization (#51740) by @qgallouedec - Move Inkling 2's relative bias and dynamic conv into named functions (#51374) by @kashif - Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756) by @qgallouedec - Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation (#51449) by @Kaif10",
+      "already_published": false
+    },
+    {
+      "vendor": "vLLM",
+      "repo": "vllm-project/vllm",
+      "category": "infra",
+      "tag_name": "v0.35.0",
+      "name": "v0.35.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "published_at": "2026-12-08T11:07:57Z",
+      "prerelease": false,
+      "body_excerpt": "# v0.35.0 ## Highlights This release features 1709 commits from 571 contributors (193 new)! * **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement (#68296, #68875, #68839, #70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin (#67325, #67880, #69028, #69165, #70185); NVIDIA Nemotron Shortcut (text, MTP, vision-language) (#68198) and Nemotron Labs Diff…",
+      "already_published": false
+    },
+    {
+      "vendor": "Hugging Face",
+      "repo": "huggingface/transformers",
+      "category": "library",
+      "tag_name": "v5.27.0",
+      "name": "Release v5.27.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "published_at": "2026-12-07T17:05:26Z",
+      "prerelease": false,
+      "body_excerpt": "# Release v5.27.0 ## New Model additions ### Cohere ASR v2 Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B \"nano\" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads. **Links:** [Documentation](https://huggingface.co/docs/transformers/main/en/model_doc/cohere_asr_v2) * A…",
+      "already_published": false
+    },
+    {
+      "vendor": "Hugging Face",
+      "repo": "huggingface/transformers",
+      "category": "library",
+      "tag_name": "v5.26.0",
+      "name": "Release v5.26.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+      "published_at": "2026-12-04T02:09:29Z",
+      "prerelease": false,
+      "body_excerpt": "## New Model additions ### Qwen4 Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward network. In Hugging Face Transformers, `Qwen4ForCausalLM` handles text generation, and `Qwen4ForConditionalGeneration` handles image and video inputs. The documentation shows usage with the `Qwen/Qwen4-27B` checkpoint. **Links:** [Documentation](https://huggingface.co/docs/transformers/main/en/model_doc/qwen4) * Add qwen4 (#51678) by @vasqu in [#51678](https://github.com/huggingface/transformers/pull/51678) ### Qwen4 MoE Qwen4 MoE uses the mixture-of-experts and per-layer embedding architecture described in Qwen4-Exp. `Qwen4M…",
+      "already_published": false
+    },
+    {
+      "vendor": "vLLM",
+      "repo": "vllm-project/vllm",
+      "category": "infra",
+      "tag_name": "v0.34.0",
+      "name": "v0.34.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+      "published_at": "2026-11-16T23:22:00Z",
+      "prerelease": false,
+      "body_excerpt": "# v0.34.0 **1,061 commits from 412 contributors (120 new).** Thank you! ## TL;DR - **10 new models** (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) - **Extensible KV cache is on by default:** vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now **remove `gpu_memory_utilization`** from your configs. - **Model Runner V1 is gone.** Model Runner V2 is now the only GPU runner. - **Big speedups** on Blackwell and MI355X: up to 1.95× decode (Step5 on GB200), 1.6× throughput (GLM-5.3-Flash), 1.24–1.40× faster long-prompt TTFT (GLM-5.3). - **Upgrade check:** default block size i…",
+      "already_published": false
+    },
+    {
+      "vendor": "PyTorch",
+      "repo": "pytorch/pytorch",
+      "category": "infra",
+      "tag_name": "v2.15.0",
+      "name": "PyTorch 2.15.0 Release",
+      "url": "https://github.com/pytorch/pytorch/releases/tag/v2.15.0",
+      "published_at": "2026-10-28T17:09:49Z",
+      "prerelease": false,
+      "body_excerpt": "# PyTorch 2.15.0 Release Notes - [Highlights](#highlights) - [Backwards Incompatible Changes](#backwards-incompatible-changes) - [Deprecations](#deprecations) - [New Features](#new-features) - [Improvements](#improvements) - [Bug fixes](#bug-fixes) - [Performance](#performance) - [Documentation](#documentation) - [Security](#security) - [Developers](#developers) # Highlights Rewritten NCCL backend becomes the default , with a flight recorder that dumps on hangs and TORCH_DIST_USE_NCCL2=0 or nccl-legacy as rollback paths One-sided transports for torch.distributed , with a NIXL backend and CUDA-graph-capturable transfers FSDP2 and pipelining gain finer memory and communication control , with…",
+      "already_published": false
+    },
+    {
+      "vendor": "PyTorch",
+      "repo": "pytorch/pytorch",
+      "category": "infra",
+      "tag_name": "v2.14.1",
+      "name": "PyTorch 2.14.1 Release",
+      "url": "https://github.com/pytorch/pytorch/releases/tag/v2.14.1",
+      "published_at": "2026-09-30T19:14:48Z",
+      "prerelease": false,
+      "body_excerpt": "This release is meant to fix the following regressions and silent correctness issues: ## Silent correctness fixes - Fix incorrect `torch.linalg.lstsq` solutions on MPS for complex batched underdetermined systems ([#196113](https://github.com/pytorch/pytorch/issues/196113)), fixed by [#196128](https://github.com/pytorch/pytorch/pull/196128) - Fix non-orthogonal `U` and inaccurate small singular values from `torch.linalg.svd` on MPS for rank-deficient and ill-conditioned inputs ([#196112](https://github.com/pytorch/pytorch/issues/196112)), fixed by [#196139](https://github.com/pytorch/pytorch/pull/196139) and [#199063](https://github.com/pytorch/pytorch/pull/199063) - Update the CUDA 13.2 Lin…",
+      "already_published": false
+    },
+    {
+      "vendor": "Meta Llama",
+      "repo": "meta-llama/llama-models",
+      "category": "model",
+      "tag_name": "v0.2.0",
+      "name": "v0.2.0",
+      "url": "https://github.com/meta-llama/llama-models/releases/tag/v0.2.0",
+      "published_at": "2025-04-05T19:02:56Z",
+      "prerelease": false,
+      "body_excerpt": "Llama 4 Support ( https://www.llama.com )",
+      "already_published": false
+    },
+    {
+      "vendor": "Meta Llama",
+      "repo": "meta-llama/llama-models",
+      "category": "model",
+      "tag_name": "v0.1.4",
+      "name": "v0.1.4",
+      "url": "https://github.com/meta-llama/llama-models/releases/tag/v0.1.4",
+      "published_at": "2025-02-25T00:04:44Z",
+      "prerelease": false,
+      "body_excerpt": "## What's Changed * fix: do not use python_tag when encoding non-code_interpreter tool_calls by @ehhuang in https://github.com/meta-llama/llama-models/pull/283 * fix: tool_call was not encoded by @ehhuang in https://github.com/meta-llama/llama-models/pull/284 **Full Changelog**: https://github.com/meta-llama/llama-models/compare/v0.1.3...v0.1.4",
+      "already_published": false
+    },
+    {
+      "vendor": "Meta Llama",
+      "repo": "meta-llama/llama-models",
+      "category": "model",
+      "tag_name": "v0.1.3",
+      "name": "v0.1.3",
+      "url": "https://github.com/meta-llama/llama-models/releases/tag/v0.1.3",
+      "published_at": "2025-02-14T22:11:36Z",
+      "prerelease": false,
+      "body_excerpt": "## What's Changed * Move all Llama Stack types to llama-stack by @ashwinb in https://github.com/meta-llama/llama-models/pull/279 **Full Changelog**: https://github.com/meta-llama/llama-models/compare/v0.1.2...v0.1.3",
+      "already_published": false
+    }
+  ],
+  "github_org_repos": [
+    {
+      "vendor": "DeepSeek",
+      "full_name": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+      "stars": 12805,
+      "forks": 1342,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-25T06:24:54Z",
+      "topics": [
+        "ai-infra",
+        "distributed-file-system",
+        "erasure-coding",
+        "kvcache",
+        "rdma"
+      ],
+      "already_published": true
+    },
+    {
+      "vendor": "DeepSeek",
+      "full_name": "deepseek-ai/deepseek-harness",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "description": "DeepSeek Harness: Everything is a Plugin.",
+      "stars": 300331,
+      "forks": 37862,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-23T13:48:56Z",
+      "topics": [
+        "ai-agents",
+        "cordis",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "already_published": false
+    },
+    {
+      "vendor": "DeepSeek",
+      "full_name": "deepseek-ai/DeepEP-Ascend",
+      "url": "https://github.com/deepseek-ai/DeepEP-Ascend",
+      "description": "A high-performance communication library for machine learning training and inference on Huawei Ascend NPUs.",
+      "stars": 392,
+      "forks": 96,
+      "language": "C++",
+      "license": "None",
+      "pushed_at": "2026-12-23T08:47:32Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "DeepSeek",
+      "full_name": "deepseek-ai/DeepJIT",
+      "url": "https://github.com/deepseek-ai/DeepJIT",
+      "description": "A lightweight library for xPU kernel JIT compilation",
+      "stars": 507,
+      "forks": 103,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-22T05:27:46Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "DeepSeek",
+      "full_name": "deepseek-ai/DeepInfer",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "description": "DeepInfer: High-performance, large-scale inference framework for DeepSeek models",
+      "stars": 28239,
+      "forks": 3560,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:18:04Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "DeepSeek",
+      "full_name": "deepseek-ai/DeepEP",
+      "url": "https://github.com/deepseek-ai/DeepEP",
+      "description": "DeepEP: an efficient expert-parallel communication library",
+      "stars": 10555,
+      "forks": 1592,
+      "language": "Cuda",
+      "license": "MIT",
+      "pushed_at": "2026-12-14T05:49:25Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "Qwen",
+      "full_name": "QwenLM/qwen-code",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "description": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
+      "stars": 31587,
+      "forks": 3666,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-25T22:18:18Z",
+      "topics": [
+        "agentic",
+        "ai",
+        "ai-agent",
+        "ai-coding",
+        "cli",
+        "coding-agent",
+        "developer-tools",
+        "llm"
+      ],
+      "already_published": false
+    },
+    {
+      "vendor": "Qwen",
+      "full_name": "QwenLM/FlashQLA",
+      "url": "https://github.com/QwenLM/FlashQLA",
+      "description": "high-performance linear attention kernel library built on TileLang",
+      "stars": 801,
+      "forks": 101,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-25T04:36:42Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "Qwen",
+      "full_name": "QwenLM/Qwen-Live-Delivery-Plugin",
+      "url": "https://github.com/QwenLM/Qwen-Live-Delivery-Plugin",
+      "description": "",
+      "stars": 62,
+      "forks": 11,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-24T00:38:43Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "Qwen",
+      "full_name": "QwenLM/qwen-code-docs",
+      "url": "https://github.com/QwenLM/qwen-code-docs",
+      "description": "A documentation translation tool specifically designed for Qwen Code",
+      "stars": 74,
+      "forks": 53,
+      "language": "MDX",
+      "license": "None",
+      "pushed_at": "2026-12-23T01:38:49Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "Qwen",
+      "full_name": "QwenLM/qwen-code-action",
+      "url": "https://github.com/QwenLM/qwen-code-action",
+      "description": "A GitHub Action that integrates Qwen Code into your development workflow.",
+      "stars": 46,
+      "forks": 25,
+      "language": "Shell",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-22T14:48:33Z",
+      "topics": [],
+      "already_published": false
+    },
+    {
+      "vendor": "Qwen",
+      "full_name": "QwenLM/qwen-code-examples",
+      "url": "https://github.com/QwenLM/qwen-code-examples",
+      "description": "A collection of practical examples and best practices for Qwen Code",
+      "stars": 150,
+      "forks": 53,
+      "language": "TypeScript",
+      "license": "None",
+      "pushed_at": "2026-12-22T09:28:43Z",
+      "topics": [],
+      "already_published": false
+    }
+  ],
+  "github_trending_candidates": [
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "stars": 328850,
+      "forks": 47932,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-01-18T00:51:51Z",
+      "pushed_at": "2026-12-23T12:51:01Z",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "developer-tools",
+        "llm",
+        "mcp",
+        "productivity"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "stars": 276211,
+      "forks": 63394,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2025-07-22T22:22:28Z",
+      "pushed_at": "2026-12-25T22:16:36Z",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "stars": 224000,
+      "forks": 11678,
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "created_at": "2024-04-15T21:02:29Z",
+      "pushed_at": "2026-12-25T07:58:35Z",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "stars": 219694,
+      "forks": 13013,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-06-12T00:52:37Z",
+      "pushed_at": "2026-12-14T17:44:57Z",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "claude-code-plugin",
+        "cursor-rules",
+        "developer-tools",
+        "llm"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:machine-learning stars:>300 archived:false",
+      "full_name": "tensorflow/tensorflow",
+      "url": "https://github.com/tensorflow/tensorflow",
+      "description": "An Open Source Machine Learning Framework for Everyone",
+      "stars": 200286,
+      "forks": 76795,
+      "language": "C++",
+      "license": "Apache-2.0",
+      "created_at": "2015-11-07T01:19:20Z",
+      "pushed_at": "2026-12-25T18:49:49Z",
+      "topics": [
+        "deep-learning",
+        "deep-neural-networks",
+        "distributed",
+        "machine-learning",
+        "ml",
+        "neural-network",
+        "python",
+        "tensorflow"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "stars": 191400,
+      "forks": 19892,
+      "language": "Go",
+      "license": "MIT",
+      "created_at": "2023-06-26T19:39:32Z",
+      "pushed_at": "2026-12-25T22:18:49Z",
+      "topics": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
+        "llm"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "Significant-Gravitas/AutoGPT",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "stars": 188726,
+      "forks": 45755,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2023-03-16T09:21:07Z",
+      "pushed_at": "2026-12-25T21:58:23Z",
+      "topics": [
+        "agentic-ai",
+        "agentic-workflow",
+        "agents",
+        "ai",
+        "ai-agent-builder",
+        "ai-agents",
+        "artificial-intelligence",
+        "automation"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "f/prompts.chat",
+      "url": "https://github.com/f/prompts.chat",
+      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "stars": 181516,
+      "forks": 22956,
+      "language": "MDX",
+      "license": "NOASSERTION",
+      "created_at": "2022-12-05T13:54:13Z",
+      "pushed_at": "2026-12-24T07:09:33Z",
+      "topics": [
+        "ai",
+        "artificial-intelligence",
+        "awesome-list",
+        "chatgpt",
+        "chatgpt-prompts",
+        "claude",
+        "gemini",
+        "gpt"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:llm stars:>150 archived:false",
+      "full_name": "huggingface/transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+      "stars": 170290,
+      "forks": 35603,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2018-10-29T13:56:00Z",
+      "pushed_at": "2026-12-25T00:53:58Z",
+      "topics": [
+        "audio",
+        "deep-learning",
+        "deepseek",
+        "gemma",
+        "glm",
+        "hacktoberfest",
+        "llm",
+        "machine-learning"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "stars": 164948,
+      "forks": 15950,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2026-04-03T15:49:07Z",
+      "pushed_at": "2026-12-23T23:33:17Z",
+      "topics": [
+        "ai-agents",
+        "antigravity",
+        "ast",
+        "claude-code",
+        "code-analysis",
+        "code-search",
+        "codex",
+        "cursor"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "open-webui/open-webui",
+      "url": "https://github.com/open-webui/open-webui",
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "stars": 162085,
+      "forks": 23472,
+      "language": "Svelte",
+      "license": "NOASSERTION",
+      "created_at": "2023-10-06T22:08:27Z",
+      "pushed_at": "2026-12-25T03:42:03Z",
+      "topics": [
+        "ai",
+        "llm",
+        "llm-ui",
+        "llm-webui",
+        "llms",
+        "mcp",
+        "ollama",
+        "ollama-webui"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain",
+      "description": "The agent engineering platform.",
+      "stars": 151188,
+      "forks": 25391,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2022-10-17T02:58:36Z",
+      "pushed_at": "2026-12-25T08:09:30Z",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "Shubhamsaboo/awesome-llm-apps",
+      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+      "stars": 149366,
+      "forks": 22054,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2024-04-29T05:30:25Z",
+      "pushed_at": "2026-12-25T21:16:05Z",
+      "topics": [
+        "agents",
+        "llms",
+        "python",
+        "rag"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "thedotmack/claude-mem",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "description": "Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
+      "stars": 124139,
+      "forks": 10962,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "created_at": "2025-08-31T20:50:03Z",
+      "pushed_at": "2026-12-25T22:09:37Z",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-memory",
+        "anthropic",
+        "artificial-intelligence",
+        "chromadb",
+        "claude",
+        "claude-agent-sdk"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "stars": 123632,
+      "forks": 11260,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-02-24T02:10:24Z",
+      "pushed_at": "2026-12-24T13:38:02Z",
+      "topics": [
+        "agent-infrastructure",
+        "ai-agent",
+        "ai-search",
+        "automation",
+        "bilibili",
+        "claude-code",
+        "cli",
+        "cursor"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:machine-learning stars:>300 archived:false",
+      "full_name": "rasbt/LLMs-from-scratch",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "description": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
+      "stars": 110511,
+      "forks": 17099,
+      "language": "Jupyter Notebook",
+      "license": "NOASSERTION",
+      "created_at": "2023-07-23T18:15:57Z",
+      "pushed_at": "2026-12-17T03:22:48Z",
+      "topics": [
+        "ai",
+        "artificial-intelligence",
+        "attention-mechanism",
+        "deep-learning",
+        "finetuning",
+        "from-scratch",
+        "generative-ai",
+        "gpt"
+      ],
+      "already_published": true
+    },
+    {
+      "query": "topic:machine-learning stars:>300 archived:false",
+      "full_name": "pytorch/pytorch",
+      "url": "https://github.com/pytorch/pytorch",
+      "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+      "stars": 106365,
+      "forks": 30369,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2016-08-13T05:26:41Z",
+      "pushed_at": "2026-12-25T22:00:56Z",
+      "topics": [
+        "autograd",
+        "deep-learning",
+        "gpu",
+        "machine-learning",
+        "neural-network",
+        "numpy",
+        "python",
+        "tensor"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+      "stars": 95892,
+      "forks": 11724,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "created_at": "2023-12-12T06:13:13Z",
+      "pushed_at": "2026-12-25T13:25:44Z",
+      "topics": [
+        "agent-harness",
+        "agent-native-database",
+        "agentic-ai",
+        "agentic-retrieval",
+        "agentic-search",
+        "ai",
+        "ai-agents",
+        "context-engine"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:machine-learning stars:>300 archived:false",
+      "full_name": "microsoft/ML-For-Beginners",
+      "url": "https://github.com/microsoft/ML-For-Beginners",
+      "description": "12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all",
+      "stars": 93024,
+      "forks": 23137,
+      "language": "Jupyter Notebook",
+      "license": "MIT",
+      "created_at": "2021-03-03T01:34:05Z",
+      "pushed_at": "2026-12-23T02:36:30Z",
+      "topics": [
+        "data-science",
+        "education",
+        "machine-learning",
+        "machine-learning-algorithms",
+        "machinelearning",
+        "machinelearning-python",
+        "microsoft-for-beginners",
+        "ml"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "datawhalechina/hello-agents",
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "description": "📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程",
+      "stars": 91004,
+      "forks": 11348,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2025-09-07T09:50:24Z",
+      "pushed_at": "2026-12-16T08:31:49Z",
+      "topics": [
+        "agent",
+        "llm",
+        "rag",
+        "tutorial"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "career-ops-hq/career-ops",
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "description": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors an ATS-friendly resume and cover letter, preps interviews and tracks applications. You press Submit. Runs locally in Claude Code,…",
+      "stars": 90629,
+      "forks": 16376,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-04-04T18:21:18Z",
+      "pushed_at": "2026-12-24T19:29:32Z",
+      "topics": [
+        "agent-skills",
+        "ai-agent",
+        "ai-job-search",
+        "ats",
+        "career-ops",
+        "claude-code",
+        "claude-code-plugin",
+        "claude-plugin"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:rag stars:>150 archived:false",
+      "full_name": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "description": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powers it, and you can self-host it.",
+      "stars": 89423,
+      "forks": 9391,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2024-05-09T09:48:50Z",
+      "pushed_at": "2026-12-25T15:59:14Z",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "crawl4ai-cloud",
+        "crawler",
+        "data-extraction",
+        "llm",
+        "markdown",
+        "mcp"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+      "stars": 87589,
+      "forks": 7791,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-01-23T20:37:37Z",
+      "pushed_at": "2026-12-25T06:28:21Z",
+      "topics": [
+        "agent-skills",
+        "ai-agent",
+        "artificial-intelligence",
+        "automation",
+        "claude-code-plugin",
+        "claude-code-skills",
+        "claude-skills",
+        "codex"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "hugohe3/ppt-master",
+      "url": "https://github.com/hugohe3/ppt-master",
+      "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He",
+      "stars": 86886,
+      "forks": 6670,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2025-12-10T06:54:33Z",
+      "pushed_at": "2026-12-25T16:21:04Z",
+      "topics": [
+        "ai-agent",
+        "aippt",
+        "office",
+        "powerpoint",
+        "powerpoint-generation",
+        "ppt",
+        "pptx",
+        "presentation"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:machine-learning stars:>300 archived:false",
+      "full_name": "Developer-Y/cs-video-courses",
+      "url": "https://github.com/Developer-Y/cs-video-courses",
+      "description": "List of Computer Science courses with video lectures.",
+      "stars": 85263,
+      "forks": 11674,
+      "language": "Unknown",
+      "license": "None",
+      "created_at": "2016-10-21T17:02:11Z",
+      "pushed_at": "2026-12-25T18:49:11Z",
+      "topics": [
+        "algorithms",
+        "bioinformatics",
+        "computational-biology",
+        "computational-physics",
+        "computer-architecture",
+        "computer-science",
+        "computer-vision",
+        "database-systems"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:machine-learning stars:>300 archived:false",
+      "full_name": "rohitg00/ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "stars": 84208,
+      "forks": 15223,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-03-18T18:38:02Z",
+      "pushed_at": "2026-12-25T20:40:03Z",
+      "topics": [
+        "agent-swarm",
+        "agents",
+        "ai",
+        "ai-agents",
+        "ai-engineering",
+        "computer-vision",
+        "course",
+        "deep-learning"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "ZhuLinsen/daily_stock_analysis",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+      "stars": 78750,
+      "forks": 60402,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-01-10T06:43:20Z",
+      "pushed_at": "2026-12-25T16:28:41Z",
+      "topics": [
+        "a-stock",
+        "ai-agent",
+        "aigc",
+        "desktop-app",
+        "electron",
+        "equity-research",
+        "hk-stock",
+        "llm"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "stars": 77519,
+      "forks": 3219,
+      "language": "Dart",
+      "license": "AGPL-3.0",
+      "created_at": "2026-10-25T08:09:52Z",
+      "pushed_at": "2026-12-24T19:10:15Z",
+      "topics": [
+        "ai-agent",
+        "android",
+        "android-app",
+        "coding-agent",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "already_published": false
+    },
+    {
+      "query": "topic:ai-agent stars:>150 archived:false",
+      "full_name": "bojieli/ai-agent-book",
+      "url": "https://github.com/bojieli/ai-agent-book",
+      "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
+      "stars": 62227,
+      "forks": 7371,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2025-09-09T02:41:44Z",
+      "pushed_at": "2026-12-16T04:07:42Z",
+      "topics": [
+        "agent",
+        "agent-memory",
+        "ai-agent",
+        "book",
+        "coding-agent",
+        "context-engineering",
+        "large-language-models",
+        "llm"
+      ],
+      "already_published": false
+    }
+  ],
+  "hf_daily_papers": [
+    {
+      "arxiv_id": "2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "authors": [
+        "Yuxuan Zhang",
+        "Haoxiang Cao",
+        "Weicheng Gu",
+        "Weichu Xie",
+        "Hao Zhang",
+        "Yiwen Xie"
+      ],
+      "upvotes": 100,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41450",
+      "hf_url": "https://huggingface.co/papers/2612.41450",
+      "github_repo": "https://github.com/AgentExams/RSIBench",
+      "github_stars": 9,
+      "ai_summary": "A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41291",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "authors": [
+        "Yuanhang Xiao",
+        "Weijia Zhang",
+        "Qiyi Wang",
+        "Dongming Zhang",
+        "Zetao Lian",
+        "Ruiqi Chen"
+      ],
+      "upvotes": 96,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41291",
+      "hf_url": "https://huggingface.co/papers/2612.41291",
+      "github_repo": "https://github.com/suyoumo/3DGameAgentBench",
+      "github_stars": 16,
+      "ai_summary": "",
+      "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41368",
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "authors": [
+        "Yingxin Li",
+        "Mingqiao Liu",
+        "Kaiyu Jiang",
+        "Yiyang Fan",
+        "Muxi Diao",
+        "Lele Yang"
+      ],
+      "upvotes": 30,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41368",
+      "hf_url": "https://huggingface.co/papers/2612.41368",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "",
+      "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate to Analyze to Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing tra…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41441",
+      "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+      "authors": [
+        "Wei Cao",
+        "Hao Zhang",
+        "Jiapeng Tang",
+        "Yuxuan Xue",
+        "Yulun Wu",
+        "Yingying Li"
+      ],
+      "upvotes": 14,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41441",
+      "hf_url": "https://huggingface.co/papers/2612.41441",
+      "github_repo": "https://github.com/VVeiCao/RetakeBench",
+      "github_stars": 16,
+      "ai_summary": "",
+      "summary": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the trajectory, distort the moving subject, or misplace it in the target view. Reliable evaluation needs references along the trajectory, yet existing sources are limited. Synthetic data has a domain gap, multi-camera capture covers only recorded views, and most internet videos come from a single camera. As a result, evaluations on real videos rely on realism or semantic metrics, which do not measure camera following or subject preservation. To tackle this, we introduce RetakeBench, an object-centric benchmark for evaluating camera redirection of real dynamic videos under extreme viewpoint changes. Its training-free pipeline builds pseudo-4D ground truth by reconstructing each sou…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.39025",
+      "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+      "authors": [
+        "Xilin Xia",
+        "Qianzhen Chen",
+        "Tianfu Wang",
+        "Zhezheng Hao",
+        "Ziyan Liu",
+        "Lixin Liu"
+      ],
+      "upvotes": 11,
+      "num_comments": 1,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.39025",
+      "hf_url": "https://huggingface.co/papers/2612.39025",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "A benchmark of 60 inference tasks across five real-world settings demonstrates that a general-purpose coding agent can recover hidden information from side channels, with GPT-6.3 Astra achieving a 77.2% average pass rate and solving 51 of 60 tasks at least once.",
+      "summary": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings. Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information. Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts. Even rejected answers can reveal substantial information. On a household occupancy task, all seven audi…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.38130",
+      "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+      "authors": [
+        "Maxim Divilkovskiy"
+      ],
+      "upvotes": 9,
+      "num_comments": 1,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.38130",
+      "hf_url": "https://huggingface.co/papers/2612.38130",
+      "github_repo": "https://github.com/sizzziy/adaptive-gd-break-silver",
+      "github_stars": null,
+      "ai_summary": "",
+      "summary": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, where s=log_2(1+2)approx 1.2716. We construct a deterministic adaptive stepsize policy that achieves a last-iterate objective error of O(T^{-51/40}) uniformly over all dimensions and horizons, using one first-order oracle evaluation per iteration. Since 51/40=1.275>s, this establishes a polynomial separation in worst-case oracle complexity between adaptive and predetermined deterministic gradient descent. Our recursive composition framework also yields a randomized schedule that is sampled before optimization begins and attains the same exponent in expectation for every fixed objective. We further improve the dep…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.40502",
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "authors": [
+        "Lucian Bicsi"
+      ],
+      "upvotes": 9,
+      "num_comments": 2,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.40502",
+      "hf_url": "https://huggingface.co/papers/2612.40502",
+      "github_repo": "https://github.com/hashgrid-labs/kvbits",
+      "github_stars": 12,
+      "ai_summary": "",
+      "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV t…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.40097",
+      "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+      "authors": [
+        "Yiheng Sun",
+        "Huifei Wang",
+        "Yancheng Zhu",
+        "Zhenyu Li",
+        "Zebin Zhao",
+        "Yifan Yuan"
+      ],
+      "upvotes": 9,
+      "num_comments": 2,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.40097",
+      "hf_url": "https://huggingface.co/papers/2612.40097",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "LLM agents that pass work through natural-language handoffs can filter noise but also discard critical context, causing unwarranted shifts in claim status and reversals of decisions, with presentation and highlighting affecting subsequent action.",
+      "summary": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations s…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.31909",
+      "title": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representation",
+      "authors": [
+        "Xiaoyan Fan",
+        "Lin Gu",
+        "Youhui Yun",
+        "Chencheng Han",
+        "Xun Chen",
+        "Jiamin Wang"
+      ],
+      "upvotes": 8,
+      "num_comments": 1,
+      "published_at": "2026-12-19T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.31909",
+      "hf_url": "https://huggingface.co/papers/2612.31909",
+      "github_repo": "https://github.com/SeanDF333/BambooSR",
+      "github_stars": 1,
+      "ai_summary": "",
+      "summary": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded in a secondary-scintillation (S2) light pattern that is sparsely and irregularly sampled by 169 top-array photomultiplier tubes, with inactive channels and incomplete coverage further degrading reconstruction near the detector wall. We introduce BambooSR, which formulates this readout as a continuous-field super-resolution problem. Rather than mapping sensor counts directly to a position, BambooSR reconstructs an event-conditioned light field over the readout plane, guided by physics priors on direct propagation and boundary reflection, and integrates it over finite sensor footprints to produce readouts on a denser virtual layout, including responses at non-operational sensors. To enable supervised tra…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41332",
+      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+      "authors": [
+        "Yuchi Wang",
+        "Xinyu Fang",
+        "Rongyao Fang",
+        "Tiancheng Gu",
+        "Weihao Yu",
+        "Xilin Wei"
+      ],
+      "upvotes": 8,
+      "num_comments": 2,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41332",
+      "hf_url": "https://huggingface.co/papers/2612.41332",
+      "github_repo": "https://github.com/wangyuchi369/CADFlow_Bench",
+      "github_stars": 8,
+      "ai_summary": "A benchmark of 130 professional computer-aided design tasks shows that even the best multimodal large language model agents struggle to complete long-horizon workflows and meet professional assembly and manufacturing requirements.",
+      "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifica…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.40749",
+      "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+      "authors": [
+        "Yongkang Yang",
+        "Zhezheng Hao",
+        "Jiarui Yu",
+        "Hong Wang",
+        "Lixin Liu",
+        "Qiang Lin"
+      ],
+      "upvotes": 7,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.40749",
+      "hf_url": "https://huggingface.co/papers/2612.40749",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "",
+      "summary": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contr…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.37326",
+      "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
+      "authors": [
+        "Hongjian Zhou",
+        "Sean Wu",
+        "Jinge Wu",
+        "Jaewon Lee",
+        "Junchi Yu",
+        "Fenglin Liu"
+      ],
+      "upvotes": 7,
+      "num_comments": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.37326",
+      "hf_url": "https://huggingface.co/papers/2612.37326",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "A shared activation-based reader can score multiple safety behaviours from a frozen language model’s activations, improving knowledge-denial detection while adding modest latency and reducing off-target alarms.",
+      "summary": "A safety monitor may need to check the same conversation for several behaviours, including some that are hard to infer from the reply alone. SafeJev-9B compresses a frozen language model's activations once and scores a batch of trained yes/no questions over the resulting vectors. Across six detection tasks on Llama-3.3-70B, it achieves a mean AUROC of 0.768 versus 0.692 for a prompted probe. The gain comes from detecting knowledge denial (0.873 versus 0.378). Without that task the means are 0.748 and 0.755, and SafeJev-9B performs near chance on the related forced-choice task (0.541). Multilayer perceptron heads nearly match the reader's mean (0.764), but none of twelve linear or neural classifier checkpoints exceeds 0.75 on knowledge denial. At 90% test recall on three smaller targets, the reader raises fewer off-target alarms than a linear probe trained with the same labels. Scoring f…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41432",
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "authors": [
+        "Abdelrahman Elsayed",
+        "Ahmed Heakl",
+        "Abdelrahman Shaker",
+        "Fahad Khan",
+        "Salman Khan"
+      ],
+      "upvotes": 7,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41432",
+      "hf_url": "https://huggingface.co/papers/2612.41432",
+      "github_repo": "https://github.com/mbzuai-oryx/LoopedWSP",
+      "github_stars": 164,
+      "ai_summary": "Writing a single algorithmic step into the weights of a looped transformer enables exact generalization to much larger mazes and strong performance across benchmarks, while gradient descent on the same architecture fails.",
+      "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.30876",
+      "title": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+      "authors": [
+        "Yunheng Li",
+        "Hao Li",
+        "Yi Zhang",
+        "Yanqing Sheng",
+        "Qibin Hou",
+        "Ming-Ming Cheng"
+      ],
+      "upvotes": 6,
+      "num_comments": 1,
+      "published_at": "2026-12-18T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.30876",
+      "hf_url": "https://huggingface.co/papers/2612.30876",
+      "github_repo": "https://github.com/HVision-NKU/SpaceNeXt",
+      "github_stars": null,
+      "ai_summary": "SpaceNeXt enforces language-geometry consistency by identifying referenced instances and mapping observations into a shared 3D space, improving spatial reasoning across benchmarks with a frozen vision-language model.",
+      "summary": "Previous spatial understanding approaches typically rely on vision-language models (VLMs) to generate spatial answers either directly from video or with the aid of geometric features and tools. However, we observe that these methods often give different answers to semantically equivalent questions about the same scene, revealing an inconsistency between their predictions and the geometry of the referenced objects that is a key bottleneck for their performance. In this paper, we propose SpaceNeXt, a new framework that explicitly establishes language-geometry consistency by identifying each referenced instance and lifting its observations into a shared 3D space. We show that this strategy can unify diverse spatial tasks by focusing the VLM on instance identification for geometric computation instead of learning task-specific answer mappings or tool-use policies. With a frozen 27B VLM, Spa…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.37946",
+      "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+      "authors": [
+        "Marlena Flüh",
+        "Tolga Erdönmez",
+        "Johannes Lohmöller",
+        "Soo-Yon Kim",
+        "Sandra Geisler",
+        "Daniel Truhn"
+      ],
+      "upvotes": 5,
+      "num_comments": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.37946",
+      "hf_url": "https://huggingface.co/papers/2612.37946",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "A multi-agent information-flow-control defense prevents prompt infection by keeping untrusted content as opaque references and restricting untrusted agents to schema-enforced communication, evaluated with a new multi-agent benchmark.",
+      "summary": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them. Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration. We resolve this dilemma with MASIF, which extends IFC fro…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.39173",
+      "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
+      "authors": [
+        "Haobo Li",
+        "Yanhong Zeng",
+        "Zeyu Lou",
+        "ZePeng Lin",
+        "Haoran Qian",
+        "Qin Zhao"
+      ],
+      "upvotes": 4,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.39173",
+      "hf_url": "https://huggingface.co/papers/2612.39173",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "",
+      "summary": "Action-conditioned world models (ACWMs) predict future observations from past frames and robot actions, and are increasingly used in place of real-world interaction for policy learning, planning, and evaluation. In these settings, a prediction is useful only if it faithfully reflects the consequences of the given actions. We observe that pretrained ACWMs frequently violate this requirement: under identical observations and actions, changing only the sampling seed can alter the predicted interaction outcome. By branching the denoising trajectory, we find that this variation originates mainly in the early denoising steps, which determine the interaction, whereas later steps primarily affect visual detail. We further find that post-training with an image-similarity reward alone can be exploited: the model learns to suppress hard-to-predict arm motion, which raises the reward while contradi…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41229",
+      "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+      "authors": [
+        "Jie Ying"
+      ],
+      "upvotes": 3,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41229",
+      "hf_url": "https://huggingface.co/papers/2612.41229",
+      "github_repo": "https://github.com/12869741/AIRBench",
+      "github_stars": 1,
+      "ai_summary": "A matched benchmark of accepted papers shows that LLM reviewers tend to favor LLM-rewritten manuscripts over human-written versions, with acceptance-maximizing rewrites shifting scores toward higher Contribution but not clearer Soundness.",
+      "summary": "LLMs increasingly help both write and review scientific papers. This overlap raises a fairness question: do LLM reviewers favor LLM-rewritten manuscripts over human-written versions of the same work? Such a preference could disadvantage authors who do not use LLMs, even when the science is unchanged. A deeper concern is whether the response persists when a rewrite goes beyond the source evidence. We introduce AIRBench, a matched benchmark built from 117 accepted papers whose arXiv sources predate ChatGPT and serve as human-written proxies. From each source manuscript (H), we independently generate two rewrites. The neutral rewrite (A) aims to improve clarity while preserving scientific content, as assessed by multiple LLMs without access to reviews or scores. The acceptance-maximizing rewrite (C) may alter results, invent experiments, or exaggerate claims. Five LLMs review each body-TeX…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.40954",
+      "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+      "authors": [
+        "Yichong Zhang",
+        "Jiayi Qian",
+        "Yanxiang Zhu",
+        "Zizhuo Wang",
+        "Jason Jabbour",
+        "Zishen Wan"
+      ],
+      "upvotes": 3,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.40954",
+      "hf_url": "https://huggingface.co/papers/2612.40954",
+      "github_repo": "https://github.com/wan-research-group/EmbodiedPerf",
+      "github_stars": 2,
+      "ai_summary": "EmbodiedPerf provides a standardized, interference-aware benchmark and methodology for measuring task-level latency and energy of embodied AI policies, enabling a performance model and a shared-GPU runtime that improve efficiency and control responsiveness.",
+      "summary": "Embodied AI policies are increasingly capable, but their growing computational demands strain robots' limited onboard compute and energy budgets. Improving efficiency requires a systematic understanding of execution costs and bottlenecks. Yet existing evaluations (1) lack comparable measurement, (2) overlook co-execution interference between high-level policies and low-level control, and (3) often use inference metrics as a proxy for task-level efficiency. As a result, published efficiency numbers are hard to compare and hide control delays and task costs. We present EmbodiedPerf, a benchmark suite and methodology for comparable, interference-aware, and task-grounded efficiency evaluation. It covers manipulation, whole-body control, and co-execution across diverse task suites, runtimes, and server and edge platforms. Its unified contract standardizes inference- and task-level latency an…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.40532",
+      "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+      "authors": [
+        "WorldEngine AI Inc.",
+        "Boqian Li",
+        "Changhao Song",
+        "Jieyu Zhao",
+        "Haonan Chang",
+        "Jiawei Yang"
+      ],
+      "upvotes": 3,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.40532",
+      "hf_url": "https://huggingface.co/papers/2612.40532",
+      "github_repo": "https://github.com/worldEngineDev/WEDex-Harness",
+      "github_stars": 10,
+      "ai_summary": "",
+      "summary": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a human judge scores every trial against a rubric of steps. With the full harness the best model, GPT-6.3 Astra, succeeds in 45.2% of its trials and the weakest in 4.8%. Success does not hold up across repeated trials: the best model solves 22 tasks at least once but only 5 in all ten. Over 40% of full-harness trials complete no rubric step, and those that get further most often stall where a held object has to act on another, such as a key entering a lock. When models declare a t…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.34280",
+      "title": "Language Models as Observers of Their Own Bias",
+      "authors": [
+        "Emilio Ferrara"
+      ],
+      "upvotes": 2,
+      "num_comments": 1,
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.34280",
+      "hf_url": "https://huggingface.co/papers/2612.34280",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "Language models lack privileged introspective access to their stereotype bias, instead simulating a shared assistant persona, so bias self-reports should be validated against external observers and behavioral tests.",
+      "summary": "Self-diagnosis, self-critique, and cheap bias audits assume that a language model can report its own behavioral tendencies. We test whether models have privileged access to their stereotype bias before answering, or merely infer prompt risk like an outside observer. Across Qwen3.6-27B, Gemma-4-31B, and Mistral Small 3.2 (ten builds, seven quantized), 160 CEB stereotype-continuation prompts, and 400 judge-free BBQ items, we find no detectable first-person advantage. First, adding self-reports to label-free cross-family observers yields near-zero held-out gains on endorsement (upper bounds at or below +0.08 in eight of nine cells, versus +0.15 to +0.45 for an oracle) and at most +0.03 on refusal. Second, causal activation steering (+42.3 percentage points on Qwen) and 54-adapter LoRA planting across all three families shift behavior and linearly encode the planted axis in hidden states (8…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41084",
+      "title": "World2Code: Rethinking the Role of Video Diffusion in Code World Models",
+      "authors": [
+        "Xuechen Wang",
+        "Yangguang Zhang",
+        "Yanming Yang",
+        "Bingshan Hu",
+        "Wenguan Wang",
+        "Weiwei Xu"
+      ],
+      "upvotes": 2,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.41084",
+      "hf_url": "https://huggingface.co/papers/2612.41084",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "World2Code integrates video diffusion generation with inverse code world modeling to produce controllable, causally consistent interactive 3D worlds from monocular or generated videos.",
+      "summary": "Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. However, their reliance on detailed geometric proxies makes complex dynamics costly to model and often reduces video models to passive renderers. We introduce World2Code, a framework that integrates coarse-conditioned or freely generated video with inverse code world modeling to achieve both world controllability and generative flexibility. Our key idea is to leverage video models for world creation and dynamic event generation, while using executable code to maintain persistent states and govern causal interactions. Starting from a real-world, coarse-conditioned, or freely generated video, World2Code recovers an exe…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.35130",
+      "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+      "authors": [
+        "Yi Ren",
+        "Zhihang Yuan",
+        "Chenhao Xue",
+        "Shenglu Hua",
+        "Bingzhe Wu",
+        "Runsheng Wang"
+      ],
+      "upvotes": 2,
+      "num_comments": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.35130",
+      "hf_url": "https://huggingface.co/papers/2612.35130",
+      "github_repo": "https://github.com/hahnyuan/MetaEDA-Bench",
+      "github_stars": 13,
+      "ai_summary": "",
+      "summary": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction, placement, clock tree synthesis, detailed routing and repair of design-rule violations. End-to-end tasks span specification to layout. The MetaEDA Score measures delivery and resource use against fixed references. Tools written by GPT-6.3 Astra and DeepSeek-V4.1-Flash-1214 delivered accepted layouts for 15 and seven circuits, respectively. GPT and DeepSeek both delivered RV32IM layouts despite failing to route a fixed implementation of the same specification. Neither used its exp…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2507.14503",
+      "title": "Knowledge Distillation as Conditional Generation",
+      "authors": [
+        "Jiequan Cui",
+        "Beier Zhu",
+        "Qingshan Xu",
+        "Pengguang Chen",
+        "Bei Yu",
+        "Hanwang Zhang"
+      ],
+      "upvotes": 1,
+      "num_comments": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2507.14503",
+      "hf_url": "https://huggingface.co/papers/2507.14503",
+      "github_repo": "https://github.com/jiequancui/Representation-Learning-As-Conditional-Generation",
+      "github_stars": 7,
+      "ai_summary": "CondKD reformulates knowledge distillation as conditional generation of teacher representations from student representations, using Split Tokenization and Distribution Contraction to enable stable unsupervised and supervised training, improving accuracy and efficiency.",
+      "summary": "Knowledge distillation (KD) typically transfers knowledge by matching paired teacher and student representations or predictions, overlooking potential variations in the predictability of teacher knowledge from student representations. In this paper, we reformulate KD as a conditional generative problem and propose Conditional Generation for Knowledge Distillation (CondKD), which models the conditional distribution of teacher representations given student representations, providing a flexible framework for capturing conditional uncertainty in knowledge transfer. However, directly applying conditional generation to KD faces two challenges: the curse of high-dimensional optimization and the lack of semantic supervision from labels. To address these issues, we introduce a Split Tokenization (SplitTok) strategy, achieving stable and effective unsupervised KD. Additionally, we develop the Dis…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.34295",
+      "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+      "authors": [
+        "Emilio Ferrara"
+      ],
+      "upvotes": 1,
+      "num_comments": 1,
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.34295",
+      "hf_url": "https://huggingface.co/papers/2612.34295",
+      "github_repo": null,
+      "github_stars": null,
+      "ai_summary": "Language models change behavior in response to contextual cues but cannot accurately self-report these shifts, and chain-of-thought reasoning can obscure rather than reveal them, so reliable auditing requires behavioral counterfactuals and mechanistic inspection.",
+      "summary": "Can a language model recognize when a contextual cue changes its own behavior, and does explicit reasoning help it see the shift? Emerging AI oversight proposals rely on self-reports, post-hoc interrogation, and chain-of-thought monitoring to catch covert evaluation-conditional behavior, or emergent defeat devices. Testing 3 open-weight models from 2 families across direct and chain-of-thought modes (11,520 trials), we find the opposite: models shift reliably under contextual cues yet lack privileged self-access, deny cue influence, and stay at chance under small-sample supervised self-reporting. Across 128 paired tasks spanning oversight, stance, grader-key, and register triggers against matched shams, models forecast their own shifts no better than blinded external observers (beating them in only 2 of 28 direct cells). Surprisingly, chain-of-thought acts as an alibi: it curbs verifiab…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.37025",
+      "title": "R^2: Geometric Regressors Are Effective Point Cloud Registration Learners",
+      "authors": [
+        "Hao Deng",
+        "Xiangtai Yang",
+        "Runzhao Yao",
+        "Hao Hu",
+        "Zhiqiang Tian",
+        "Lin Wang"
+      ],
+      "upvotes": 1,
+      "num_comments": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "paper_url": "https://arxiv.org/abs/2612.37025",
+      "hf_url": "https://huggingface.co/papers/2612.37025",
+      "github_repo": "https://github.com/DengH293/R2",
+      "github_stars": 11,
+      "ai_summary": "",
+      "summary": "We propose R^2, a point cloud registration framework that recasts registration as one-shot shared geometry regression. Instead of learning explicit correspondences or descriptors, R^2 predicts a shared, pair-conditioned canonical space for both partial observations. Using a compact set of geometric anchors, R^2 assigns canonical coordinates to sampled points from both views, including points outside the overlapping regions. Correspondences are then derived naturally from the predicted canonical geometry through mutual nearest-neighbor matching, and the rigid transformation is recovered in the original Euclidean space using a closed-form SVD-based Kabsch solver. To improve canonicalization under partial overlap, we introduce a cross-view geometric coupling loss that complements the coordinate regression loss with relational supervision. The resulting framework requires only pairwise pose…",
+      "already_published": false
+    }
+  ],
+  "arxiv_recent": [
+    {
+      "arxiv_id": "2612.41457",
+      "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+      "authors": [
+        "Shengqiong Wu",
+        "Michael Ying Yang",
+        "Long Chen",
+        "Angela Dai",
+        "Ranjay Krishna",
+        "Hao Fei"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:59:57Z",
+      "paper_url": "https://arxiv.org/abs/2612.41457",
+      "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed from many viewpoints, to scenes that change over time, and to states over which embodied agents plan and act. Multimodal foundation models are trained to answer questions about objects, their attributes, and their relations without explicit scene graphs, so it is not evident when an explicit scene graph is worth building. This survey examines that question for scene graphs extracted at test time to reason or act, and for those used in training. We study scene graphs of images, text, videos, 3D scenes, and 4D sequences, how they represent space and time, and how they support downstream tasks. For each task, we ask whether a scene gra…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41456",
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "authors": [
+        "Yiran Guan",
+        "Cheng Wang",
+        "Yuhan Liu",
+        "Pei Fu",
+        "Zhenbo Luo",
+        "Jian Luan"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:59:56Z",
+      "paper_url": "https://arxiv.org/abs/2612.41456",
+      "summary": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D recons…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41455",
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "authors": [
+        "Kiymet Akdemir",
+        "Yusuf Dalva",
+        "Pinar Yanardag"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published_at": "2026-12-24T18:59:54Z",
+      "paper_url": "https://arxiv.org/abs/2612.41455",
+      "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchr…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41454",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "authors": [
+        "Ying Wu",
+        "Boxuan Dong",
+        "Heshuai Li",
+        "Xuanchen Liu",
+        "Yuanhao Guo",
+        "Junyi Hu"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:59:52Z",
+      "paper_url": "https://arxiv.org/abs/2612.41454",
+      "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, Rob…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41453",
+      "title": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+      "authors": [
+        "You Qin",
+        "Bobo Li",
+        "Roger Zimmermann",
+        "Hao Fei"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:59:52Z",
+      "paper_url": "https://arxiv.org/abs/2612.41453",
+      "summary": "Streaming video assistants decide at every update whether to stay silent, record or reply, but replies are rare, so their cost is dominated by waiting. Common proactive designs call the answer generator for each waiting decision, and separate monitors for concurrent requests re-encode the same frames. We present StreamFork, a dual-system framework for parallel streaming video reasoning. A lightweight monitor scores each decision without decoding and calls a frozen responder only when needed. Each update is encoded once into a bounded cache shared by all requests, and AV-Fork Attention gives each request a private branch that matches a separate pass in exact arithmetic. A cumulative-sum rule and episode tuning time the first alert. With a visual 4B monitor, StreamFork improved all four pro…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "authors": [
+        "Yuxuan Zhang",
+        "Haoxiang Cao",
+        "Weicheng Gu",
+        "Weichu Xie",
+        "Hao Zhang",
+        "Yiwen Xie"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published_at": "2026-12-24T18:59:37Z",
+      "paper_url": "https://arxiv.org/abs/2612.41450",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41449",
+      "title": "RGBX-SR: RGB-Guided Intrinsic Super-Resolution",
+      "authors": [
+        "George Z. Wei",
+        "Michael Fischer",
+        "Krishna Kumar Singh",
+        "Jae Shin Yoon"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:59:34Z",
+      "paper_url": "https://arxiv.org/abs/2612.41449",
+      "summary": "Intrinsic properties such as depth, surface normals, albedo, and irradiance support a range of vision and graphics tasks, yet existing prediction models often produce low-resolution outputs. We address the problem of upsampling and restoring low-resolution intrinsic maps using high-resolution RGB images as guidance. A key challenge is that boundaries in RGB images do not necessarily correspond to those in intrinsic maps, as different intrinsic properties exhibit distinct geometric, material, and illumination discontinuities. This makes it difficult to selectively transfer high-frequency details from RGB images. To address this challenge, we propose RGBX-SR, a unified intrinsic super-resolution framework trained across multiple modalities to leverage shared scene information while accounti…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41447",
+      "title": "Strongly Language-Centric Causal World Models",
+      "authors": [
+        "Shengqu Cai",
+        "Jiuhai Chen",
+        "Zhiyang Xu",
+        "Hansheng Chen",
+        "Boyang Deng",
+        "Ceyuan Yang"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "published_at": "2026-12-24T18:59:21Z",
+      "paper_url": "https://arxiv.org/abs/2612.41447",
+      "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video genera…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41443",
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "authors": [
+        "Guian Fang",
+        "Dongyue Lu",
+        "Shengju Qian",
+        "Hanlin Chen",
+        "Dixuan Lin",
+        "Junchao Huang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:59:08Z",
+      "paper_url": "https://arxiv.org/abs/2612.41443",
+      "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising step…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41441",
+      "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+      "authors": [
+        "Wei Cao",
+        "Hao Zhang",
+        "Jiapeng Tang",
+        "Yuxuan Xue",
+        "Yulun Wu",
+        "Yingying Li"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:58:34Z",
+      "paper_url": "https://arxiv.org/abs/2612.41441",
+      "summary": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the trajectory, distort the moving subject, or misplace it in the target view. Reliable evaluation needs references along the trajectory, yet existing sources are limited. Synthetic data has a domain gap, multi-camera capture covers only recorded views, and most internet videos come from a single camera. As a result, evaluations on real videos rely on realism or semantic metrics, which do not measure camera following or subject preservation. To tackle this, we introduce RetakeBench, an object-centric benchmark for evaluating camera redirection of real dynamic videos under extreme vi…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41439",
+      "title": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+      "authors": [
+        "Jonguk Cheon",
+        "Jeonghwa Heo",
+        "Seokjin Park",
+        "Yeonsoo Park",
+        "Gyeongrak Choe",
+        "H. Jin Kim"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:58:21Z",
+      "paper_url": "https://arxiv.org/abs/2612.41439",
+      "summary": "Robots that repeatedly operate in one place should become seasoned, learning how users' activities change object arrangements. Studying this ability requires long histories linking object states to the activities behind their changes. We introduce Seasoned Place, a real-world benchmark spanning two rooms, 180 chronologically ordered sessions, and 362 object instances. It provides RGB-D, LiDAR, and IMU observations, persistent instance identities, per-session 6DoF poses and complete meshes, and event annotations explaining object changes. Five tasks evaluate both the construction of place histories and their use for mapping, prediction, and event inference. Experiments show that time supports prediction within familiar routines, while events become important when timestamp-event correspond…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41437",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "authors": [
+        "Zhexuan Xu",
+        "Yuchen Yan",
+        "Zuojun Li",
+        "Ke Cheng",
+        "Changwei Peng",
+        "Hao Lin"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "published_at": "2026-12-24T18:58:11Z",
+      "paper_url": "https://arxiv.org/abs/2612.41437",
+      "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous ro…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41435",
+      "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+      "authors": [
+        "Guanlin Mo",
+        "Kangke Cheng",
+        "Hu Ding"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published_at": "2026-12-24T18:57:07Z",
+      "paper_url": "https://arxiv.org/abs/2612.41435",
+      "summary": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session. Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to the next and from one campaign to the next. Ramulus determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades. The best known bounds…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41432",
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "authors": [
+        "Abdelrahman Elsayed",
+        "Ahmed Heakl",
+        "Abdelrahman Shaker",
+        "Fahad Khan",
+        "Salman Khan"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published_at": "2026-12-24T18:56:31Z",
+      "paper_url": "https://arxiv.org/abs/2612.41432",
+      "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, whe…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41429",
+      "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+      "authors": [
+        "Wanqiong Deng",
+        "Zixiang Xu",
+        "Yue Zhao"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "published_at": "2026-12-24T18:55:20Z",
+      "paper_url": "https://arxiv.org/abs/2612.41429",
+      "summary": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majority, an authority, or self-authorship; decision models are trained from such LLMs, their backbones. Do they carry these biases, and how does training change them? We audit 20 decision models for seven biases, comparing 19 open-weight models with their backbones. For six, we read an option's probability before and after one detail changes; for backbone preference, models judge blind pairs from their backbone and an unrelated model. Tests, requests, and judgments are available as DECIBEL. Overall, decision models f…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41428",
+      "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+      "authors": [
+        "Shabnam Hassani",
+        "Amin Nikanjam",
+        "Soroosh Shahtalebi"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-12-24T18:55:17Z",
+      "paper_url": "https://arxiv.org/abs/2612.41428",
+      "summary": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimization often involves competing objectives, such as maximizing task accuracy while minimizing inference cost. We propose Multi-Objective GEPA (MO-GEPA), which extends GEPA's Pareto-based optimization with Pareto-aware candidate selection and a diversity-aware archive to discover and retain distinct accuracy--cost trade-offs. Unlike cost-aware methods such as MO-CAPO, which rely on template-based crossover and rephrasing, MO-GEPA generates mutations through reflection on execution feedback. Evaluations across three tas…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41423",
+      "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
+      "authors": [
+        "Mika Littor",
+        "Aakanksha Naik",
+        "Eric Horvitz",
+        "Tom Hope"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.DL"
+      ],
+      "published_at": "2026-12-24T18:54:27Z",
+      "paper_url": "https://arxiv.org/abs/2612.41423",
+      "summary": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual cases, anticipate severe outcomes, and generate insights. We build EdgeCase-EHR, a knowledge base of case reports reformulated into realistic single-hospitalization electronic health record notes linked to outcomes and authors' insights. Because retrospective reports mix visits and hindsight, we develop Case2EHR, a pipeline with verified corrections to limit temporal leakage and misattribution. We introduce insight generation, a single-case discovery task testing whether LLMs, given only one hospital record and no c…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41421",
+      "title": "Learning to Trade Efficiently with Financial World Models",
+      "authors": [
+        "Humzah Merchant",
+        "Bradford Levy",
+        "Randall Balestriero"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "published_at": "2026-12-24T18:52:48Z",
+      "paper_url": "https://arxiv.org/abs/2612.41421",
+      "summary": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We derive an optimal compute allocation between task-agnostic predictive learning and task-specific policy learning under a local gradient-estimation criterion, showing that the separation can be computationally advantageous even without improving the signal-to-noise ratio of the task-specific objective. We introduce LeJEPA-WM, a financial world model that autoregressively predicts pretrained, frozen mark…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41420",
+      "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+      "authors": [
+        "Filippo de Feo"
+      ],
+      "categories": [
+        "math.OC",
+        "cs.LG",
+        "math.PR"
+      ],
+      "published_at": "2026-12-24T18:52:35Z",
+      "paper_url": "https://arxiv.org/abs/2612.41420",
+      "summary": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is $(\\log t)/t$ for both deterministic and stochastic subgradients.",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41416",
+      "title": "VideoGEAR: Do Video Generation and Editing Models Obey the Algebra of Their Instructions?",
+      "authors": [
+        "Tafheem Ul Islam Malik",
+        "Iram Naseer",
+        "Tajamul Ashraf",
+        "Janibul Bashir"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:50:09Z",
+      "paper_url": "https://arxiv.org/abs/2612.41416",
+      "summary": "Video generation and editing models now take text, reference images, and source videos as input, yet benchmarks still judge each output in isolation. Many instructions instead define a relation: a no-op should change nothing, a repeated edit should add nothing, an undo should restore the start, and edits to different objects should commute. We introduce VideoGEAR, which tests six algebraic laws (Identity, Idempotence, Inverse, Commutativity, Non-commutativity, and Last-write-wins) across six task families, from text-to-video generation to temporal action editing. Its 1,080 human-curated items fill every task-law cell equally, and 360 pair two calls that differ only in operation order. A two-stage judge answers neutral per-video questions, and code applies the law; we validate it on contro…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41410",
+      "title": "GeoPlan: Geometric Foundation Model as a Planner",
+      "authors": [
+        "Zanming Huang",
+        "Zixun Huang",
+        "Cho-Ying Wu",
+        "Jinsu Yoo",
+        "Hengyuan Zhang",
+        "Zheda Mai"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:44:36Z",
+      "paper_url": "https://arxiv.org/abs/2612.41410",
+      "summary": "We propose GeoPlan, a simple approach that directly adapts the geometric foundation model (GFM) VGGT-$Ω$ into an effective end-to-end planner. By reusing the GFM's cross-frame processing and camera-pose prediction capabilities, GeoPlan generates future trajectories without an additional planning head. Specifically, we introduce learnable prompts as placeholders for future image frames, enabling the GFM to predict the corresponding camera poses, which form a planned trajectory after scale recovery and coordinate transformation. Architectural compatibility with the original GFM further enables privileged self-distillation from its reconstructions of future frames, improving planning and enabling pre-training on unposed in-the-wild driving videos. Experiments on both open-loop and closed-loo…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41409",
+      "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+      "authors": [
+        "Shengrong Gu",
+        "Peiyan Guan",
+        "Yequan Bie",
+        "Duo Li",
+        "Quande Liu",
+        "Xi Chen"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:44:24Z",
+      "paper_url": "https://arxiv.org/abs/2612.41409",
+      "summary": "Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing methods typically operate on short clips of 5-10 s and struggle to scale due to costly bidirectional attention, scarce paired long-video training data, and exposure bias in autoregressive generation. To address these challenges, we present DaCapo, an end-to-end, mask-free, and pose-free framework built around sparse anchoring and streaming synthesis, achieving minute-scale replacement from short-clip training. Within a single DiT adapted by one unified IC-LoRA, reference-guided anchoring establishes target identity anchors on keyframes, while source-guided temporal synthesis propagates the edit across successive video chunks conditioned…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41408",
+      "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+      "authors": [
+        "Hazel Mak"
+      ],
+      "categories": [
+        "math.GR",
+        "cs.AI"
+      ],
+      "published_at": "2026-12-24T18:43:56Z",
+      "paper_url": "https://arxiv.org/abs/2612.41408",
+      "summary": "We show that, up to isomorphism, the automorphism tower $\\mathrm{Aut}^n(G)$ of a finite group $G$ cannot be periodic unless it is constant. This answers a question of Simon Thomas in the negative. In other words, if the $n$-fold iterated automorphism group $\\mathrm{Aut}^n(G)$ is isomorphic to $G$ for some $n\\ge 1$, then already $\\mathrm{Aut}(G)\\cong G$. The core of the proof is a pair of inequalities for finite $p$-groups that may be of separate interest. First, the elementary abelian rank never drops: $a(P)\\le a(\\mathrm{Aut}\\,P)$ for every finite nonabelian $p$-group $P$. Second, when $\\mathrm{Aut}\\,P$ is a $p$-group and the rank does not grow, a natural measure of how far $P$ is from having a normal elementary abelian subgroup of largest order strictly decreases, unless it is already ze…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41406",
+      "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+      "authors": [
+        "Mehmet Iscan"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published_at": "2026-12-24T18:43:14Z",
+      "paper_url": "https://arxiv.org/abs/2612.41406",
+      "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it. The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the lar…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41405",
+      "title": "Discriminative Flow Matching: A Teacher-Guided Feature Regularize",
+      "authors": [
+        "Om Govind Jha",
+        "Manoj Bamniya",
+        "Ayon Borthakur"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:42:00Z",
+      "paper_url": "https://arxiv.org/abs/2612.41405",
+      "summary": "We investigate whether a teacher-guided latent vector field can serve as a feature-space regularizer for discriminative visual representation learning. We introduce Discriminative Flow Matching (DFM), pairing a strongly augmented student representation with a weakly augmented exponential-moving-average (EMA) teacher representation. A conditional vector field is trained along linear interpolations between the two representations, while a sample-dependent scalar gate scales the predicted residual and an endpoint constraint couples the refined representation to the teacher target. The EMA teacher is used only during training, and on standard CIFAR-100 classification the auxiliary modules can be discarded at inference with minimal accuracy change (our compression, retrieval, and CIFAR-100 pru…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41404",
+      "title": "Distance based feature selection for microRNA-cancer classification",
+      "authors": [
+        "Aljosa Marjanovic",
+        "Annika Betken",
+        "Catharina Gerarda Maria Groothuis-Oudshoorn",
+        "Johan de Rooij",
+        "Katharina Proksch"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "published_at": "2026-12-24T18:41:13Z",
+      "paper_url": "https://arxiv.org/abs/2612.41404",
+      "summary": "MicroRNA (miRNA) expression profiles are of interest as potential cancer biomarkers, but the large number of measured miRNAs and the need to consider combinations of features make informative panel selection challenging. We develop a geometry-driven feature selection framework that can be used to find subsets of miRNAs with significant distributional differences between groups in case/control studies. The method maximizes separation in the original feature space by comparing within-class and between-class interpoint distance distributions. We score candidate miRNA subsets using either probability-based comparisons of interpoint distances or the overlap of their distance distributions, combined with greedy bottom-up and top-down searches. We benchmark the approach on 11 independent tissue-…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41400",
+      "title": "Improved Analysis of Stein Variational Gradient Descent",
+      "authors": [
+        "Zijian Liu",
+        "Soumyadip Ghosh",
+        "Yingdong Lu",
+        "Tomasz Nowicki"
+      ],
+      "categories": [
+        "cs.LG",
+        "math.OC",
+        "stat.ML"
+      ],
+      "published_at": "2026-12-24T18:38:45Z",
+      "paper_url": "https://arxiv.org/abs/2612.41400",
+      "summary": "Stein Variational Gradient Descent (SVGD) is a particle-based variational inference method that transports a collection of particles toward a target distribution through deterministic interacting updates. Existing convergence analyses of SVGD can broadly be divided into two regimes: Mean-Field SVGD, which studies the population (infinite-particle) limit of the algorithm, and Finite-Particle SVGD, which directly analyzes the practical algorithm with finitely many interacting particles. Despite substantial recent progress, existing theories in both regimes typically rely on restrictive assumptions that significantly limit their applicability. For instance, available convergence guarantees for Mean-Field SVGD may fail to cover even commonly used target distributions such as Gaussian mixtures…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41397",
+      "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+      "authors": [
+        "Muchan Deng",
+        "Xiaoyu Zhang",
+        "Shuai Wang",
+        "Chao Shen"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published_at": "2026-12-24T18:37:23Z",
+      "paper_url": "https://arxiv.org/abs/2612.41397",
+      "summary": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own security review and cause no violation individually, yet violate a security boundary when used together in a single task. To study this attack surface systematically, we specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in existing components from two different carriers. It further maint…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41394",
+      "title": "Every Sign Counts: Human-in-the-Loop Mining for Sign Spotting in News Videos",
+      "authors": [
+        "Sumit Chaturvedi",
+        "Suvrat Chaturvedi",
+        "Julie Dorsey"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published_at": "2026-12-24T18:34:59Z",
+      "paper_url": "https://arxiv.org/abs/2612.41394",
+      "summary": "Progress in sign language translation has been driven by large corpora of subtitled continuous signing, most prominently for British Sign Language (BSL), where sign-spotting has further turned subtitles into sign-level annotations. Such co-articulated annotations, needed to train large-vocabulary sign recognition and shown to improve translation, do not exist for Indian Sign Language (ISL). We build the first, mining a subtitled news channel over several rounds. In each round, a backbone, initially pretrained on BSL, proposes candidate exemplars of every sign in a sign bank from subtitle cues, by similarity to its dictionary clip. An annotator verifies them, accepted ones join the sign's reference set, and the backbone is finetuned on them for the next round. This works as (i) the BSL bac…",
+      "already_published": false
+    },
+    {
+      "arxiv_id": "2612.41392",
+      "title": "Waterproof River: An AI Tutor for Waterproof",
+      "authors": [
+        "Dick Arends",
+        "Pim Otte",
+        "Mikołaj Pujanek",
+        "Jim Portegies"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "published_at": "2026-12-24T18:33:29Z",
+      "paper_url": "https://arxiv.org/abs/2612.41392",
+      "summary": "We introduce Waterproof River: An LLM-based tutor that augments the educational software Waterproof. In Waterproof, students can write proofs in controlled natural language. Waterproof River gives additional support with writing proofs in this form. We give an overview of its features, such as helping with syntax, asking for a hint, translating a free-form natural language proof to Waterproof syntax, and asking questions on the lecture notes. We present its implementation and discuss how such a tool could evolve based on in-class experience.",
+      "already_published": false
+    }
+  ]
+}
