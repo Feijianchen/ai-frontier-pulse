@@ -4,71 +4,23 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-25T07:03:36Z",
+  "updated_at": "2026-12-25T07:14:31Z",
   "latest_date": "2026-12-25",
   "totals": {
-    "issues": 4,
-    "vendor_news": 16,
-    "papers": 3,
-    "github_projects": 8,
-    "labs_published": 3,
-    "hot_labs_published": 1,
+    "issues": 1,
+    "vendor_news": 4,
+    "papers": 1,
+    "github_projects": 2,
+    "labs_published": 1,
+    "hot_labs_published": 0,
     "curriculum_topics": 32
   },
   "issues": [
     {
-      "issue_number": 4,
-      "date": "2026-12-25",
-      "title": "混合架构 Attention Sinks 解析、Ollama MLX 缓存提速与 RoPE 旋转位置编码实测",
-      "summary": "本期追踪 4 条一手官方更新：Ollama v0.40.26 保留 MLX prompt cache 并加速 Responses 流式输出；Anthropic Claude Code v2.1.358 优化 Windows Git Bash 自动安全检查；OpenAI 发布多智能体异常行为研究《A Sonnet for Another Machine》及面向科研/企业的 Voyager 计划。新一轮 2 天精读论文选出 HF Daily Papers 榜首《ReSink》（`2612.32186`，剖析混合架构 LLM 中的 Attention Sink 失效机制）。开源推荐 `LLMs-from-scratch` 与 `deepseek-ai/3FS`；学习实验室解锁 `m1-rope`，用纯 Python 亲手验证 RoPE 旋转后的点积仅依赖相对位置 `m-n`。",
-      "edition_type": "daily",
-      "reading_time_min": 15,
-      "counts": {
-        "vendor_news": 4,
-        "papers": 1,
-        "github_projects": 2,
-        "learning_lab": 1
-      },
-      "verified": true,
-      "code_verified": true
-    },
-    {
-      "issue_number": 3,
-      "date": "2026-12-24",
-      "title": "AI Frontier Pulse #2 · Claude 5.6 SDK、GPT-6.2 Cyber、RwR 特征上采样与手写 MHA/GQA 对比",
-      "summary": "追踪 Anthropic Python SDK v2.24.0 新增 claude-opus-5-6 / claude-sonnet-5-6 与 thinking titles（beta）、OpenAI 更新 safety cases 安全评估框架、发布面向漏洞研究与二进制逆向的 GPT-6.2 Cyber，以及 Ollama v0.40.25 升级 mlxrunner 与 llama.cpp b13494；论文栏目处于《Hidden Positives》第 2/2 天停留日；开源精选涵盖 MoE 通信库 DeepEP 与多模型开源编码代理 Qwen Code；动手实验对比手写 MHA / GQA / MQA 并核算 KV-Cache 显存压缩比。",
-      "edition_type": "daily",
-      "reading_time_min": 15,
-      "counts": {
-        "vendor_news": 4,
-        "papers": 0,
-        "github_projects": 2,
-        "learning_lab": 1
-      },
-      "verified": true,
-      "code_verified": true
-    },
-    {
-      "issue_number": 2,
-      "date": "2026-12-23",
-      "title": "AI Frontier Pulse #2 · Claude Opus/Sonnet 5.6、Resumption 续写 API 与代码检索隐藏正样本",
-      "summary": "第 2 期（周三热点实验日）：追踪 Anthropic Claude Code v2.1.354 默认接入 Claude Opus 5.6 与 Sonnet 5.6（1M 上下文）、anthropic-sdk-python v2.25.0 新增 Resumption 续写与服务端超时控制、openai-python v3.75.0 新增成本过滤与 429 重试截止时间、以及 Google DeepMind 发布内置安全监督 Agent 早期评估；开启新 2 日论文精读周期，聚焦 HF 榜首代码检索评测论文 Hidden Positives（74 upvotes）；开源精读精选 QwenLM/FlashQLA 与 deepseek-ai/DeepInfer；周三热点动手实验用纯 Python 复现不完整标注导致的排名反转偏差。",
-      "edition_type": "daily",
-      "reading_time_min": 15,
-      "counts": {
-        "vendor_news": 4,
-        "papers": 1,
-        "github_projects": 2,
-        "learning_lab": 1
-      },
-      "verified": true,
-      "code_verified": true
-    },
-    {
       "issue_number": 1,
-      "date": "2026-12-21",
-      "title": "AI Frontier Pulse #1 · 全双工视频、PyTorch 2.16 移除 TorchScript 与手写 Attention 数值稳定性",
-      "summary": "正式创刊第 1 期：追踪 OpenAI GPT-Live-1.2 全双工视频能力、PyTorch 2.16.0 移除 TorchScript 前端 API、Anthropic Claude Code v2.1.353 与 Ollama 本地支持 MolmoWeb2；2 日精读论文聚焦具身抽象目标评测基准 ARC-AGI-3D；开源精读配合今日课程精选 DeepJIT 与 FlashMLA；动手实验从零手写数值稳定的 Scaled Dot-Product Attention。",
+      "date": "2026-12-25",
+      "title": "创刊号：混合架构 Attention Sinks、Ollama 缓存提速与从零手写注意力机制",
+      "summary": "正式第 1 期（2026-12-25）：追踪 4 条一手官方更新（Ollama v0.40.26、Claude Code v2.1.358、OpenAI 多智能体研究与 GPT-Ada 物理研究）；2 天精读论文精选 HF Daily Papers 榜首《ReSink》（`2612.32186`）；开源推荐 `LLMs-from-scratch` 与 `deepseek-ai/3FS`；学习实验室从第 1 讲 `m1-attention` 起步，用纯 Python 手写并验证 Scaled Dot-Product Attention 的数值稳定性。",
       "edition_type": "daily",
       "reading_time_min": 15,
       "counts": {

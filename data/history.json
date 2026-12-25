@@ -1,42 +1,19 @@
 {
-  "updated_at": "2026-12-25T07:03:36Z",
+  "updated_at": "2026-12-25T07:14:31Z",
   "source_urls": {
     "https://github.com/ollama/ollama/releases/tag/v0.40.26": "2026-12-25",
     "https://github.com/anthropics/claude-code/releases/tag/v2.1.358": "2026-12-25",
     "https://openai.com/index/surprising-agent-behavior-in-eim1": "2026-12-25",
-    "https://openai.com/index/gpt-ada-physics": "2026-12-25",
-    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0": "2026-12-24",
-    "https://openai.com/index/openai-safety-cases-update": "2026-12-24",
-    "https://openai.com/index/introducing-gpt-6-2-cyber": "2026-12-24",
-    "https://github.com/ollama/ollama/releases/tag/v0.40.25": "2026-12-24",
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.354": "2026-12-23",
-    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0": "2026-12-23",
-    "https://github.com/openai/openai-python/releases/tag/v3.75.0": "2026-12-23",
-    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": "2026-12-23",
-    "https://openai.com/index/introducing-gpt-live-1-2": "2026-12-21",
-    "https://github.com/pytorch/pytorch/releases/tag/v2.16.0": "2026-12-21",
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.353": "2026-12-21",
-    "https://github.com/ollama/ollama/releases/tag/v0.40.24": "2026-12-21"
+    "https://openai.com/index/gpt-ada-physics": "2026-12-25"
   },
   "arxiv_ids": {
-    "2612.32186": "2026-12-25",
-    "2612.33656": "2026-12-23",
-    "2612.28817": "2026-12-21"
+    "2612.32186": "2026-12-25"
   },
   "github_repos": {
     "rasbt/llms-from-scratch": "2026-12-25",
-    "deepseek-ai/3fs": "2026-12-25",
-    "deepseek-ai/deepep": "2026-12-24",
-    "qwenlm/qwen-code": "2026-12-24",
-    "qwenlm/flashqla": "2026-12-23",
-    "deepseek-ai/deepinfer": "2026-12-23",
-    "deepseek-ai/deepjit": "2026-12-21",
-    "deepseek-ai/flashmla": "2026-12-21"
+    "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
-    "m1-rope": "2026-12-25",
-    "m1-mha": "2026-12-24",
-    "hot-2026-12-23-hidden-positives-eval": "2026-12-23",
-    "m1-attention": "2026-12-21"
+    "m1-attention": "2026-12-25"
   }
 }

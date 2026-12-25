@@ -1,8 +1,7 @@
 {
-  "updated_at": "2026-12-25T07:03:36Z",
-  "count": 8,
+  "updated_at": "2026-12-25T07:14:31Z",
+  "count": 2,
   "domains": [
-    "AI Agents & Tool Use",
     "Inference & Systems",
     "ML Foundations"
   ],
@@ -12,7 +11,7 @@
       "full_name": "rasbt/LLMs-from-scratch",
       "name": "LLMs-from-scratch",
       "repo_url": "https://github.com/rasbt/LLMs-from-scratch",
-      "stars": 110487,
+      "stars": 110489,
       "forks": 17093,
       "language": "Jupyter Notebook",
       "license": "NOASSERTION",
@@ -21,12 +20,12 @@
       "summary": "用 PyTorch 分步骤从零手写实现一个类 ChatGPT 的大语言模型（LLM），包含清晰的 Notebook 教学代码，并持续保持更新。",
       "why_interesting": "非常适合与本仓库 M1 路线图同步刷：从手写分词、Causal Self-Attention、位置编码到 Transformer Block 和微调循环，把每一个模块亲手敲一遍能彻底破除“调包黑盒感”。",
       "study_points": [
-        "对照今日 `m1-rope` 实验，比较经典绝对位置编码与现代旋转位置编码（RoPE）在代码中的接入位置",
+        "对照今日 `m1-attention` 实验，精读项目中 Causal Self-Attention 的掩码与缩放实现",
         "逐行跟读 Transformer Block 中 LayerNorm / RMSNorm 与残差连接的张量形状",
         "跑通最小训练循环，记录显存、吞吐与 Loss 曲线变化"
       ],
       "issue_date": "2026-12-25",
-      "issue_number": 4
+      "issue_number": 1
     },
     {
       "id": "repo-deepseek-ai-3fs",
@@ -47,138 +46,6 @@
         "感受工业级 C++ AI Infra 仓库的模块分层与文档规范"
       ],
       "issue_date": "2026-12-25",
-      "issue_number": 4
-    },
-    {
-      "id": "repo-deepseek-ai-deepep",
-      "full_name": "deepseek-ai/DeepEP",
-      "name": "DeepEP",
-      "repo_url": "https://github.com/deepseek-ai/DeepEP",
-      "stars": 10545,
-      "forks": 1589,
-      "language": "Cuda",
-      "license": "MIT",
-      "pushed_at": "2026-12-14T05:49:25Z",
-      "domain": "Inference & Systems",
-      "summary": "DeepSeek 开源的高性能通信库 DeepEP（DeepEveryParallel），面向机器学习训练与推理提供高吞吐、低延迟的专家并行（EP）all-to-all GPU 内核（用于 MoE dispatch 与 combine，包含 FP8 dispatch），以及面向冗余专家的 NVLink 权重与梯度交换。此外还提供流水线并行（PP）、上下文并行（CP）、数据并行（DP）与远程内存访问（Engram）的实验性原语；通信内核通过 DeepJIT 在运行时编译。V2.5/V2.6 已将缓冲区拆分为 EPBuffer、EngramBuffer、PPBuffer 与 BucketBuffer（共享 BufferBase 生命周期），移除 V1 与 NVSHMEM 依赖，并新增动态冗余专家负载均衡原语与 Ascend 950 对应仓库 DeepEP-Ascend。",
-      "why_interesting": "理解 MoE 大模型为何在分布式集群中存在通信瓶颈，读 DeepEP 比只看论文框图直观得多。它还与创刊第 1 期精选的 DeepJIT 直接衔接，能让你完整串起“运行时编译内核 + 分布式专家通信”两层系统栈。",
-      "study_points": [
-        "阅读 deep_ep/buffers/（base.py、allocator.py、ep.py、bucket.py、engram.py、pp.py），理解对称张量分配与四类通信缓冲区抽象",
-        "浏览 deep_ep/comm/（barrier.py、handle.py、stream.py），学习跨卡同步、句柄传递与 CUDA 流管理方式",
-        "对照 csrc/kernels/（ep/、bucket/、comm/、driver/、engram/、pp/）与 csrc/python_api.cpp，了解 GPU 通信内核与 Python 扩展接口分层",
-        "查看 tests/ep/（test_ep.py、test_lb_get_redundancy_mapping.py、test_prefetch_weights.py、test_reduce_grads.py），结合 README 理解冗余专家权重预取与梯度规约测试"
-      ],
-      "issue_date": "2026-12-24",
-      "issue_number": 3
-    },
-    {
-      "id": "repo-qwenlm-qwen-code",
-      "full_name": "QwenLM/qwen-code",
-      "name": "qwen-code",
-      "repo_url": "https://github.com/QwenLM/qwen-code",
-      "stars": 31545,
-      "forks": 3656,
-      "language": "TypeScript",
-      "license": "Apache-2.0",
-      "pushed_at": "2026-12-23T23:09:38Z",
-      "domain": "AI Agents & Tool Use",
-      "summary": "QwenLM 开源的多端 AI 编码代理（覆盖终端、IDE、桌面、浏览器与聊天工具），内置 Auto-Memory、Skills、SubAgents 与 MCP 支持，并提供 SDK；协议层面兼容 OpenAI、Anthropic、Gemini 与 Qwen API 以及本地模型（Ollama / vLLM），可在运行时切换。README 同时介绍 Qwen Code 1.0 Preview 已融合 Qoder 与 Qwen Code 的 agent harness 能力。",
-      "why_interesting": "对想做 AI Agent 工程项目的本科生而言，Qwen Code 是一座结构清晰的工业级 TypeScript 源码范本：可以直接看到真实的 Agent Loop、MCP OAuth 与鉴权刷新、后台 SubAgent 恢复以及多协议模型适配是如何落地的。",
-      "study_points": [
-        "精读 packages/core/src/core/agent-loop.ts 与 baseLlmClient.ts，拆解生产级 Agent 主循环与多模型路由骨架",
-        "阅读 packages/core/src/agents/（如 background-tasks.ts、background-agent-resume.ts、agent-transcript.ts），学习异步子代理任务与会话恢复设计",
-        "查看 packages/core/src/mcp/（oauth-provider.ts、oauth-token-storage.ts、configHash.ts），理解 MCP 客户端配置哈希与 OAuth 令牌存储管理",
-        "浏览 packages/harness/（README.md、cli/、core/），观察独立 agent harness 模块的工程拆分边界"
-      ],
-      "issue_date": "2026-12-24",
-      "issue_number": 3
-    },
-    {
-      "id": "repo-qwenlm-flashqla",
-      "full_name": "QwenLM/FlashQLA",
-      "name": "FlashQLA",
-      "repo_url": "https://github.com/QwenLM/FlashQLA",
-      "stars": 798,
-      "forks": 100,
-      "language": "Python",
-      "license": "MIT",
-      "pushed_at": "2026-12-22T10:40:17Z",
-      "domain": "Inference & Systems",
-      "summary": "Qwen 团队开源的高性能线性注意力（linear attention）算子库，基于 TileLang 构建。面向 GDN（Gated DeltaNet）Chunked Prefill 的前向与反向过程进行算子融合与代数重构，在单张 NVIDIA Hopper 或 Blackwell GPU 上相对 FLA Triton 内核实现 1.7–3.1x 前向加速和最高 4.4x 反向加速；在 8 卡、最高 1M tokens 上下文下，双层上下文并行（Dual CP）相对 FLA KCP 实现最高 4.8x 前向加速和 4.4x 前后向联合加速。",
-      "why_interesting": "随着长上下文与混合线性注意力架构日益普及，除了标准 Softmax Attention，理解分块 Gated Delta Rule 与上下文并行（inter/intra 两级 CP）正成为大模型系统方向的重要基本功；该项目代码结构紧凑，还附带完整的纯参考实现与单测，学习曲线友好。",
-      "study_points": [
-        "先看 tests/ref_gdr.py 与 tests/ref_cp.py，用参考实现搞懂 Gated Delta Rule 与跨卡/卡内两级 CP 的数学语义",
-        "浏览 flash_qla/ops/gated_delta_rule/chunk/ 下的 hopper/、blackwell/、blackwell_sm120/、cp/ 与 warmup.py，对照不同 GPU 架构的 TileLang 内核组织",
-        "阅读 README 中的 v0.1.4 更新说明，了解 TF32x3/FP32 数值修正与 ZigZag 负载均衡思路，并对照 tests/test_cp_kernels.py 与 tests/test_cp_zigzag_e2e.py",
-        "查看 docs/Userguide_Zhenwu-M890P.md 与 benchmark/ 目录，理解跨硬件后端适配与性能评测组织方式"
-      ],
-      "issue_date": "2026-12-23",
-      "issue_number": 2
-    },
-    {
-      "id": "repo-deepseek-ai-deepinfer",
-      "full_name": "deepseek-ai/DeepInfer",
-      "name": "DeepInfer",
-      "repo_url": "https://github.com/deepseek-ai/DeepInfer",
-      "stars": 28204,
-      "forks": 3545,
-      "language": "Python",
-      "license": "Apache-2.0",
-      "pushed_at": "2026-12-16T04:18:04Z",
-      "domain": "Inference & Systems",
-      "summary": "DeepSeek 开源的生产级大模型离线推理框架，当前支持 DeepSeek-V4.1-Flash（NVIDIA SM100 GPU 与华为昇腾 950 NPU aarch64 主机）。集成 FlashMLA、DeepGEMM、DeepEP、TileKernels、DeepSelect 及自定义 TileLang 算子，支持 Attention DP/平衡 CP、MoE EP+EPLB、DSpark 与置信度调度验证、SWA 有界重放、异步调度、批不变推理（DEEPINFER_BATCH_INVARIANT=1）、确定性采样及结构化输出；注：该开源版不包含 KV cache 系统、完整的 VE/Prefill/Decode 分离调度及 DP 副本负载均衡。",
-      "why_interesting": "极少有机会直接看到支撑前沿大模型大规模线上服务的真实推理引擎架构；尤其“批不变推理（batch-invariant inference）”与“确定性采样”特性，对做可复现评测和推理系统课程设计极具参考价值。",
-      "study_points": [
-        "先读 doc/inference_deployment_qa.md，把握完整线上部署架构中开源部分与外部组件（KV cache 系统、PD 分离、负载均衡）的边界",
-        "阅读 deepinfer/engine/llm_engine.py、arg_utils.py 与 stats_logger.py，理解异步调度（CPU 调度与设备执行重叠）的主循环结构",
-        "浏览 deepinfer/model_executor/layers/tilelang_ops/（如 dflash.py、fused_sample.py、load_paged_kv_cache.py、structure_output.py、swa_index.py），了解高层引擎如何组织 TileLang 自定义算子",
-        "运行或阅读 examples/offline_inference.py、examples/_structured_output.py 与 examples/benchmark.py，学习结构化输出约束与吞吐评测入口"
-      ],
-      "issue_date": "2026-12-23",
-      "issue_number": 2
-    },
-    {
-      "id": "repo-deepseek-ai-deepjit",
-      "full_name": "deepseek-ai/DeepJIT",
-      "name": "DeepJIT",
-      "repo_url": "https://github.com/deepseek-ai/DeepJIT",
-      "stars": 503,
-      "forks": 98,
-      "language": "C++",
-      "license": "MIT",
-      "pushed_at": "2026-12-21T03:56:14Z",
-      "domain": "Inference & Systems",
-      "summary": "DeepSeek 开源的轻量级 header-only C++20 运行时库，面向 NVIDIA CUDA GPU 与华为昇腾（Ascend）NPU 提供统一的算子（kernel）JIT 编译、内存/磁盘二级缓存、跨进程/多节点共享缓存（原子目录重命名与 fsync）、延迟初始化与 PyTorch 流集成接口。",
-      "why_interesting": "现代大模型推理系统离不开运行时动态编译自定义算子，而 DeepJIT 把最核心的 JIT 基础设施抽象成结构极清晰的 header-only C++20 工程，并同时涵盖 CUDA（NVCC → CUBIN）与 Ascend（Bisheng + ld.lld）两套工具链，非常适合对照学习底层算子缓存与跨平台运行时设计。",
-      "study_points": [
-        "浏览 include/deep_jit/runtime、backend、cache、utils 四个子目录，理解编译器发现、源码/头文件摘要哈希与后端解耦方式",
-        "阅读 include/deep_jit/python_api.hpp 与 csrc/python_api.cpp，学习如何通过 pybind11 将 C++ JIT 运行时暴露给 Python 并默认复用 PyTorch 流",
-        "对照 README 的 Shared cache 章节，理解分布式文件系统上通过临时目录 + fsync + 原子 rename 实现多进程并发编译缓存的原理",
-        "查看 deep_jit/stubgen.py 与 tests/，学习 C++ 扩展类型存根生成与基础测试组织"
-      ],
-      "issue_date": "2026-12-21",
-      "issue_number": 1
-    },
-    {
-      "id": "repo-deepseek-ai-flashmla",
-      "full_name": "deepseek-ai/FlashMLA",
-      "name": "FlashMLA",
-      "repo_url": "https://github.com/deepseek-ai/FlashMLA",
-      "stars": 13379,
-      "forks": 1319,
-      "language": "C++",
-      "license": "MIT",
-      "pushed_at": "2026-12-02T08:27:58Z",
-      "domain": "Inference & Systems",
-      "summary": "DeepSeek 开源的高效 Multi-head Latent Attention（MLA）注意力算子库，覆盖 NVIDIA GPU（如 B200 sm100/sm103）与华为昇腾 950 NPU 的稀疏 Prefill/Decoding 及 fused norm+RoPE+attention+RoPE+cast 融合算子，并附带多篇底层优化技术文档。",
-      "why_interesting": "正好与今天的学习实验（手写 Scaled Dot-Product Attention）形成“从公式到工业级算子”的呼应：你既能在纯 Python 里搞懂 Attention 数值稳定性，也能顺着 FlashMLA 的文档与接口看真实推理系统如何融合 norm、RoPE、Attention 与量化 cast。",
-      "study_points": [
-        "先读 docs/20250422-new-kernel-deep-dive.md 与 docs/20260930-ascend-prefill-deep-dive-zh.md（中文），掌握 Attention 算子访存与计算瓶颈优化思路",
-        "阅读 flash_mla/flash_mla_interface.py 与 flash_mla/fused_norm_rope_attn_rope_cast.py，对照 Python 侧接口与算子融合边界",
-        "查看 csrc/params.h、csrc/cuda_kernels 与 csrc/ascend_kernels 目录结构，了解双后端内核代码组织方式",
-        "对照 tests/test-sparse-prefill.py 与 tests/test-fused-norm-rope-attn-rope-cast.py，学习正确性验证与基准测试的写法"
-      ],
-      "issue_date": "2026-12-21",
       "issue_number": 1
     }
   ]

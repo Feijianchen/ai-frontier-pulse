@@ -1,10 +1,8 @@
 {
-  "updated_at": "2026-12-25T07:03:36Z",
-  "count": 3,
+  "updated_at": "2026-12-25T07:14:31Z",
+  "count": 1,
   "domains": [
-    "AI Agents & Tool Use",
-    "Inference & Systems",
-    "RAG & Retrieval"
+    "Inference & Systems"
   ],
   "items": [
     {
@@ -34,78 +32,6 @@
       "hf_url": "https://huggingface.co/papers/2612.32186",
       "code_url": null,
       "issue_date": "2026-12-25",
-      "issue_number": 4
-    },
-    {
-      "id": "paper-2612-33656",
-      "arxiv_id": "2612.33656",
-      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-      "authors": [
-        "Maria Ivanova",
-        "Vitaly Kadulin",
-        "Dmitrii Babaev"
-      ],
-      "published_at": "2026-12-20",
-      "domain": "RAG & Retrieval",
-      "difficulty": "入门",
-      "reproducibility": "已开源代码（GitHub）",
-      "hf_upvotes": 74,
-      "core_intuition": "文本-代码嵌入模型是现代代码智能系统的基础，但现有代码检索基准存在一个系统性缺陷：它们常把其他合法的替代实现（valid alternative implementations）误当作负样本，导致跨模型对比不稳定并低估模型真实质量。作者对 6 个基准中采样的 11,861 个查询-代码对（query-code pairs）进行了审计，发现被 GPT-5.4 判定为相关的候选中，有 58.9% 至 92.6% 缺失于原始正样本标注中。为消除评估口径不一致，作者提出统一评估协议：由同一个 LLM 评判器（LLM judge）在固定提示词下为每个模型重新标注 Top-10 检索候选，替代原有的异构标注标准。在训练侧，作者利用一个更小的 LLM 监督重排器（reranker）构建了规模为 193M 对（1.93 亿对）的语义筛选代码检索数据集 MegaCode，使代码检索嵌入模型能够超越更大的基线模型。配套开源仓库 MegaCode-Embeddings 提供了预训练、对比微调、对比+KL 混合微调、KL 微调及模型评估对比脚本。",
-      "prerequisites": [
-        "信息检索基础（Recall@K、MRR 等排序指标）",
-        "双塔向量检索与对比学习（Contrastive Learning）概念",
-        "LLM-as-a-Judge 自动化评测与重排器（Reranker）直觉"
-      ],
-      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（74 upvotes），直击做 RAG 和代码搜索课程项目时最容易踩的坑——“离线榜单涨不上去，有时不是模型不行，而是标注集漏掉了等价答案”。它同时给出了评测侧（统一 LLM 重标注 Top-10）和训练侧（193M 对语义筛选数据集）的务实解法，非常适合本科生结合今天的周三热点实验吃透。",
-      "paper_url": "https://arxiv.org/abs/2612.33656",
-      "hf_url": "https://huggingface.co/papers/2612.33656",
-      "code_url": "https://github.com/GigaCode-AI/MegaCode-Embeddings",
-      "issue_date": "2026-12-23",
-      "issue_number": 2
-    },
-    {
-      "id": "paper-2612-28817",
-      "arxiv_id": "2612.28817",
-      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-      "authors": [
-        "Haoyuan Chen",
-        "Shuo Liang",
-        "Hexin Wang",
-        "Yixing Ma",
-        "Zhongjie Lao",
-        "Hongzhan Lin",
-        "Enqiao Lu",
-        "Guangyang Wu",
-        "Zeyu Liang",
-        "Meng Luo",
-        "Jinchang Zhang",
-        "Yanlin Li",
-        "Jixian Liu",
-        "Run Liu",
-        "Bolong Feng",
-        "Yi Zhang",
-        "Chongbin Yu",
-        "Wangbo Zhao",
-        "Lei Wang",
-        "Jun Cheng",
-        "Pengfei Zhou"
-      ],
-      "published_at": "2026-12-17",
-      "domain": "AI Agents & Tool Use",
-      "difficulty": "进阶",
-      "reproducibility": "已开源代码（GitHub）",
-      "hf_upvotes": 89,
-      "core_intuition": "作者提出基于物理仿真的 3D 具身评测基准 ARC-AGI-3D，包含 12 个场景、5 个领域、48 个任务（L1-L4），沿“指令抽象度”（标准指令 vs. 抽象目标，相同起点与判定谓词下构成 96 个变体）与“控制层级”（High-Level vs. Native）两个正交维度检验规则发现、规划、记忆与突发应急处理。High-Level 赛道在能量预算下提供双视角、离散导航与位姿条件交互，以隔离认知决策能力；Native 赛道提供标准化开放接口，在富有接触物理的环境下暴露 5 种仿真机器人的底盘、关节、夹爪与传感器控制。在 10 个配置与 20 名人类的 High-Level 评测中，表现最好的 Agent 仅解决 45.8%（44/96）的独立变体，人类达到 88.1%（846/960）；视觉探索能缩小初始抽象差距，但更强 Agent 仍存在执行损耗，且突发应急情况几乎未被解决（4/240）。Native 赛道在 Quanta X1 Pro/G 上的特权状态回放验证了 48/48 固定起点任务的可解性、稳定性与可形变网格完好性，将自主视觉运动控制留作开放赛道。",
-      "prerequisites": [
-        "多模态视觉-语言 Agent 基础",
-        "任务规划与部分可观测环境（POMDP）直觉",
-        "具身机器人仿真与高层/底层控制接口概念"
-      ],
-      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（89 upvotes），把“抽象目标推理”（ARC 类思路）与 3D 物理交互解耦成双轴基准：既能单独衡量认知决策短板（尤其突发应急 4/240），也为未来研究视觉运动（visuomotor）控制提供了可验证的 Native 赛道。对想了解具身智能与 Agent 评测设计的同学非常值得精读 2 天。",
-      "paper_url": "https://arxiv.org/abs/2612.28817",
-      "hf_url": "https://huggingface.co/papers/2612.28817",
-      "code_url": "https://github.com/Tulirous/ARC-AGI-3D",
-      "issue_date": "2026-12-21",
       "issue_number": 1
     }
   ]
