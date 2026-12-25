@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-25T07:14:31Z",
-  "latest_date": "2026-12-25",
+  "updated_at": "2026-12-25T23:12:37Z",
+  "latest_date": "2026-12-26",
   "totals": {
-    "issues": 1,
-    "vendor_news": 4,
+    "issues": 2,
+    "vendor_news": 8,
     "papers": 1,
-    "github_projects": 2,
-    "labs_published": 1,
+    "github_projects": 4,
+    "labs_published": 2,
     "hot_labs_published": 0,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 2,
+      "date": "2026-12-26",
+      "title": "周末实战期：vLLM v0.36.0 升级低精度 KV-Cache、FlashQLA/DeepInfer 与 KV-Cache 计算器",
+      "summary": "正式第 2 期（2026-12-26，周六）：追踪 4 条一手官方更新（vLLM v0.36.0、Anthropic Python SDK v2.25.0、OpenAI 安全案例方法论更新与 GPT-6.2 Cyber）；按 2 天论文精读节奏，今日继续精选《ReSink》（`2612.32186`，Day 2/2 停留日）；开源推荐 `QwenLM/FlashQLA` 与 `deepseek-ai/DeepInfer`；周末迷你项目进入 `m1-kvcache`，用纯 Python 实现 KV-Cache 显存与 FLOPs 估算器并验证增量解码数值等价性。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 1,
       "date": "2026-12-25",

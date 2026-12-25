@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-25T07:14:31Z",
+  "updated_at": "2026-12-25T23:12:37Z",
   "source_urls": {
+    "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": "2026-12-26",
+    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0": "2026-12-26",
+    "https://openai.com/index/openai-safety-cases-update": "2026-12-26",
+    "https://openai.com/index/introducing-gpt-6-2-cyber": "2026-12-26",
     "https://github.com/ollama/ollama/releases/tag/v0.40.26": "2026-12-25",
     "https://github.com/anthropics/claude-code/releases/tag/v2.1.358": "2026-12-25",
     "https://openai.com/index/surprising-agent-behavior-in-eim1": "2026-12-25",
@@ -10,10 +14,13 @@
     "2612.32186": "2026-12-25"
   },
   "github_repos": {
+    "qwenlm/flashqla": "2026-12-26",
+    "deepseek-ai/deepinfer": "2026-12-26",
     "rasbt/llms-from-scratch": "2026-12-25",
     "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
+    "m1-kvcache": "2026-12-26",
     "m1-attention": "2026-12-25"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T07:14:31Z",
-  "published_count": 1,
+  "updated_at": "2026-12-25T23:12:37Z",
+  "published_count": 2,
   "total_topics": 32,
   "hot_labs_count": 0,
   "modules": [
@@ -87,8 +87,16 @@
             "区分 Prefill 与 Decode 两个阶段的计算瓶颈",
             "编写纯 Python 估算器对比有/无 KV-Cache 的 FLOPs 与显存占用"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-26",
+            "issue_number": 2,
+            "title": "KV-Cache 推理加速与显存占用计算器",
+            "type": "mini_project",
+            "difficulty": "进阶",
+            "code_verified": true,
+            "summary": "周末 1–2 小时迷你项目：用纯 Python 标准库搭建 KV-Cache 显存与 FLOPs 估算器，定量区分 Prefill（计算密集）与 Decode（访存密集）两个阶段，对比 MHA vs GQA、BF16 vs FP8 vs INT4/NVFP4 的显存账本，并用微型张量实验严格校验有/无 KV-Cache 的自回归解码输出数值等价。"
+          }
         }
       ]
     },
