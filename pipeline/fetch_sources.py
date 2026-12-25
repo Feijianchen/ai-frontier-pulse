@@ -700,8 +700,7 @@ def build_candidates_markdown(payload: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
-    """Fetch pre-fetched primary sources snapshot from GitHub Actions sources-cache branch."""
+def _try_load_sources_cache_once(date_str: str) -> dict[str, Any] | None:
     raw_url = (
         f"https://raw.githubusercontent.com/Feijianchen/ai-frontier-pulse/"
         f"sources-cache/snapshots/{date_str}/raw_sources.json"
@@ -715,10 +714,10 @@ def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
         pass
 
     # Fallback via git fetch (works reliably even in GitHub-only sandbox proxies;
-    # single-branch clones populate FETCH_HEAD unless a refspec is passed)
+    # '+' forces update of orphan sources-cache branch and single-branch clones populate FETCH_HEAD)
     try:
         res_fetch = subprocess.run(
-            ["git", "fetch", "origin", "sources-cache:refs/remotes/origin/sources-cache", "--depth=1"],
+            ["git", "fetch", "origin", "+sources-cache:refs/remotes/origin/sources-cache", "--depth=1"],
             cwd=str(ROOT_DIR),
             capture_output=True,
             text=True,
@@ -740,6 +739,39 @@ def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
                     parsed = json.loads(res_show.stdout)
                     if isinstance(parsed, dict) and parsed.get("date") == date_str:
                         return parsed
+    except Exception:
+        pass
+    return None
+
+
+def fetch_sources_cache_snapshot(date_str: str) -> dict[str, Any] | None:
+    """Fetch pre-fetched primary sources snapshot from GitHub Actions sources-cache branch.
+
+    If today's snapshot is not yet published (e.g. delayed GitHub Actions cron),
+    automatically trigger fetch-sources.yml via gh CLI and poll briefly.
+    """
+    cached = _try_load_sources_cache_once(date_str)
+    if cached:
+        return cached
+
+    try:
+        import time
+        print(f"[fetch_sources] No sources-cache snapshot for {date_str} yet; attempting on-demand gh workflow trigger...")
+        res = subprocess.run(
+            ["gh", "workflow", "run", "fetch-sources.yml"],
+            cwd=str(ROOT_DIR),
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        if res.returncode == 0:
+            for attempt in range(1, 5):
+                time.sleep(8)
+                cached = _try_load_sources_cache_once(date_str)
+                if cached:
+                    print(f"[fetch_sources] On-demand sources-cache snapshot ready on poll #{attempt}!")
+                    return cached
     except Exception:
         pass
     return None

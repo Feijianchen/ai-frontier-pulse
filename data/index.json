@@ -4,18 +4,50 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-21T05:46:46Z",
-  "latest_date": "2026-12-21",
+  "updated_at": "2026-12-25T07:01:58Z",
+  "latest_date": "2026-12-24",
   "totals": {
-    "issues": 1,
-    "vendor_news": 4,
-    "papers": 1,
-    "github_projects": 2,
-    "labs_published": 1,
-    "hot_labs_published": 0,
+    "issues": 3,
+    "vendor_news": 12,
+    "papers": 2,
+    "github_projects": 6,
+    "labs_published": 2,
+    "hot_labs_published": 1,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 3,
+      "date": "2026-12-24",
+      "title": "AI Frontier Pulse #2 · Claude 5.6 SDK、GPT-6.2 Cyber、RwR 特征上采样与手写 MHA/GQA 对比",
+      "summary": "追踪 Anthropic Python SDK v2.24.0 新增 claude-opus-5-6 / claude-sonnet-5-6 与 thinking titles（beta）、OpenAI 更新 safety cases 安全评估框架、发布面向漏洞研究与二进制逆向的 GPT-6.2 Cyber，以及 Ollama v0.40.25 升级 mlxrunner 与 llama.cpp b13494；论文栏目处于《Hidden Positives》第 2/2 天停留日；开源精选涵盖 MoE 通信库 DeepEP 与多模型开源编码代理 Qwen Code；动手实验对比手写 MHA / GQA / MQA 并核算 KV-Cache 显存压缩比。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
+    {
+      "issue_number": 2,
+      "date": "2026-12-23",
+      "title": "AI Frontier Pulse #2 · Claude Opus/Sonnet 5.6、Resumption 续写 API 与代码检索隐藏正样本",
+      "summary": "第 2 期（周三热点实验日）：追踪 Anthropic Claude Code v2.1.354 默认接入 Claude Opus 5.6 与 Sonnet 5.6（1M 上下文）、anthropic-sdk-python v2.25.0 新增 Resumption 续写与服务端超时控制、openai-python v3.75.0 新增成本过滤与 429 重试截止时间、以及 Google DeepMind 发布内置安全监督 Agent 早期评估；开启新 2 日论文精读周期，聚焦 HF 榜首代码检索评测论文 Hidden Positives（74 upvotes）；开源精读精选 QwenLM/FlashQLA 与 deepseek-ai/DeepInfer；周三热点动手实验用纯 Python 复现不完整标注导致的排名反转偏差。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 1,
       "date": "2026-12-21",

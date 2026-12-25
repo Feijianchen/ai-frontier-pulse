@@ -1,0 +1,189 @@
+{
+  "issue_number": 2,
+  "date": "2026-12-23",
+  "title": "AI Frontier Pulse #2 · Claude Opus/Sonnet 5.6、Resumption 续写 API 与代码检索隐藏正样本",
+  "summary": "第 2 期（周三热点实验日）：追踪 Anthropic Claude Code v2.1.354 默认接入 Claude Opus 5.6 与 Sonnet 5.6（1M 上下文）、anthropic-sdk-python v2.25.0 新增 Resumption 续写与服务端超时控制、openai-python v3.75.0 新增成本过滤与 429 重试截止时间、以及 Google DeepMind 发布内置安全监督 Agent 早期评估；开启新 2 日论文精读周期，聚焦 HF 榜首代码检索评测论文 Hidden Positives（74 upvotes）；开源精读精选 QwenLM/FlashQLA 与 deepseek-ai/DeepInfer；周三热点动手实验用纯 Python 复现不完整标注导致的排名反转偏差。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261223-anthropic-claude-code-2-1-354",
+      "vendor": "Anthropic",
+      "title": "Claude Code v2.1.354：默认接入 Claude Opus 5.6 与 Sonnet 5.6（1M 上下文）",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "Anthropic 发布 Claude Code v2.1.354，新增 Claude Opus 5.6（claude-opus-5-6，1M 上下文，$4/$20 per Mtok）与 Claude Sonnet 5.6（claude-sonnet-5-6，1M 上下文，$2/$10 per Mtok），两者在大多数套餐与提供商上成为新的默认 Opus/Sonnet 模型。两个模型的默认 effort 均从 medium 开始，此前为 5.5 保存的 effort 级别或 auto-compact 窗口不会自动继承（需通过 /effort 或 /autocompact 重设）；Enterprise 套餐默认关闭 5.6，需管理员开启；Amazon Bedrock 的 Mantle 端点（bedrock-mantle）暂不可用。同版本还新增 sandbox.filesystem.ask（需人工批准才允许沙箱命令访问的路径）、Shift+Up/Down 调节 effort 快捷键、MEMORY.md 超出 200 行或 25KB 加载上限时的启动警告与 /status 提示，并修复了 claude -p --json-schema 在内容过滤中止回复时仍报告成功的回归问题（v2.1.353 引入）。",
+      "why_it_matters": "定价透明的 1M 上下文新一代编码默认模型落地，同时 sandbox.filesystem.ask 与 MEMORY.md 容量告警直接反映了长周期 Agent 工程中权限最小化与上下文预算管理的现实痛点。",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "source_label": "Anthropic GitHub Release v2.1.354",
+      "tags": [
+        "Claude",
+        "AI Agents",
+        "Pricing",
+        "CLI"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261223-anthropic-sdk-python-2-25-0",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.25.0：新增响应续写（Resumption）与服务端超时控制",
+      "change_type": "sdk_update",
+      "date": "2026-12-22",
+      "summary": "Anthropic 发布 Python SDK v2.25.0：通过 resumption-2026-10-08 beta 请求头并启用 resumption，可在响应触及限制停止后继续生成；新增 server_timeout_minutes 控制服务端处理时长，以及 BetaAutoResumeMiddleware 中间件。在流式响应中，启用 resumption 且内容块被截断时，beta content_block_stop 事件的 content_block 现可为 BetaIncompleteContentBlock；beta 类型中的 stop_details 改为 union（读取 refusal 字段前需先判断类型），并新增 schema_enforcement_failed。此外，threads 支持凭 token 恢复轮次，新增 Claude Tag Bundle 创建、重命名及凭据/域名支持，并将示例更新为 Claude Opus 5.6 与 Sonnet 5.6。",
+      "why_it_matters": "长输出与多步推理场景极易触及单次请求时限或输出上限；官方 SDK 将断点续写（BetaIncompleteContentBlock + BetaAutoResumeMiddleware）原语化，是学习高可靠 LLM 客户端状态机与流式协议设计的极佳范例。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "source_label": "Anthropic SDK GitHub Release v2.25.0",
+      "tags": [
+        "SDK",
+        "Streaming",
+        "Resumption"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261223-openai-python-3-75-0",
+      "vendor": "OpenAI",
+      "title": "openai-python v3.75.0：新增成本筛选器、429 重试截止时间与异步计费暂停共享",
+      "change_type": "sdk_update",
+      "date": "2026-12-22",
+      "summary": "OpenAI 发布 Python SDK v3.75.0：API 侧新增模型家族（model family）与 API 来源成本筛选器（#4434），并支持通过已保存的 request ID 或图像引用执行图像编辑（#4543）。可靠性方面，embeddings 支持在异步 worker 间共享已验证的计费暂停状态（#4528），为服务端指示的 429 重试设置截止时间（#4544），修复 Responses 工具运行器在取消后仍继续重试的问题（#4534），并用 anyOf 编码互不相交的 Pydantic tagged union（#4531）。同时补充了 Responses 限流协同、embedding/Responses 计费暂停共享等并发示例。",
+      "why_it_matters": "生产级 AI 应用的大部分故障来自并发重试风暴、账单限流扩散与结构化 Schema 兼容问题；读一下 v3.75.0 的 PR 变更清单，能直观理解工业界 SDK 在客户端韧性上关注的细节。",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
+      "source_label": "OpenAI Python SDK Release v3.75.0",
+      "tags": [
+        "SDK",
+        "Reliability",
+        "API"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261223-deepmind-security-oversight",
+      "vendor": "Google DeepMind",
+      "title": "Bringing real-time security oversight to AI agents",
+      "change_type": "research",
+      "date": "2026-12-22",
+      "summary": "Google DeepMind 在官方博客发布关于其内置安全监督智能体（built-in security oversight agent）的早期评估文章。根据官方 RSS 摘要，该文探讨了为 AI Agents 引入实时安全监督机制的初步评估结果。",
+      "why_it_matters": "随着自主 Agent 接入代码执行、浏览器与外部工具，单靠前置静态提示词已不足以防控运行期风险；将独立的实时监督 Agent 作为系统级护栏正成为前沿实验室的重点方向。",
+      "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source_label": "Google DeepMind Official Blog",
+      "tags": [
+        "AI Safety",
+        "AI Agents",
+        "Security"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-2612-33656",
+      "arxiv_id": "2612.33656",
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "authors": [
+        "Maria Ivanova",
+        "Vitaly Kadulin",
+        "Dmitrii Babaev"
+      ],
+      "published_at": "2026-12-20",
+      "domain": "RAG & Retrieval",
+      "difficulty": "入门",
+      "reproducibility": "已开源代码（GitHub）",
+      "hf_upvotes": 74,
+      "core_intuition": "文本-代码嵌入模型是现代代码智能系统的基础，但现有代码检索基准存在一个系统性缺陷：它们常把其他合法的替代实现（valid alternative implementations）误当作负样本，导致跨模型对比不稳定并低估模型真实质量。作者对 6 个基准中采样的 11,861 个查询-代码对（query-code pairs）进行了审计，发现被 GPT-5.4 判定为相关的候选中，有 58.9% 至 92.6% 缺失于原始正样本标注中。为消除评估口径不一致，作者提出统一评估协议：由同一个 LLM 评判器（LLM judge）在固定提示词下为每个模型重新标注 Top-10 检索候选，替代原有的异构标注标准。在训练侧，作者利用一个更小的 LLM 监督重排器（reranker）构建了规模为 193M 对（1.93 亿对）的语义筛选代码检索数据集 MegaCode，使代码检索嵌入模型能够超越更大的基线模型。配套开源仓库 MegaCode-Embeddings 提供了预训练、对比微调、对比+KL 混合微调、KL 微调及模型评估对比脚本。",
+      "prerequisites": [
+        "信息检索基础（Recall@K、MRR 等排序指标）",
+        "双塔向量检索与对比学习（Contrastive Learning）概念",
+        "LLM-as-a-Judge 自动化评测与重排器（Reranker）直觉"
+      ],
+      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（74 upvotes），直击做 RAG 和代码搜索课程项目时最容易踩的坑——“离线榜单涨不上去，有时不是模型不行，而是标注集漏掉了等价答案”。它同时给出了评测侧（统一 LLM 重标注 Top-10）和训练侧（193M 对语义筛选数据集）的务实解法，非常适合本科生结合今天的周三热点实验吃透。",
+      "paper_url": "https://arxiv.org/abs/2612.33656",
+      "hf_url": "https://huggingface.co/papers/2612.33656",
+      "code_url": "https://github.com/GigaCode-AI/MegaCode-Embeddings"
+    }
+  ],
+  "github_projects": [
+    {
+      "id": "repo-qwenlm-flashqla",
+      "full_name": "QwenLM/FlashQLA",
+      "name": "FlashQLA",
+      "repo_url": "https://github.com/QwenLM/FlashQLA",
+      "stars": 798,
+      "forks": 100,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-22T10:40:17Z",
+      "domain": "Inference & Systems",
+      "summary": "Qwen 团队开源的高性能线性注意力（linear attention）算子库，基于 TileLang 构建。面向 GDN（Gated DeltaNet）Chunked Prefill 的前向与反向过程进行算子融合与代数重构，在单张 NVIDIA Hopper 或 Blackwell GPU 上相对 FLA Triton 内核实现 1.7–3.1x 前向加速和最高 4.4x 反向加速；在 8 卡、最高 1M tokens 上下文下，双层上下文并行（Dual CP）相对 FLA KCP 实现最高 4.8x 前向加速和 4.4x 前后向联合加速。",
+      "why_interesting": "随着长上下文与混合线性注意力架构日益普及，除了标准 Softmax Attention，理解分块 Gated Delta Rule 与上下文并行（inter/intra 两级 CP）正成为大模型系统方向的重要基本功；该项目代码结构紧凑，还附带完整的纯参考实现与单测，学习曲线友好。",
+      "study_points": [
+        "先看 tests/ref_gdr.py 与 tests/ref_cp.py，用参考实现搞懂 Gated Delta Rule 与跨卡/卡内两级 CP 的数学语义",
+        "浏览 flash_qla/ops/gated_delta_rule/chunk/ 下的 hopper/、blackwell/、blackwell_sm120/、cp/ 与 warmup.py，对照不同 GPU 架构的 TileLang 内核组织",
+        "阅读 README 中的 v0.1.4 更新说明，了解 TF32x3/FP32 数值修正与 ZigZag 负载均衡思路，并对照 tests/test_cp_kernels.py 与 tests/test_cp_zigzag_e2e.py",
+        "查看 docs/Userguide_Zhenwu-M890P.md 与 benchmark/ 目录，理解跨硬件后端适配与性能评测组织方式"
+      ]
+    },
+    {
+      "id": "repo-deepseek-ai-deepinfer",
+      "full_name": "deepseek-ai/DeepInfer",
+      "name": "DeepInfer",
+      "repo_url": "https://github.com/deepseek-ai/DeepInfer",
+      "stars": 28204,
+      "forks": 3545,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:18:04Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的生产级大模型离线推理框架，当前支持 DeepSeek-V4.1-Flash（NVIDIA SM100 GPU 与华为昇腾 950 NPU aarch64 主机）。集成 FlashMLA、DeepGEMM、DeepEP、TileKernels、DeepSelect 及自定义 TileLang 算子，支持 Attention DP/平衡 CP、MoE EP+EPLB、DSpark 与置信度调度验证、SWA 有界重放、异步调度、批不变推理（DEEPINFER_BATCH_INVARIANT=1）、确定性采样及结构化输出；注：该开源版不包含 KV cache 系统、完整的 VE/Prefill/Decode 分离调度及 DP 副本负载均衡。",
+      "why_interesting": "极少有机会直接看到支撑前沿大模型大规模线上服务的真实推理引擎架构；尤其“批不变推理（batch-invariant inference）”与“确定性采样”特性，对做可复现评测和推理系统课程设计极具参考价值。",
+      "study_points": [
+        "先读 doc/inference_deployment_qa.md，把握完整线上部署架构中开源部分与外部组件（KV cache 系统、PD 分离、负载均衡）的边界",
+        "阅读 deepinfer/engine/llm_engine.py、arg_utils.py 与 stats_logger.py，理解异步调度（CPU 调度与设备执行重叠）的主循环结构",
+        "浏览 deepinfer/model_executor/layers/tilelang_ops/（如 dflash.py、fused_sample.py、load_paged_kv_cache.py、structure_output.py、swa_index.py），了解高层引擎如何组织 TileLang 自定义算子",
+        "运行或阅读 examples/offline_inference.py、examples/_structured_output.py 与 examples/benchmark.py，学习结构化输出约束与吞吐评测入口"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-20261223-hot-hidden-positives-eval",
+    "curriculum_id": "hot-2026-12-23-hidden-positives-eval",
+    "module_name": "热点专题实验 · 结合今日 HF 榜首论文",
+    "title": "复现 Hidden Positives 偏差：不完整标注如何低估代码检索模型",
+    "type": "hot_topic_lab",
+    "difficulty": "入门",
+    "summary": "结合今日 HF Daily Papers 榜首论文 Hidden Positives (arXiv:2612.33656)，用零依赖纯 Python 构建合成代码检索评测实验：定量演示当基准只标注了部分正样本、却将其他等价正确实现误作负样本时，原始标签上的 Hit@1/MRR@5 会如何系统性低估泛化更强的模型并造成排名反转（ranking inversion），以及统一重标注（unified judge re-annotation）如何恢复真实排序。",
+    "concepts": [
+      "Hidden Positives（假阴性标注偏差）：候选实现语义正确，却因不在原始正样本集合中被误计为负样本",
+      "Hidden Positive Rate（漏标率）：Top-K 真实相关候选中缺失于原始标注集的比例",
+      "Hit@K / P@K / MRR@K（Mean Reciprocal Rank）：衡量检索召回、精度与首条命中排名的经典指标",
+      "Unified Re-annotation（统一重标注协议）：以同一标准重评所有模型 Top-K 候选，消除异构标注导致的排名反转"
+    ],
+    "prerequisites": [
+      "信息检索基础（Hit@K、MRR@K）",
+      "Python 字典与集合运算"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "from dataclasses import dataclass\n\n\n@dataclass\nclass QueryCase:\n    qid: str\n    desc: str\n    original_positives: set[str]  # 原基准已标注的唯一/少量“标准答案”\n    unified_relevant: set[str]    # 统一评判标准下全部语义等价的正确实现\n\n\ndef eval_retriever(\n    cases: list[QueryCase],\n    rankings: dict[str, list[str]],\n    label_attr: str,\n    k: int = 5,\n) -> dict[str, float]:\n    hit1 = hitk = 0\n    mrr_sum = prec_sum = 0.0\n    for c in cases:\n        gold: set[str] = getattr(c, label_attr)\n        top_k = rankings[c.qid][:k]\n        if top_k and top_k[0] in gold:\n            hit1 += 1\n        first_rank = next((i + 1 for i, doc in enumerate(top_k) if doc in gold), None)\n        if first_rank is not None:\n            hitk += 1\n            mrr_sum += 1.0 / first_rank\n        prec_sum += sum(1 for doc in top_k if doc in gold) / k\n    n = len(cases)\n    return {\"Hit@1\": hit1 / n, f\"Hit@{k}\": hitk / n, f\"MRR@{k}\": mrr_sum / n, f\"P@{k}\": prec_sum / n}\n\n\ndef hidden_positive_audit(\n    cases: list[QueryCase],\n    rankings: dict[str, list[str]],\n    k: int = 5,\n) -> tuple[int, int, float]:\n    \"\"\"统计 Top-K 中被统一标准判为相关、却缺失于原始标注集的“隐藏正样本”比例。\"\"\"\n    judged_rel = 0\n    missing_from_orig = 0\n    for c in cases:\n        for doc in rankings[c.qid][:k]:\n            if doc in c.unified_relevant:\n                judged_rel += 1\n                if doc not in c.original_positives:\n                    missing_from_orig += 1\n    rate = (missing_from_orig / judged_rel) if judged_rel else 0.0\n    return missing_from_orig, judged_rel, rate\n\n\ndef main() -> None:\n    # 合成教学示例数据（非论文实测值），演示不完整正样本如何造成排名反转\n    cases = [\n        QueryCase(\"q1\", \"反转链表\", {\"ll_iter\"}, {\"ll_iter\", \"ll_rec\", \"ll_stack\"}),\n        QueryCase(\"q2\", \"二分查找\", {\"bs_iter\"}, {\"bs_iter\", \"bs_rec\", \"bs_bisect\"}),\n        QueryCase(\"q3\", \"去重保序\", {\"dedup_set\"}, {\"dedup_set\", \"dedup_dict\", \"dedup_seen\"}),\n        QueryCase(\"q4\", \"JSON解析\", {\"json_std\"}, {\"json_std\", \"json_stream\", \"json_safe\"}),\n        QueryCase(\"q5\", \"LRU缓存\", {\"lru_odict\"}, {\"lru_odict\", \"lru_dll\", \"lru_decor\"}),\n    ]\n    # Model A：偏重表面词面模板，容易命中原基准 canonical 实现，但其余候选为噪声\n    model_a = {\n        \"q1\": [\"ll_iter\", \"noise_1\", \"noise_2\", \"noise_3\", \"noise_4\"],\n        \"q2\": [\"noise_1\", \"bs_iter\", \"noise_2\", \"noise_3\", \"noise_4\"],\n        \"q3\": [\"dedup_set\", \"noise_1\", \"noise_2\", \"noise_3\", \"noise_4\"],\n        \"q4\": [\"noise_1\", \"json_std\", \"noise_2\", \"noise_3\", \"noise_4\"],\n        \"q5\": [\"noise_1\", \"lru_odict\", \"noise_2\", \"noise_3\", \"noise_4\"],\n    }\n    # Model B：语义泛化更强，前排返回多个合法替代实现，但原基准未标注这些等价答案\n    model_b = {\n        \"q1\": [\"ll_rec\", \"ll_stack\", \"noise_1\", \"ll_iter\", \"noise_2\"],\n        \"q2\": [\"bs_bisect\", \"bs_rec\", \"bs_iter\", \"noise_1\", \"noise_2\"],\n        \"q3\": [\"dedup_dict\", \"dedup_seen\", \"noise_1\", \"noise_2\", \"dedup_set\"],\n        \"q4\": [\"json_safe\", \"json_stream\", \"noise_1\", \"json_std\", \"noise_2\"],\n        \"q5\": [\"lru_dll\", \"lru_decor\", \"noise_1\", \"lru_odict\", \"noise_2\"],\n    }\n\n    print(\"[说明] 以下为合成教学示例数据，仅演示指标机制，非论文实测值。\")\n    for name, ranks in [(\"Model A (模板偏置)\", model_a), (\"Model B (语义泛化)\", model_b)]:\n        miss, total, rate = hidden_positive_audit(cases, ranks, k=5)\n        orig = eval_retriever(cases, ranks, \"original_positives\", k=5)\n        unif = eval_retriever(cases, ranks, \"unified_relevant\", k=5)\n        print(f\"\\n=== {name} ===\")\n        print(f\"  审计: Top-5 真实相关 {total} 条，其中漏标隐藏正样本 {miss} 条 ({rate:.1%})\")\n        print(f\"  原始标注: Hit@1={orig['Hit@1']:.2f} | Hit@5={orig['Hit@5']:.2f} | MRR@5={orig['MRR@5']:.3f} | P@5={orig['P@5']:.2f}\")\n        print(f\"  统一重标: Hit@1={unif['Hit@1']:.2f} | Hit@5={unif['Hit@5']:.2f} | MRR@5={unif['MRR@5']:.3f} | P@5={unif['P@5']:.2f}\")\n        print(f\"  偏差 ΔMRR@5 = {unif['MRR@5'] - orig['MRR@5']:+.3f}\")\n\n    orig_a = eval_retriever(cases, model_a, \"original_positives\", k=5)[\"MRR@5\"]\n    orig_b = eval_retriever(cases, model_b, \"original_positives\", k=5)[\"MRR@5\"]\n    unif_a = eval_retriever(cases, model_a, \"unified_relevant\", k=5)[\"MRR@5\"]\n    unif_b = eval_retriever(cases, model_b, \"unified_relevant\", k=5)[\"MRR@5\"]\n    print(\"\\n[排名反转结论]\")\n    print(f\"  原始基准胜者: {'Model A' if orig_a > orig_b else 'Model B'} (MRR@5: A={orig_a:.3f} vs B={orig_b:.3f})\")\n    print(f\"  统一重标胜者: {'Model A' if unif_a > unif_b else 'Model B'} (MRR@5: A={unif_a:.3f} vs B={unif_b:.3f})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "extension_tasks": [
+      "把每个查询的 original_positives 扩充为包含 2 个等价实现，观察 Model B 的漏标率与 ΔMRR@5 如何变化。",
+      "增加 NDCG@5（Normalized Discounted Cumulative Gain）计算函数，引入 0/1/2 分级相关性（如等价实现=2、部分相关=1、无关=0）对比 MRR@5 与 NDCG@5 的敏感度。",
+      "思考论文中的潜在偏差：如果统一 LLM 评判器偏好某类代码风格（如更长注释），该如何通过多评判器交叉抽检或人工审计集控制评分偏置？"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[说明] 以下为合成教学示例数据，仅演示指标机制，非论文实测值。\n\n=== Model A (模板偏置) ===\n  审计: Top-5 真实相关 5 条，其中漏标隐藏正样本 0 条 (0.0%)\n  原始标注: Hit@1=0.40 | Hit@5=1.00 | MRR@5=0.700 | P@5=0.20\n  统一重标: Hit@1=0.40 | Hit@5=1.00 | MRR@5=0.700 | P@5=0.20\n  偏差 ΔMRR@5 = +0.000\n\n=== Model B (语义泛化) ===\n  审计: Top-5 真实相关 15 条，其中漏标隐藏正样本 10 条 (66.7%)\n  原始标注: Hit@1=0.00 | Hit@5=1.00 | MRR@5=0.257 | P@5=0.20\n  统一重标: Hit@1=1.00 | Hit@5=1.00 | MRR@5=1.000 | P@5=0.60\n  偏差 ΔMRR@5 = +0.743\n\n[排名反转结论]\n  原始基准胜者: Model A (MRR@5: A=0.700 vs B=0.257)\n  统一重标胜者: Model B (MRR@5: A=0.700 vs B=1.000)"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "已对照 pipeline/.cache/2026-12-23/raw_sources.json（23/23 来源，合并自 GitHub Actions sources-cache 快照）、GitHub Releases API（anthropics/claude-code v2.1.354、anthropics/anthropic-sdk-python v2.25.0、openai/openai-python v3.75.0）与 GitHub Contents/README API（QwenLM/FlashQLA、deepseek-ai/DeepInfer、GigaCode-AI/MegaCode-Embeddings）逐项完成独立核查：4 条 vendor_news 均为官方一手来源（无二手/聚合域名），发布日期、版本号、定价（Opus 5.6 $4/$20、Sonnet 5.6 $2/$10 per Mtok、1M 上下文）及 PR 编号均精确一致（Google DeepMind 仅保留官方 RSS 摘要可核实事实）；1 篇论文（2612.33656，74 upvotes）标题、3 位作者、全部审计/数据集数字（6 个基准、11,861 对、58.9%–92.6%、GPT-5.4、Top-10、193M 对 MegaCode）及代码仓库链接已核实；2 个开源仓库描述、性能数据与 study_points 文件路径均经 API 核实；learning_lab（hot-2026-12-23-hidden-positives-eval）为符合周三计划的纯 Python 零依赖热点实验，明确标注使用合成教学示例数据。无条目因无法核实被丢弃。",
+    "verified_at": "2026-12-22T23:05:20Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
+    "github_verified_count": 2,
+    "papers_verified_count": 1,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

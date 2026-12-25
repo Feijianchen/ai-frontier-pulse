@@ -2,8 +2,8 @@ name: Fetch Primary Sources Cache
 
 on:
   schedule:
-    # 22:45 UTC = 06:45 Asia/Shanghai (15 min before Antigravity Cloud 07:00 CST run)
-    - cron: '45 22 * * *'
+    # 18:00 UTC = 02:00 Asia/Shanghai (5h buffer against GitHub Actions free-tier cron delay)
+    - cron: '0 18 * * *'
   workflow_dispatch:
 
 permissions:

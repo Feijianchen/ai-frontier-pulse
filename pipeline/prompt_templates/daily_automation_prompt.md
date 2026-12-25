@@ -14,5 +14,5 @@ Key requirements:
 4. Perform an independent fact-check pass following `pipeline/prompt_templates/fact_check_checklist.md`. Only cite primary official sources; drop any claim you cannot verify verbatim.
 5. Run `python3 pipeline/verify_issue.py data/issues/<DATE>.json --raw-cache pipeline/.cache/<DATE>/raw_sources.json --sync-github-stats --stamp`. Do NOT proceed or push if verification fails — fix/drop offending items and re-run (max 2 retries).
 6. Run `python3 pipeline/rebuild_indexes.py`.
-7. Commit ONLY changes under `data/`, push to `origin main`, and report the published issue number, counts per section, verification summary, and live GitHub Pages URL (`https://Feijianchen.github.io/ai-frontier-pulse/`).
+7. Commit ONLY changes under `data/`. Try `git push origin main`; if direct push to `main` returns HTTP 403 in the scheduled sandbox, push to branch `pulse/issue-<NUMBER>-<DATE>` and open a PR to `main` with `gh pr create` — `.github/workflows/auto-merge-pulse.yml` will automatically strict-verify, squash-merge, delete the branch, and deploy GitHub Pages. Report the published issue number, counts per section, verification summary, and live GitHub Pages URL (`https://Feijianchen.github.io/ai-frontier-pulse/`).
 ```

@@ -65,11 +65,22 @@ If ANY check fails:
 - Fix or **drop** the offending item (do NOT weaken the verifier).
 - Re-run until exit code is `0` (max 2 retries; if still failing, abort without pushing).
 
-### 7. Rebuild Indexes & Publish
+### 7. Rebuild Indexes & Publish (Direct Push or Auto-Merged `pulse/*` PR)
 ```bash
 python3 pipeline/rebuild_indexes.py
 git add data/
 git commit -m "chore(pulse): publish verified issue #<NUMBER> (<DATE>)"
-git push origin main
 ```
-GitHub Actions (`.github/workflows/deploy-pages.yml`) will automatically rebuild and deploy the live GitHub Pages dashboard.
+- First try pushing directly to `main`:
+  ```bash
+  git push origin main
+  ```
+- **If direct push to `main` is rejected (e.g. HTTP 403 in unattended Antigravity Cloud scheduled sandboxes)**: push to a `pulse/issue-<NUMBER>-<DATE>` branch and open a PR against `main`:
+  ```bash
+  git checkout -b "pulse/issue-<NUMBER>-<DATE>"
+  git push -u origin "pulse/issue-<NUMBER>-<DATE>"
+  gh pr create --base main --head "pulse/issue-<NUMBER>-<DATE>" \
+    --title "chore(pulse): publish verified issue #<NUMBER> (<DATE>)" \
+    --body "Automated verified issue #<NUMBER> (<DATE>). Only data/ is modified."
+  ```
+  `.github/workflows/auto-merge-pulse.yml` will automatically enforce the `data/`-only security gate, run full `--strict-live` verification, squash-merge into `main`, delete the branch, and deploy GitHub Pages!

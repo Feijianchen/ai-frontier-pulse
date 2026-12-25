@@ -1,10 +1,38 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "count": 1,
+  "updated_at": "2026-12-25T07:01:58Z",
+  "count": 2,
   "domains": [
-    "AI Agents & Tool Use"
+    "AI Agents & Tool Use",
+    "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "paper-2612-33656",
+      "arxiv_id": "2612.33656",
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+      "authors": [
+        "Maria Ivanova",
+        "Vitaly Kadulin",
+        "Dmitrii Babaev"
+      ],
+      "published_at": "2026-12-20",
+      "domain": "RAG & Retrieval",
+      "difficulty": "入门",
+      "reproducibility": "已开源代码（GitHub）",
+      "hf_upvotes": 74,
+      "core_intuition": "文本-代码嵌入模型是现代代码智能系统的基础，但现有代码检索基准存在一个系统性缺陷：它们常把其他合法的替代实现（valid alternative implementations）误当作负样本，导致跨模型对比不稳定并低估模型真实质量。作者对 6 个基准中采样的 11,861 个查询-代码对（query-code pairs）进行了审计，发现被 GPT-5.4 判定为相关的候选中，有 58.9% 至 92.6% 缺失于原始正样本标注中。为消除评估口径不一致，作者提出统一评估协议：由同一个 LLM 评判器（LLM judge）在固定提示词下为每个模型重新标注 Top-10 检索候选，替代原有的异构标注标准。在训练侧，作者利用一个更小的 LLM 监督重排器（reranker）构建了规模为 193M 对（1.93 亿对）的语义筛选代码检索数据集 MegaCode，使代码检索嵌入模型能够超越更大的基线模型。配套开源仓库 MegaCode-Embeddings 提供了预训练、对比微调、对比+KL 混合微调、KL 微调及模型评估对比脚本。",
+      "prerequisites": [
+        "信息检索基础（Recall@K、MRR 等排序指标）",
+        "双塔向量检索与对比学习（Contrastive Learning）概念",
+        "LLM-as-a-Judge 自动化评测与重排器（Reranker）直觉"
+      ],
+      "why_it_matters": "这篇论文是今日 HF Daily Papers 榜首（74 upvotes），直击做 RAG 和代码搜索课程项目时最容易踩的坑——“离线榜单涨不上去，有时不是模型不行，而是标注集漏掉了等价答案”。它同时给出了评测侧（统一 LLM 重标注 Top-10）和训练侧（193M 对语义筛选数据集）的务实解法，非常适合本科生结合今天的周三热点实验吃透。",
+      "paper_url": "https://arxiv.org/abs/2612.33656",
+      "hf_url": "https://huggingface.co/papers/2612.33656",
+      "code_url": "https://github.com/GigaCode-AI/MegaCode-Embeddings",
+      "issue_date": "2026-12-23",
+      "issue_number": 2
+    },
     {
       "id": "paper-2612-28817",
       "arxiv_id": "2612.28817",

@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-21T05:46:46Z",
-  "published_count": 1,
+  "updated_at": "2026-12-25T07:01:58Z",
+  "published_count": 2,
   "total_topics": 32,
-  "hot_labs_count": 0,
+  "hot_labs_count": 1,
   "modules": [
     {
       "id": "m1",
@@ -51,8 +51,16 @@
             "理解多头如何在不同子空间捕捉语义关系",
             "计算 MHA / MQA / GQA 的 KV 参数量与显存压缩比"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-24",
+            "issue_number": 3,
+            "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
+            "type": "micro_lab",
+            "difficulty": "入门",
+            "code_verified": true,
+            "summary": "在上一节单头 Scaled Dot-Product Attention 的基础上，用零依赖纯 Python 统一实现 Multi-Head Attention (MHA)、Grouped-Query Attention (GQA) 与 Multi-Query Attention (MQA)。通过代码直接验证：多个注意力头如何在独立投影子空间产生差异化的关注分布，以及共享 KV 头如何按分组比例成倍压缩 KV 参数量与推理期 KV-Cache 显存占用。"
+          }
         },
         {
           "id": "m1-rope",
@@ -638,5 +646,24 @@
       ]
     }
   ],
-  "hot_labs": []
+  "hot_labs": [
+    {
+      "id": "lab-20261223-hot-hidden-positives-eval",
+      "curriculum_id": "hot-2026-12-23-hidden-positives-eval",
+      "module_name": "热点专题实验 · 结合今日 HF 榜首论文",
+      "concepts": [
+        "Hidden Positives（假阴性标注偏差）：候选实现语义正确，却因不在原始正样本集合中被误计为负样本",
+        "Hidden Positive Rate（漏标率）：Top-K 真实相关候选中缺失于原始标注集的比例",
+        "Hit@K / P@K / MRR@K（Mean Reciprocal Rank）：衡量检索召回、精度与首条命中排名的经典指标",
+        "Unified Re-annotation（统一重标注协议）：以同一标准重评所有模型 Top-K 候选，消除异构标注导致的排名反转"
+      ],
+      "issue_date": "2026-12-23",
+      "issue_number": 2,
+      "title": "复现 Hidden Positives 偏差：不完整标注如何低估代码检索模型",
+      "type": "hot_topic_lab",
+      "difficulty": "入门",
+      "code_verified": true,
+      "summary": "结合今日 HF Daily Papers 榜首论文 Hidden Positives (arXiv:2612.33656)，用零依赖纯 Python 构建合成代码检索评测实验：定量演示当基准只标注了部分正样本、却将其他等价正确实现误作负样本时，原始标签上的 Hit@1/MRR@5 会如何系统性低估泛化更强的模型并造成排名反转（ranking inversion），以及统一重标注（unified judge re-annotation）如何恢复真实排序。"
+    }
+  ]
 }
