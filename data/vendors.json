@@ -1,10 +1,11 @@
 {
-  "updated_at": "2026-12-25T23:12:37Z",
-  "count": 8,
+  "updated_at": "2026-12-26T23:17:59Z",
+  "count": 12,
   "vendors": [
     "Anthropic",
     "Ollama",
     "OpenAI",
+    "PyTorch",
     "vLLM"
   ],
   "change_types": [
@@ -16,6 +17,82 @@
     "sdk_release"
   ],
   "items": [
+    {
+      "id": "vn-20261227-openai-python-3750",
+      "vendor": "OpenAI",
+      "title": "openai-python v3.75.0：新增成本过滤、引用图编辑与 429 重试截止时间",
+      "change_type": "sdk_release",
+      "date": "2026-12-22",
+      "summary": "OpenAI 发布 Python SDK v3.75.0（2026-12-22）。主要新增功能包括：API 新增 model family 与 API source 成本过滤器（#4434）、支持按已保存请求 ID 或图像引用执行图像编辑（#4543）、在 embeddings 中跨异步 worker 共享已验证的计费暂停状态（#4528），以及为服务端指定的 429 重试设置截止时间（#4544）。修复项包括：取消操作后停止 Responses tool runner 重试（#4534）、用 `anyOf` 编码互不相交的 Pydantic tagged unions（#4531）。文档同时补充跨 SDK v2/v3 使用 `openai.Timeout` 的说明（#4533）。",
+      "why_it_matters": "生产级 LLM 应用最容易在限流重试、异步计费暂停与取消传播上出现雪崩或账单失控。这份 SDK 更新直接展示了如何把重试截止时间（deadline）和跨 worker 退避状态做成一等工程约束。",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "SDK",
+        "Reliability",
+        "Rate Limit"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-27",
+      "issue_number": 3
+    },
+    {
+      "id": "vn-20261227-anthropic-sdk-2240",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.24.0：接入 claude-opus-5-6 / claude-sonnet-5-6 与 thinking titles (beta)",
+      "change_type": "sdk_release",
+      "date": "2026-12-21",
+      "summary": "Anthropic 发布 Python SDK v2.24.0（2026-12-21）：API 新增 `claude-opus-5-6`、`claude-sonnet-5-6`、`schema_enforcement_failed` 停止原因及 `thinking titles (beta)`；在更多删除响应中加入带资源名的 ID 字段并弃用 `id`；新增 Academy enrollments 支持与消息创建错误码 `cmek_not_approved`；移除删除 Admin API key 的端点；Google Cloud 客户端支持传入 `webhook_key`。文档同时注明邻近 AI 研究可能触发 `frontier_llm` 拒答，并更新了 `frontier_llm` 拒答类别说明。",
+      "why_it_matters": "从 SDK 变更能第一时间看到接口协议的真实演进：结构化输出校验失败被显式建模为 `schema_enforcement_failed` 停止原因，而 `thinking titles (beta)` 则反映了推理过程可读性/前端展示正在成为标准 API 能力。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "SDK",
+        "Claude",
+        "Structured Output"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-27",
+      "issue_number": 3
+    },
+    {
+      "id": "vn-20261227-pytorch-2160",
+      "vendor": "PyTorch",
+      "title": "PyTorch v2.16.0：移除 TorchScript 前端 API、引入全程序预编译与可选 C++ FakeTensor",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "PyTorch 发布 v2.16.0（2026-12-17）。重大变更与亮点包括：移除已弃用的 TorchScript 前端 API（`torch.jit.script`、`trace`、`load`、`save`、`freeze` 等）并拒绝在 `torch.load` 中加载 TorchScript 归档，建议迁移至 `torch.export`、`torch.compile` 或 ExecuTorch（#203621）；`weights_only=True` 的 `torch.load` 现在拒绝旧版非 zipfile 检查点（#204437）；`torch.compiler.precompile` 默认切换为 `DynamoTracer`，可跨越 graph breaks 与形状分支捕获整段程序；可选启用 C++ FakeTensor（`torch._dynamo.config.use_cpp_fake_tensor = True` 或 `CPP_FAKETENSOR=1`），按发布说明可使单算子 FakeTensor 提速约 22x、编译耗时最多减少 30%；此外新增公开 `torch.distributed.functional_collectives`（`torch.distributed.nn.functional` 弃用）、支持 TCPStore TLS 与 NCCL TCP PSK 加密通信、支持用 Python 编写 `dist.BackendBase` 进程组后端及 Mooncake 单边传输后端、为 AOTInductor 增加 `run_with_lazy_cuda_graphs`，并提供 CUDA 13.5（默认 13.2）与 ROCm 10.1/10.2 wheels。",
+      "why_it_matters": "这是 AI 专业学生必须跟上的底层框架分水岭：TorchScript 前端正式退场，`torch.compile` + `torch.export` 成为编译与部署核心主线（移动端/边缘侧配合 ExecuTorch）。理解 FakeTensor 形状推导和全程序预编译，能帮你看清大模型训练/部署工具链为什么变快。",
+      "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "PyTorch",
+        "Compiler",
+        "Distributed"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-27",
+      "issue_number": 3
+    },
+    {
+      "id": "vn-20261227-ollama-04024",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.24：本地支持 Ai2 MolmoWeb2 浏览器智能体与 `ollama launch pi`",
+      "change_type": "agent_tooling",
+      "date": "2026-12-17",
+      "summary": "Ollama 发布 v0.40.24（2026-12-17）：本地支持 Ai2 的开放浏览器智能体家族 `molmoweb2`（含 2B、4B、9B 和 27B 规格），通过读取截图完成网页任务（需配合 Ai2 的 Chrome 扩展运行）；`Clef 2` 现已支持 Windows 和 Linux（#20602）；`ollama launch pi` 可通过 Ollama 插件配置 Pi（#19798）；并改进 OpenAI 兼容 API 的工具调用可靠性（#20564、#20587）、修复 Qwen 在未请求工具却输出畸形 tool call 时报错的问题（#20597），以及修复 Apple silicon 上 Qwen4 搭配草稿模型加载崩溃的问题（#20592）。",
+      "why_it_matters": "值得留意两个信号：一是视觉驱动的本地浏览器 Agent 已经覆盖 2B–27B 轻重尺寸，二是 `ollama launch pi` 直接降低了本地运行开源 Pi 编码智能体的门槛——正好和今天精读论文《RSIBench》测试的 Pi Harness 呼应。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Local LLM",
+        "Browser Agent",
+        "Pi"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-27",
+      "issue_number": 3
+    },
     {
       "id": "vn-20261226-vllm-0360",
       "vendor": "vLLM",

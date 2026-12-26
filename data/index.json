@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-25T23:12:37Z",
-  "latest_date": "2026-12-26",
+  "updated_at": "2026-12-26T23:17:59Z",
+  "latest_date": "2026-12-27",
   "totals": {
-    "issues": 2,
-    "vendor_news": 8,
-    "papers": 1,
-    "github_projects": 4,
+    "issues": 3,
+    "vendor_news": 12,
+    "papers": 2,
+    "github_projects": 6,
     "labs_published": 2,
-    "hot_labs_published": 0,
+    "hot_labs_published": 1,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 3,
+      "date": "2026-12-27",
+      "title": "周日热点期：RSIBench 递归自改进基准、PyTorch v2.16.0 移除 TorchScript 与插件化 Agent Harness",
+      "summary": "正式第 3 期（2026-12-27，周日）：追踪 4 条一手官方发布（OpenAI Python SDK v3.75.0、Anthropic Python SDK v2.24.0、PyTorch v2.16.0 与 Ollama v0.40.24）；开启新一轮 2 天论文精读周期（Day 1/2），精选 HF Daily Papers 榜首《RSIBench: Can AI Agents Improve Their Own Harnesses?》（`2612.41450`，180 upvotes）；开源推荐 `deepseek-ai/deepseek-harness` 与 `deepseek-ai/DeepJIT`；周日热点专题实验室 `hot-2026-12-27-rsi-harness-gate` 用纯 Python 复现 RSIBench 的 Shared-6 可编辑面守卫与 `avg@3` 贪心选择门控，直观演示训练集收益与留出测试集泛化落差。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 2,
       "date": "2026-12-26",
