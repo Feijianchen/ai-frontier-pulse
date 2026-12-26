@@ -1,11 +1,54 @@
 {
-  "updated_at": "2026-12-25T23:12:37Z",
-  "count": 4,
+  "updated_at": "2026-12-26T23:17:59Z",
+  "count": 6,
   "domains": [
+    "AI Agents & Tool Use",
     "Inference & Systems",
     "ML Foundations"
   ],
   "items": [
+    {
+      "id": "repo-deepseek-ai-deepseek-harness",
+      "full_name": "deepseek-ai/deepseek-harness",
+      "name": "deepseek-harness",
+      "repo_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "stars": 300727,
+      "forks": 37918,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-26T16:13:33Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "DeepSeek AI 开源的 Agent Harness（`dsh`，当前为 developer preview，迭代快且存在不兼容更新）。采用 “everything-is-a-plugin” 架构并基于 Cordis 构建，连模型适配器、工具注册表、会话日志和 Agent 主循环本身都是可替换插件。运行配置通过有序层叠的 profile 与 bundle 组合（`dsh --profile web --dump-config` 可查看完整配置树），并提供 CLI、Web、Electron 桌面端及 TypeScript/Python SDK 入口。",
+      "why_interesting": "今天精读论文《RSIBench》把 Agent Harness 当作可演化的软件工程对象；打开 `deepseek-ai/deepseek-harness`，就能直接看到一线开源团队如何把 prompt、tools、MCP、skills 与 agent loop 彻底解耦为可插拔的组合树。",
+      "study_points": [
+        "先读 `docs/architecture.md`，理解 Cordis 插件模型以及 `profile`、`bundle` 与补丁层叠的启动顺序",
+        "浏览 `packages/core/` 下的 `agent-loop`、`system-prompt`、`tool-registry-native` 与 `tool-registry-ptc`，对照两种工具注册方式",
+        "查看 `packages/mcp/` 与 `packages/skill/`，观察 MCP 客户端与 Skill 文件系统如何作为独立插件挂载"
+      ],
+      "issue_date": "2026-12-27",
+      "issue_number": 3
+    },
+    {
+      "id": "repo-deepseek-ai-deepjit",
+      "full_name": "deepseek-ai/DeepJIT",
+      "name": "DeepJIT",
+      "repo_url": "https://github.com/deepseek-ai/DeepJIT",
+      "stars": 508,
+      "forks": 104,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-22T05:27:46Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的轻量级纯头文件（header-only）C++20 JIT 运行时，同时支持 NVIDIA CUDA GPU（NVCC 编译 CUBIN + CUDA Driver API 加载）与华为昇腾 Ascend NPU（Bisheng/ld.lld 编译链接 + ACL 加载）。双后端共享惰性初始化、源码/头文件/编译器选项哈希、内存与磁盘缓存（支持跨用户/跨节点共享目录、SGID 权限、`fsync` 与原子目录重命名）及 `DJ_FS_TIMEOUT_MS` 超时回退机制，并支持绑定 PyTorch 当前 CUDA 或 `torch_npu` 流及通过 pybind11 暴露 `get_jit()`。",
+      "why_interesting": "与今天发布的 `PyTorch v2.16.0` 编译栈升级形成绝佳互补：代码体积小、结构清晰，能帮对 AI 系统方向感兴趣的同学亲眼看懂“多后端算子运行时编译 + 分布式原子磁盘缓存 + PyTorch 稳定 ABI 集成”到底是怎么用现代 C++20 写出来的。",
+      "study_points": [
+        "先看 `include/deep_jit/runtime/`（`config.hpp`、`precompiler.hpp`、`runtime.hpp`），理解统一的惰性初始化与编译入口",
+        "精读 `include/deep_jit/cache/` 下的 `memory.hpp` 与 `disk.hpp`，学习多进程并发编译时如何用临时目录 + `fsync` + 原子重命名保证缓存一致",
+        "对照 `tests/test_cuda_proj/` 与 `tests/test_ascend_proj/` 两个示例扩展，看懂如何把 header-only 运行时接入 PyTorch 扩展（含 `-DDJ_DISABLE_GIL=1` 选项）"
+      ],
+      "issue_date": "2026-12-27",
+      "issue_number": 3
+    },
     {
       "id": "repo-qwenlm-flashqla",
       "full_name": "QwenLM/FlashQLA",

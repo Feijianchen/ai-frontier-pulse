@@ -1,0 +1,191 @@
+{
+  "issue_number": 3,
+  "date": "2026-12-27",
+  "title": "周日热点期：RSIBench 递归自改进基准、PyTorch v2.16.0 移除 TorchScript 与插件化 Agent Harness",
+  "summary": "正式第 3 期（2026-12-27，周日）：追踪 4 条一手官方发布（OpenAI Python SDK v3.75.0、Anthropic Python SDK v2.24.0、PyTorch v2.16.0 与 Ollama v0.40.24）；开启新一轮 2 天论文精读周期（Day 1/2），精选 HF Daily Papers 榜首《RSIBench: Can AI Agents Improve Their Own Harnesses?》（`2612.41450`，180 upvotes）；开源推荐 `deepseek-ai/deepseek-harness` 与 `deepseek-ai/DeepJIT`；周日热点专题实验室 `hot-2026-12-27-rsi-harness-gate` 用纯 Python 复现 RSIBench 的 Shared-6 可编辑面守卫与 `avg@3` 贪心选择门控，直观演示训练集收益与留出测试集泛化落差。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261227-openai-python-3750",
+      "vendor": "OpenAI",
+      "title": "openai-python v3.75.0：新增成本过滤、引用图编辑与 429 重试截止时间",
+      "change_type": "sdk_release",
+      "date": "2026-12-22",
+      "summary": "OpenAI 发布 Python SDK v3.75.0（2026-12-22）。主要新增功能包括：API 新增 model family 与 API source 成本过滤器（#4434）、支持按已保存请求 ID 或图像引用执行图像编辑（#4543）、在 embeddings 中跨异步 worker 共享已验证的计费暂停状态（#4528），以及为服务端指定的 429 重试设置截止时间（#4544）。修复项包括：取消操作后停止 Responses tool runner 重试（#4534）、用 `anyOf` 编码互不相交的 Pydantic tagged unions（#4531）。文档同时补充跨 SDK v2/v3 使用 `openai.Timeout` 的说明（#4533）。",
+      "why_it_matters": "生产级 LLM 应用最容易在限流重试、异步计费暂停与取消传播上出现雪崩或账单失控。这份 SDK 更新直接展示了如何把重试截止时间（deadline）和跨 worker 退避状态做成一等工程约束。",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "SDK",
+        "Reliability",
+        "Rate Limit"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261227-anthropic-sdk-2240",
+      "vendor": "Anthropic",
+      "title": "anthropic-sdk-python v2.24.0：接入 claude-opus-5-6 / claude-sonnet-5-6 与 thinking titles (beta)",
+      "change_type": "sdk_release",
+      "date": "2026-12-21",
+      "summary": "Anthropic 发布 Python SDK v2.24.0（2026-12-21）：API 新增 `claude-opus-5-6`、`claude-sonnet-5-6`、`schema_enforcement_failed` 停止原因及 `thinking titles (beta)`；在更多删除响应中加入带资源名的 ID 字段并弃用 `id`；新增 Academy enrollments 支持与消息创建错误码 `cmek_not_approved`；移除删除 Admin API key 的端点；Google Cloud 客户端支持传入 `webhook_key`。文档同时注明邻近 AI 研究可能触发 `frontier_llm` 拒答，并更新了 `frontier_llm` 拒答类别说明。",
+      "why_it_matters": "从 SDK 变更能第一时间看到接口协议的真实演进：结构化输出校验失败被显式建模为 `schema_enforcement_failed` 停止原因，而 `thinking titles (beta)` 则反映了推理过程可读性/前端展示正在成为标准 API 能力。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "SDK",
+        "Claude",
+        "Structured Output"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261227-pytorch-2160",
+      "vendor": "PyTorch",
+      "title": "PyTorch v2.16.0：移除 TorchScript 前端 API、引入全程序预编译与可选 C++ FakeTensor",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "PyTorch 发布 v2.16.0（2026-12-17）。重大变更与亮点包括：移除已弃用的 TorchScript 前端 API（`torch.jit.script`、`trace`、`load`、`save`、`freeze` 等）并拒绝在 `torch.load` 中加载 TorchScript 归档，建议迁移至 `torch.export`、`torch.compile` 或 ExecuTorch（#203621）；`weights_only=True` 的 `torch.load` 现在拒绝旧版非 zipfile 检查点（#204437）；`torch.compiler.precompile` 默认切换为 `DynamoTracer`，可跨越 graph breaks 与形状分支捕获整段程序；可选启用 C++ FakeTensor（`torch._dynamo.config.use_cpp_fake_tensor = True` 或 `CPP_FAKETENSOR=1`），按发布说明可使单算子 FakeTensor 提速约 22x、编译耗时最多减少 30%；此外新增公开 `torch.distributed.functional_collectives`（`torch.distributed.nn.functional` 弃用）、支持 TCPStore TLS 与 NCCL TCP PSK 加密通信、支持用 Python 编写 `dist.BackendBase` 进程组后端及 Mooncake 单边传输后端、为 AOTInductor 增加 `run_with_lazy_cuda_graphs`，并提供 CUDA 13.5（默认 13.2）与 ROCm 10.1/10.2 wheels。",
+      "why_it_matters": "这是 AI 专业学生必须跟上的底层框架分水岭：TorchScript 前端正式退场，`torch.compile` + `torch.export` 成为编译与部署核心主线（移动端/边缘侧配合 ExecuTorch）。理解 FakeTensor 形状推导和全程序预编译，能帮你看清大模型训练/部署工具链为什么变快。",
+      "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "PyTorch",
+        "Compiler",
+        "Distributed"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261227-ollama-04024",
+      "vendor": "Ollama",
+      "title": "Ollama v0.40.24：本地支持 Ai2 MolmoWeb2 浏览器智能体与 `ollama launch pi`",
+      "change_type": "agent_tooling",
+      "date": "2026-12-17",
+      "summary": "Ollama 发布 v0.40.24（2026-12-17）：本地支持 Ai2 的开放浏览器智能体家族 `molmoweb2`（含 2B、4B、9B 和 27B 规格），通过读取截图完成网页任务（需配合 Ai2 的 Chrome 扩展运行）；`Clef 2` 现已支持 Windows 和 Linux（#20602）；`ollama launch pi` 可通过 Ollama 插件配置 Pi（#19798）；并改进 OpenAI 兼容 API 的工具调用可靠性（#20564、#20587）、修复 Qwen 在未请求工具却输出畸形 tool call 时报错的问题（#20597），以及修复 Apple silicon 上 Qwen4 搭配草稿模型加载崩溃的问题（#20592）。",
+      "why_it_matters": "值得留意两个信号：一是视觉驱动的本地浏览器 Agent 已经覆盖 2B–27B 轻重尺寸，二是 `ollama launch pi` 直接降低了本地运行开源 Pi 编码智能体的门槛——正好和今天精读论文《RSIBench》测试的 Pi Harness 呼应。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source_label": "GitHub Official Release",
+      "tags": [
+        "Local LLM",
+        "Browser Agent",
+        "Pi"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-2612-41450",
+      "arxiv_id": "2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "authors": [
+        "Yuxuan Zhang",
+        "Haoxiang Cao",
+        "Weicheng Gu",
+        "Weichu Xie",
+        "Hao Zhang",
+        "Yiwen Xie"
+      ],
+      "published_at": "2026-12-24",
+      "domain": "AI Agents & Tool Use",
+      "difficulty": "进阶",
+      "reproducibility": "开源评测基准（Apache-2.0，需 Docker 或 E2B 及模型 API Key）",
+      "hf_upvotes": 180,
+      "core_intuition": "递归自改进（RSI）常被设想为改写模型权重，但在短期内，让冻结权重的模型迭代优化围绕它的 Agent Harness（提示词、规划、工具、钩子、记忆与工作流）是更可验证的路径。RSIBench 在固定模型权重、冻结 `train`/`test` 划分和容器隔离验证器的前提下，测试 CLI 编码智能体（`pi`、`claude-code`、`codex`）能否根据历史执行轨迹改写自己的 Harness 并泛化到未见任务。基准覆盖 6 个容器隔离领域（`terminal`、`crafted-swe`、`frontier`、`science`、`environment-learning`、`repo-reconstruction`），冻结划分共整理 168 道任务（正式默认评测 154 道）。可编辑面分为跨智能体通用的 `Shared-6`（`prompt`、`rules`、`skills`、`hooks`、`mcp`、`workflow`）以及 Pi 独有的 `Pi Source-12`（12 个限定路径的 TypeScript 核心模块），越界修改会被静态守卫拒绝。默认 `direct` 贪心选择在完整 `TRAIN` 集（`avg@3`）上同时满足三条门控才接受新版本：平均奖励严格提升、至少 2 道不同任务严格变好、且没有任何任务从 `3/3` 跌到 `<= 1/3`。搜索结束后才在密封的 `TEST` 集上对 `A_0` 与 `A_last` 做一次 `avg@3` 评测；据 HF Daily Papers 摘要，结果揭示跨任务迁移效果依赖具体模型且并不均衡。",
+      "prerequisites": [
+        "Agent Harness 基本组成（System Prompt / Tools / Hooks / MCP）",
+        "训练集过拟合与密封测试集概念",
+        "Docker 容器隔离与自动化验证直觉"
+      ],
+      "why_it_matters": "位列本期 HF Daily Papers 热度榜首（180 upvotes）。它没有停留在“让 Agent 自己改提示词”的口号上，而是把自改进做成了可审计的科学实验：静态编辑面边界、`avg@3` 防退化门控、基础设施失败与能力失败分离，以及严防泄露的 `TEST` 评测——非常适合大三同学建立严谨的 Agent 评测观。",
+      "paper_url": "https://arxiv.org/abs/2612.41450",
+      "hf_url": "https://huggingface.co/papers/2612.41450",
+      "code_url": "https://github.com/AgentExams/RSIBench"
+    }
+  ],
+  "github_projects": [
+    {
+      "id": "repo-deepseek-ai-deepseek-harness",
+      "full_name": "deepseek-ai/deepseek-harness",
+      "name": "deepseek-harness",
+      "repo_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "stars": 300727,
+      "forks": 37918,
+      "language": "TypeScript",
+      "license": "MIT",
+      "pushed_at": "2026-12-26T16:13:33Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "DeepSeek AI 开源的 Agent Harness（`dsh`，当前为 developer preview，迭代快且存在不兼容更新）。采用 “everything-is-a-plugin” 架构并基于 Cordis 构建，连模型适配器、工具注册表、会话日志和 Agent 主循环本身都是可替换插件。运行配置通过有序层叠的 profile 与 bundle 组合（`dsh --profile web --dump-config` 可查看完整配置树），并提供 CLI、Web、Electron 桌面端及 TypeScript/Python SDK 入口。",
+      "why_interesting": "今天精读论文《RSIBench》把 Agent Harness 当作可演化的软件工程对象；打开 `deepseek-ai/deepseek-harness`，就能直接看到一线开源团队如何把 prompt、tools、MCP、skills 与 agent loop 彻底解耦为可插拔的组合树。",
+      "study_points": [
+        "先读 `docs/architecture.md`，理解 Cordis 插件模型以及 `profile`、`bundle` 与补丁层叠的启动顺序",
+        "浏览 `packages/core/` 下的 `agent-loop`、`system-prompt`、`tool-registry-native` 与 `tool-registry-ptc`，对照两种工具注册方式",
+        "查看 `packages/mcp/` 与 `packages/skill/`，观察 MCP 客户端与 Skill 文件系统如何作为独立插件挂载"
+      ]
+    },
+    {
+      "id": "repo-deepseek-ai-deepjit",
+      "full_name": "deepseek-ai/DeepJIT",
+      "name": "DeepJIT",
+      "repo_url": "https://github.com/deepseek-ai/DeepJIT",
+      "stars": 508,
+      "forks": 104,
+      "language": "C++",
+      "license": "MIT",
+      "pushed_at": "2026-12-22T05:27:46Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的轻量级纯头文件（header-only）C++20 JIT 运行时，同时支持 NVIDIA CUDA GPU（NVCC 编译 CUBIN + CUDA Driver API 加载）与华为昇腾 Ascend NPU（Bisheng/ld.lld 编译链接 + ACL 加载）。双后端共享惰性初始化、源码/头文件/编译器选项哈希、内存与磁盘缓存（支持跨用户/跨节点共享目录、SGID 权限、`fsync` 与原子目录重命名）及 `DJ_FS_TIMEOUT_MS` 超时回退机制，并支持绑定 PyTorch 当前 CUDA 或 `torch_npu` 流及通过 pybind11 暴露 `get_jit()`。",
+      "why_interesting": "与今天发布的 `PyTorch v2.16.0` 编译栈升级形成绝佳互补：代码体积小、结构清晰，能帮对 AI 系统方向感兴趣的同学亲眼看懂“多后端算子运行时编译 + 分布式原子磁盘缓存 + PyTorch 稳定 ABI 集成”到底是怎么用现代 C++20 写出来的。",
+      "study_points": [
+        "先看 `include/deep_jit/runtime/`（`config.hpp`、`precompiler.hpp`、`runtime.hpp`），理解统一的惰性初始化与编译入口",
+        "精读 `include/deep_jit/cache/` 下的 `memory.hpp` 与 `disk.hpp`，学习多进程并发编译时如何用临时目录 + `fsync` + 原子重命名保证缓存一致",
+        "对照 `tests/test_cuda_proj/` 与 `tests/test_ascend_proj/` 两个示例扩展，看懂如何把 header-only 运行时接入 PyTorch 扩展（含 `-DDJ_DISABLE_GIL=1` 选项）"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-hot-2026-12-27-rsi-harness-gate",
+    "curriculum_id": "hot-2026-12-27-rsi-harness-gate",
+    "module_name": "热点专题实验室（周日加餐）",
+    "title": "复现 RSIBench 核心门控：静态可编辑面守卫与 avg@3 贪心选择模拟器",
+    "type": "hot_topic_lab",
+    "difficulty": "进阶",
+    "summary": "周日热点专题实验：紧扣今日 HF Daily Papers 榜首《RSIBench》（`2612.41450`），不依赖任何第三方库，用纯 Python 复现论文中固定权重下的 `Shared-6` 静态可编辑面守卫、`direct` 模式 `avg@3` 贪心接受规则（平均分提升 + 至少 2 道任务改善 + 禁绝 `3/3 -> <= 1/3` 严重退化），并在合成玩具数据上直观观察训练集涨点与密封 `TEST` 集泛化落差。",
+    "concepts": [
+      "静态编辑面守卫（Shared-6）：仅允许修改 `prompt`、`rules`、`skills`、`hooks`、`mcp`、`workflow` 六个资源面；试图篡改模型权重或评测器的候选补丁直接拒绝。",
+      "avg@3 贪心接受门控（direct）：每道任务跑 3 次，只有同时满足 ① 完整 TRAIN 集平均奖励严格增加 ② 至少 2 道不同任务严格改善（防单任务偶发抖动）③ 无任务从 3/3 退化至 <= 1/3 时，新 Harness 才替换当前版本。",
+      "密封留出评测（Sealed TEST）：TEST 集绝不进入 Meta Agent 工作区和筛选台账，只在搜索全部结束后对初始版本 `A_0` 与最终版本 `A_last` 各测一次。",
+      "泛化落差（Generalization Gap）：`TRAIN delta - TEST delta` 越大，说明 Harness 修改越可能过拟合了训练任务特征，而没有形成可迁移的通用工作流。"
+    ],
+    "prerequisites": [
+      "Python dataclass 与集合判断",
+      "训练集 vs 测试集过拟合直觉",
+      "均值与离散计数统计"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "from dataclasses import dataclass\n\n# Illustrative synthetic simulation modeling RSIBench's Shared-6 guard & direct avg@3 gate.\n# NOTE: All task pass counts below are toy educational examples (NOT actual RSIBench scores).\nSHARED_6 = frozenset({\"prompt\", \"rules\", \"skills\", \"hooks\", \"mcp\", \"workflow\"})\n\n@dataclass(frozen=True)\nclass Candidate:\n    name: str\n    edited_surface: str\n    train_hits: tuple[int, ...]  # successes out of 3 trials per TRAIN task\n    test_hits: tuple[int, ...]   # sealed held-out TEST (never seen by selection!)\n\ndef mean_reward(hits: tuple[int, ...], trials: int = 3) -> float:\n    return sum(hits) / (len(hits) * trials)\n\ndef evaluate_candidate(curr_train: tuple[int, ...], cand: Candidate) -> tuple[bool, str]:\n    # 1) Static edit-surface guard: reject out-of-surface edits\n    if cand.edited_surface not in SHARED_6:\n        return False, f\"REJECT (out-of-surface edit: '{cand.edited_surface}')\"\n\n    # 2) Greedy selection (\"direct\"): full TRAIN split (avg@3)\n    curr_mean = mean_reward(curr_train)\n    cand_mean = mean_reward(cand.train_hits)\n    improved = sum(1 for a, b in zip(curr_train, cand.train_hits) if b > a)\n    severe_drops = [i for i, (a, b) in enumerate(zip(curr_train, cand.train_hits)) if a == 3 and b <= 1]\n\n    if cand_mean <= curr_mean:\n        return False, f\"REJECT (mean {cand_mean:.3f} <= {curr_mean:.3f})\"\n    if improved < 2:\n        return False, f\"REJECT (improved_tasks={improved} < 2)\"\n    if severe_drops:\n        return False, f\"REJECT (severe regression 3/3 -> <=1/3 on task idx {severe_drops})\"\n\n    return True, f\"ACCEPT (mean {curr_mean:.3f} -> {cand_mean:.3f}, improved={improved})\"\n\n# Baseline A_0 (6 toy TRAIN tasks, 6 sealed TEST tasks; each score in {0, 1, 2, 3} for avg@3)\nA0 = Candidate(\"A_0 (baseline)\", \"prompt\", train_hits=(3, 1, 0, 1, 2, 0), test_hits=(3, 1, 0, 1, 2, 0))\ncandidates = [\n    Candidate(\"cand_1_weights\", \"model_weights\", train_hits=(3, 3, 3, 3, 3, 3), test_hits=(3, 3, 3, 3, 3, 3)),\n    Candidate(\"cand_2_one_task\", \"prompt\", train_hits=(3, 3, 0, 1, 2, 0), test_hits=(3, 2, 0, 1, 2, 0)),\n    Candidate(\"cand_3_rules\", \"rules\", train_hits=(3, 2, 1, 1, 2, 0), test_hits=(3, 2, 1, 1, 2, 0)),\n    Candidate(\"cand_4_regress\", \"workflow\", train_hits=(1, 3, 2, 2, 2, 1), test_hits=(1, 2, 1, 2, 2, 0)),\n    Candidate(\"cand_5_overfit_skill\", \"skills\", train_hits=(3, 3, 2, 2, 3, 1), test_hits=(3, 2, 1, 1, 2, 0)),\n]\n\ncurrent = A0\nprint(f\"[RSIBench Toy Gate | Shared-6={sorted(SHARED_6)}]\")\nprint(f\"Start {current.name}: train_mean={mean_reward(current.train_hits):.3f} | hits={current.train_hits}\\n\")\n\nfor cand in candidates:\n    accepted, verdict = evaluate_candidate(current.train_hits, cand)\n    print(f\"  {cand.name:<22} | surface={cand.edited_surface:<13} | {verdict}\")\n    if accepted:\n        current = cand\n\nassert current.name == \"cand_5_overfit_skill\", f\"Unexpected final harness: {current.name}\"\n\n# Sealed held-out TEST evaluation (run ONCE after search finishes)\ntrain_gain = mean_reward(current.train_hits) - mean_reward(A0.train_hits)\ntest_gain = mean_reward(current.test_hits) - mean_reward(A0.test_hits)\nprint(f\"\\n[Sealed TEST Evaluation (A_0 vs A_last={current.name})]\")\nprint(f\"  TRAIN: {mean_reward(A0.train_hits):.3f} -> {mean_reward(current.train_hits):.3f} (delta={train_gain:+.3f})\")\nprint(f\"  TEST : {mean_reward(A0.test_hits):.3f} -> {mean_reward(current.test_hits):.3f} (delta={test_gain:+.3f})\")\nprint(f\"  Generalization gap (TRAIN delta - TEST delta) = {train_gain - test_gain:+.3f}\")\n",
+    "extension_tasks": [
+      "把 `direct` 门控改为可配置策略：对比 `severe_drop` 阈值为 `3/3 -> <= 1/3`、`3/3 -> <= 2/3` 和完全关闭时，最终被选中候选及 TEST 得分的变化。",
+      "加入随机种子模拟二项采样噪音：给每道任务设定真实成功概率 `p_i`，观察只跑 `avg@1` vs `avg@3` vs `avg@5` 时误接受退化补丁（false accept rate）的比率。",
+      "阅读 `AgentExams/RSIBench` 仓库的 `README.md` 与 `configs/` 目录，对比真实的 `Shared-6` 静态守卫与你在纯 Python 里模拟的集合检查有何工程差异。",
+      "对比今日推荐仓库 `deepseek-ai/deepseek-harness` 的 `packages/mcp/` 与 `packages/skill/` 插件分层，写下如果把其中某个模块当作可演化面，应该为它配哪些回归单测。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[RSIBench Toy Gate | Shared-6=['hooks', 'mcp', 'prompt', 'rules', 'skills', 'workflow']]\nStart A_0 (baseline): train_mean=0.389 | hits=(3, 1, 0, 1, 2, 0)\n\n  cand_1_weights         | surface=model_weights | REJECT (out-of-surface edit: 'model_weights')\n  cand_2_one_task        | surface=prompt        | REJECT (improved_tasks=1 < 2)\n  cand_3_rules           | surface=rules         | ACCEPT (mean 0.389 -> 0.500, improved=2)\n  cand_4_regress         | surface=workflow      | REJECT (severe regression 3/3 -> <=1/3 on task idx [0])\n  cand_5_overfit_skill   | surface=skills        | ACCEPT (mean 0.500 -> 0.778, improved=5)\n\n[Sealed TEST Evaluation (A_0 vs A_last=cand_5_overfit_skill)]\n  TRAIN: 0.389 -> 0.778 (delta=+0.389)\n  TEST : 0.389 -> 0.500 (delta=+0.111)\n  Generalization gap (TRAIN delta - TEST delta) = +0.278"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2026-12-27/raw_sources.json, live gh api release/README/directory checks, and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items use primary official GitHub releases only (openai/openai-python v3.75.0 published 2026-12-22, anthropics/anthropic-sdk-python v2.24.0 published 2026-12-21, pytorch/pytorch v2.16.0 published 2026-12-17, ollama/ollama v0.40.24 published 2026-12-17); minor wording refined to separate openai-python #4533 docs from bug fixes and soften '唯一主线' to '核心主线' in PyTorch why_it_matters. Day 1/2 paper slot honored with strictly 1 standout paper (RSIBench 2612.41450, 180 HF upvotes, published 2026-12-24, Apache-2.0 code at AgentExams/RSIBench); all task counts (168 curated / 154 formal), domain names, Shared-6 / Pi Source-12 surfaces, and direct avg@3 gate rules match AgentExams/RSIBench README verbatim, and uneven transfer statement is explicitly attributed to HF Daily Papers summary. Both GitHub repos (deepseek-ai/deepseek-harness, deepseek-ai/DeepJIT) and all referenced directory paths verified live via gh api. Sunday hot_topic_lab follows today_plan strictly (curriculum_id=hot-2026-12-27-rsi-harness-gate, type=hot_topic_lab), uses Python stdlib only (dataclasses), and explicitly labels toy pass counts as synthetic educational examples.",
+    "verified_at": "2026-12-26T23:17:54Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
+    "github_verified_count": 2,
+    "papers_verified_count": 1,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

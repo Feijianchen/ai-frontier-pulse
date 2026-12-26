@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-25T23:12:37Z",
+  "updated_at": "2026-12-26T23:17:59Z",
   "source_urls": {
+    "https://github.com/openai/openai-python/releases/tag/v3.75.0": "2026-12-27",
+    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0": "2026-12-27",
+    "https://github.com/pytorch/pytorch/releases/tag/v2.16.0": "2026-12-27",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.24": "2026-12-27",
     "https://github.com/vllm-project/vllm/releases/tag/v0.36.0": "2026-12-26",
     "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0": "2026-12-26",
     "https://openai.com/index/openai-safety-cases-update": "2026-12-26",
@@ -11,15 +15,19 @@
     "https://openai.com/index/gpt-ada-physics": "2026-12-25"
   },
   "arxiv_ids": {
+    "2612.41450": "2026-12-27",
     "2612.32186": "2026-12-25"
   },
   "github_repos": {
+    "deepseek-ai/deepseek-harness": "2026-12-27",
+    "deepseek-ai/deepjit": "2026-12-27",
     "qwenlm/flashqla": "2026-12-26",
     "deepseek-ai/deepinfer": "2026-12-26",
     "rasbt/llms-from-scratch": "2026-12-25",
     "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
+    "hot-2026-12-27-rsi-harness-gate": "2026-12-27",
     "m1-kvcache": "2026-12-26",
     "m1-attention": "2026-12-25"
   }
