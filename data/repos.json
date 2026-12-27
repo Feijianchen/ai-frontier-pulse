@@ -1,12 +1,54 @@
 {
-  "updated_at": "2026-12-26T23:17:59Z",
-  "count": 6,
+  "updated_at": "2026-12-27T23:14:25Z",
+  "count": 8,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
     "ML Foundations"
   ],
   "items": [
+    {
+      "id": "repo-qwenlm-open-computer-use",
+      "full_name": "QwenLM/open-computer-use",
+      "name": "open-computer-use",
+      "repo_url": "https://github.com/QwenLM/open-computer-use",
+      "stars": 393,
+      "forks": 49,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-27T10:19:07Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "从 Qwen Code 拆分出来的独立 Computer Use 与 Browser Use 运行时（0.28 开发快照，非正式稳定版），基于系统无障碍 API 控制 macOS、Linux 与 Windows。仓库包含原生桌面驱动与 MCP（`cua-driver` 0.33.2）、TypeScript/Python SDK、Browser Use SDK、持久化 JavaScript MCP 服务器（`node-repl` 提供 `js` 与 `js_reset` 工具并预加载 `cua`）以及 Chrome 扩展（`chrome-extension` 0.26.7）。",
+      "why_interesting": "相比庞大的端到端框架，这个独立子仓库体量克制、语言分层清晰（Rust 原生驱动 + Node MCP Server + Chrome Bridge + Python/TS SDK），能让你直观读懂 MCP 工具如何桥接真实桌面与浏览器操作，并与今天 DeepMind 的执行期安全监督器形成工程对照。",
+      "study_points": [
+        "先读 `docs/design/standalone-cu-bu.md`，了解该运行时如何从 Qwen Code 主仓解耦为独立包",
+        "查看 `packages/node-repl/src/` 与 `packages/node-repl/README.md`，弄清持久化 JavaScript MCP server 如何暴露 `js` / `js_reset` 会话",
+        "对照 `packages/cua-driver/contract/`、`packages/cua-driver/rust/` 与 `packages/cua-driver/python/`，学习跨语言契约（UniFFI/SDK）的组织方式"
+      ],
+      "issue_date": "2026-12-28",
+      "issue_number": 4
+    },
+    {
+      "id": "repo-deepseek-ai-deepep-ascend",
+      "full_name": "deepseek-ai/DeepEP-Ascend",
+      "name": "DeepEP-Ascend",
+      "repo_url": "https://github.com/deepseek-ai/DeepEP-Ascend",
+      "stars": 395,
+      "forks": 97,
+      "language": "C++",
+      "license": "None",
+      "pushed_at": "2026-12-23T08:47:32Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的面向华为昇腾（Ascend）NPU 的高性能训练与推理通信库，公开 buffer API 与 NVIDIA 版 DeepEP 对齐。核心提供用于 MoE dispatch/combine 的专家并行（EP）all-to-all 通信（含 FP8 dispatch 与延迟 epilogue），并包含开发中面向 PP、CP/DP（Bucket collectives）与 Engram 远端内存访问的通信原语。底层 Ascend C 内核基于 HCOMM、UBMEM 和 URMA 实现，并通过 `third-party/deep_jit`（DeepJIT）在运行时编译。",
+      "why_interesting": "昨天刚推荐过 `deepseek-ai/DeepJIT`，今天顺着调用链就能看到它如何在真实大规模 MoE 通信库里充当运行时编译引擎。对 AI 系统与国产算力栈感兴趣的同学，可以直观对比 MoE `dispatch`/`combine` 的带宽瓶颈与非对称通信特征（README 实测 Ascend 950DT PoC HDK 下 EP8–EP128 的 FP8 dispatch 约 313–375 GB/s，BF16 combine 约 272–347 GB/s）。",
+      "study_points": [
+        "对照 `deep_ep/buffers/`、`deep_ep/comm/` 与 `csrc/python_api.cpp`，看懂 Python API 如何封装底层通信 buffer 与扩展调用",
+        "浏览 `csrc/kernels/` 与 `csrc/comm/`，认识 MoE `dispatch` 与 `combine` 在多卡/多机拓扑上的数据搬运与归约分工",
+        "查看 `tests/ep/`、`tests/pp/`、`tests/bucket/` 与 `tests/engram/`，了解通信原语的性能与正确性测试维度"
+      ],
+      "issue_date": "2026-12-28",
+      "issue_number": 4
+    },
     {
       "id": "repo-deepseek-ai-deepseek-harness",
       "full_name": "deepseek-ai/deepseek-harness",

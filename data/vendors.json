@@ -1,8 +1,11 @@
 {
-  "updated_at": "2026-12-26T23:17:59Z",
-  "count": 12,
+  "updated_at": "2026-12-27T23:14:25Z",
+  "count": 16,
   "vendors": [
     "Anthropic",
+    "Google DeepMind",
+    "Hugging Face",
+    "Liquid AI",
     "Ollama",
     "OpenAI",
     "PyTorch",
@@ -17,6 +20,83 @@
     "sdk_release"
   ],
   "items": [
+    {
+      "id": "vn-20261228-deepmind-cryptanalysis",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 为 Gemini（Carbon / Neon）上线密码分析专项安全护栏",
+      "change_type": "policy_safety",
+      "date": "2026-12-27",
+      "summary": "Google DeepMind 宣布更新 Generative AI Prohibited Use Policy，明确禁止使用模型削弱广泛部署密码体系的安全性，并开始在最新 Gemini 模型（当前为 Carbon 与 Neon）上部署专项护栏，旨在防止其被用于破解主流密码方案、削弱底层困难假设或缩小影响密码安全的计算复杂度类差距。该更新紧随 12 月 2 日 NSA、CISA 与 ONCD 联合发布的加速迁移至后量子加密的公告（DeepMind 与另外 7 家 AI 实验室及互联网公司共同承诺支持迁移）。官方明确说明：防御性安全工作（如迁移到后量子密码、代码安全审查）、教科书与教育层面的密码学学习，以及包括 AlphaProof Code 形式化验证 Signal 协议在内的数学与科学证明均继续受支持；同时正持续迭代以降低双用途误拒。",
+      "why_it_matters": "AI 加速密码分析与防御性安全之间的“双用途边界”正成为前沿模型治理的真实议题。理解护栏具体限制哪类攻击性请求、又如何保留后量子迁移与形式化证明能力，有助于建立务实的 AI Safety 视角。",
+      "source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "AI Safety",
+        "Cryptography",
+        "Gemini"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-28",
+      "issue_number": 4
+    },
+    {
+      "id": "vn-20261228-deepmind-agent-oversight",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 发布 Agent 实时安全监督器评估：混合规则与选择性 AI 推理",
+      "change_type": "research",
+      "date": "2026-12-22",
+      "summary": "Google DeepMind 发布内置实时安全监督器（security oversight agent）的早期评估与技术白皮书（RSS 发布于 2026-12-22，正文页面标注 December 21, 2026）。该方案面向多步自主 Agent 执行时的间接提示注入（prompt injection）威胁，不把安全决策完全交给单一 AI 监控器，而是将绝大多数决策固化在确定性规则代码中，按需调用 Open Source Insights 等安全工具与会话内文件来源追踪，并仅在开放场景选择性触发 AI 推理。目前该系统已保护 Google 内部数千万次实时开发者操作，并开始向 Google Antigravity 的 Auto 模式（命令执行与网页访问）和 Gemini 应用代码执行灰度推送。披露数据显示：对比纯 AI 监控器攻击成功率降低至 1/4（4x fewer attacks）；在 Gray Swan AI 基于 Gemini 3.8 Flash 的评测中结合现有防护后攻击成功率降低近 3 倍（nearly 3x fewer attacks）；在协同多智能体间接提示注入红队测试中成功攻击减半；同时内部实时工作流近 99% 的操作无中断放行。",
+      "why_it_matters": "这是对“静态规则不够灵活、纯 AI 裁判又会被注入绕过”的典型工程折中。它与本周精读的 Agent Harness 主题直接呼应：安全边界最好落在执行期（execution-time）代码护栏与选择性语义审查的组合层上。",
+      "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "Agent Security",
+        "Prompt Injection",
+        "Defense in Depth"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-28",
+      "issue_number": 4
+    },
+    {
+      "id": "vn-20261228-liquid-lfm3-dflash2",
+      "vendor": "Liquid AI",
+      "title": "Liquid AI 发布 LFM3-DFlash2 端侧投机解码草稿模型，手机端提速最高 4.5x",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "Liquid AI 在 Hugging Face 官方博客发布 LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2（各 338.8M 参数），单次前向可草拟后续 15 个 token（block size 16），并基于候选路径总概率动态构建自适应草稿树（draft tree），由目标模型在单次前向中配合修正拒绝采样完成无损验证（输出分布与原目标模型一致）。工程亮点在于：虽然草稿模型基于 BF16 目标模型 rollout 训练，但每个 epoch 按与 4-bit 量化目标模型的实际接受率而非 BF16 验证集 loss 选型。在 batch size 1、推荐采样（temperature 0.1、top-k 50、repetition penalty 1.1）与 4-bit 目标权重实测下：Apple M5 Max（`lfm3-metal`，tree=15，Q4_0 QAD）上 LFM3-1.7B 达 1,353 tok/s（较基线 400 提速 3.4x，文本平均每步接受 5.1 tokens）、LFM3-VL-2B 达 1,283 tok/s（较基线 426 提速 3.0x）；Samsung Galaxy S26 Ultra（Snapdragon NPU，tree=34）上 LFM3-1.7B 达 178 tok/s（较基线 40 提速 4.5x，文本平均每步接受 5.4 tokens）、LFM3-VL-2B 达 195 tok/s（较基线 51 提速 3.8x）。",
+      "why_it_matters": "端侧部署中，量化后的目标模型分布偏移会让常规 BF16 loss 选型失真；改用 4-bit 目标接受率作为模型选择指标，再根据芯片算力/带宽比调节草稿树大小，是后续学习 M2 课程 `m2-speculative`（投机采样）时极佳的工业级对照案例。",
+      "source_url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "source_label": "Hugging Face 官方博客（Liquid AI）",
+      "tags": [
+        "Speculative Decoding",
+        "Edge AI",
+        "Quantization"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-28",
+      "issue_number": 4
+    },
+    {
+      "id": "vn-20261228-hf-tokenizers-v1",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face tokenizers v1.0.0 正式发布：最高提速 50x，99.99% 编码完全一致",
+      "change_type": "infra_release",
+      "date": "2026-12-16",
+      "summary": "Hugging Face 发布 tokenizers v1.0.0（2026-12-16）。在 AMD EPYC 7R13 单线程 `tokbench` 评测下，编码吞吐较上一稳定版 0.23 最高提升 50x；在对 Hub 下载量前 5 万模型的 143 个最常用分词器（覆盖 4,047,185 篇 FineWeb 文档、1,914 种语言，共 578,747,455 次编码）及 120,677 条对话的 parity 测试中，v1 与 0.23.3 有 99.99% 编码得到完全一致的 token ID（1,901 种语言零差异，仅 13 种罕见文字在 BERT 系分词器上因更新 Unicode/标点表存在差异）。核心优化包括：`bitcannon` SIMD 位流预分词器（每次处理 64 字节、用 35.5 KiB 查找表替代运行时 C 依赖 Oniguruma，预分词二进制体积缩小 13x）；`PtrHash` 最小完美哈希词表（Llama 3 的 128,000 基础 token 索引仅占 41.7 KiB）；按首字节分桶的 SIMD 特殊 token 扫描；fold 表与 65,536 槽 Swiss-table 词缓存；内部按合并秩重编号配合 512×512 热点网格（627.7 KiB）及 `<= 24` 字节循环 / 长词优先队列混合 BPE 引擎；64 分片 `ScratchPool` 复用临时缓冲（`encode_into` 稳态零堆分配）。体积与平台方面：Linux/macOS Python wheel 原生库缩小 2.1x、Rust API 加载 Llama 3 内存从 27.1 MiB 降至 9.8 MiB（2.7x），并新增低于 2 MB 的 WebAssembly 绑定 `tokenizers-wasm`；官方同时说明 v1.0.0 暂未开放训练 API，`transformers` 仍沿用 0.23（#2528）。",
+      "why_it_matters": "这篇文章堪称“AI 基础设施里的算法与系统优化合集”：位并行 SIMD、完美哈希、缓存局部性以及按输入长度切换 O(n²) 小数组循环 vs 优先队列的工程权衡，完美连接本科数据结构/计算机体系结构课与 M2 `m2-bpe` 分词原理。",
+      "source_url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "Tokenization",
+        "SIMD",
+        "Rust",
+        "Systems"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-28",
+      "issue_number": 4
+    },
     {
       "id": "vn-20261227-openai-python-3750",
       "vendor": "OpenAI",

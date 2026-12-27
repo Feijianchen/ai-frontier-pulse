@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-26T23:17:59Z",
-  "latest_date": "2026-12-27",
+  "updated_at": "2026-12-27T23:14:25Z",
+  "latest_date": "2026-12-28",
   "totals": {
-    "issues": 3,
-    "vendor_news": 12,
+    "issues": 4,
+    "vendor_news": 16,
     "papers": 2,
-    "github_projects": 6,
-    "labs_published": 2,
+    "github_projects": 8,
+    "labs_published": 3,
     "hot_labs_published": 1,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 4,
+      "date": "2026-12-28",
+      "title": "周一精进期：DeepMind 密码分析与 Agent 实时安全护栏、tokenizers v1.0.0、LFM3-DFlash2 与手写 MHA/GQA",
+      "summary": "正式第 4 期（2026-12-28，周一）：追踪 4 条一手官方发布（Google DeepMind Gemini 密码分析安全护栏、Agent 实时安全监督器白皮书、Liquid AI LFM3-DFlash2 端侧投机解码与 Hugging Face tokenizers v1.0.0）；按 2 天论文精读节奏，今日为 Day 2/2 停留日，界面继续精选《RSIBench》（`2612.41450`）；开源推荐 `QwenLM/open-computer-use` 与 `deepseek-ai/DeepEP-Ascend`；学习实验室按课表推进至 `m1-mha`，用纯 Python 实现统一支持 MHA / GQA / MQA 的分组查询注意力并验证等价性与 KV-Cache 压缩比。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 3,
       "date": "2026-12-27",

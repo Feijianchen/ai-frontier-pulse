@@ -1,0 +1,160 @@
+{
+  "issue_number": 4,
+  "date": "2026-12-28",
+  "title": "周一精进期：DeepMind 密码分析与 Agent 实时安全护栏、tokenizers v1.0.0、LFM3-DFlash2 与手写 MHA/GQA",
+  "summary": "正式第 4 期（2026-12-28，周一）：追踪 4 条一手官方发布（Google DeepMind Gemini 密码分析安全护栏、Agent 实时安全监督器白皮书、Liquid AI LFM3-DFlash2 端侧投机解码与 Hugging Face tokenizers v1.0.0）；按 2 天论文精读节奏，今日为 Day 2/2 停留日，界面继续精选《RSIBench》（`2612.41450`）；开源推荐 `QwenLM/open-computer-use` 与 `deepseek-ai/DeepEP-Ascend`；学习实验室按课表推进至 `m1-mha`，用纯 Python 实现统一支持 MHA / GQA / MQA 的分组查询注意力并验证等价性与 KV-Cache 压缩比。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261228-deepmind-cryptanalysis",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 为 Gemini（Carbon / Neon）上线密码分析专项安全护栏",
+      "change_type": "policy_safety",
+      "date": "2026-12-27",
+      "summary": "Google DeepMind 宣布更新 Generative AI Prohibited Use Policy，明确禁止使用模型削弱广泛部署密码体系的安全性，并开始在最新 Gemini 模型（当前为 Carbon 与 Neon）上部署专项护栏，旨在防止其被用于破解主流密码方案、削弱底层困难假设或缩小影响密码安全的计算复杂度类差距。该更新紧随 12 月 2 日 NSA、CISA 与 ONCD 联合发布的加速迁移至后量子加密的公告（DeepMind 与另外 7 家 AI 实验室及互联网公司共同承诺支持迁移）。官方明确说明：防御性安全工作（如迁移到后量子密码、代码安全审查）、教科书与教育层面的密码学学习，以及包括 AlphaProof Code 形式化验证 Signal 协议在内的数学与科学证明均继续受支持；同时正持续迭代以降低双用途误拒。",
+      "why_it_matters": "AI 加速密码分析与防御性安全之间的“双用途边界”正成为前沿模型治理的真实议题。理解护栏具体限制哪类攻击性请求、又如何保留后量子迁移与形式化证明能力，有助于建立务实的 AI Safety 视角。",
+      "source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "AI Safety",
+        "Cryptography",
+        "Gemini"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261228-deepmind-agent-oversight",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 发布 Agent 实时安全监督器评估：混合规则与选择性 AI 推理",
+      "change_type": "research",
+      "date": "2026-12-22",
+      "summary": "Google DeepMind 发布内置实时安全监督器（security oversight agent）的早期评估与技术白皮书（RSS 发布于 2026-12-22，正文页面标注 December 21, 2026）。该方案面向多步自主 Agent 执行时的间接提示注入（prompt injection）威胁，不把安全决策完全交给单一 AI 监控器，而是将绝大多数决策固化在确定性规则代码中，按需调用 Open Source Insights 等安全工具与会话内文件来源追踪，并仅在开放场景选择性触发 AI 推理。目前该系统已保护 Google 内部数千万次实时开发者操作，并开始向 Google Antigravity 的 Auto 模式（命令执行与网页访问）和 Gemini 应用代码执行灰度推送。披露数据显示：对比纯 AI 监控器攻击成功率降低至 1/4（4x fewer attacks）；在 Gray Swan AI 基于 Gemini 3.8 Flash 的评测中结合现有防护后攻击成功率降低近 3 倍（nearly 3x fewer attacks）；在协同多智能体间接提示注入红队测试中成功攻击减半；同时内部实时工作流近 99% 的操作无中断放行。",
+      "why_it_matters": "这是对“静态规则不够灵活、纯 AI 裁判又会被注入绕过”的典型工程折中。它与本周精读的 Agent Harness 主题直接呼应：安全边界最好落在执行期（execution-time）代码护栏与选择性语义审查的组合层上。",
+      "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "Agent Security",
+        "Prompt Injection",
+        "Defense in Depth"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261228-liquid-lfm3-dflash2",
+      "vendor": "Liquid AI",
+      "title": "Liquid AI 发布 LFM3-DFlash2 端侧投机解码草稿模型，手机端提速最高 4.5x",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "Liquid AI 在 Hugging Face 官方博客发布 LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2（各 338.8M 参数），单次前向可草拟后续 15 个 token（block size 16），并基于候选路径总概率动态构建自适应草稿树（draft tree），由目标模型在单次前向中配合修正拒绝采样完成无损验证（输出分布与原目标模型一致）。工程亮点在于：虽然草稿模型基于 BF16 目标模型 rollout 训练，但每个 epoch 按与 4-bit 量化目标模型的实际接受率而非 BF16 验证集 loss 选型。在 batch size 1、推荐采样（temperature 0.1、top-k 50、repetition penalty 1.1）与 4-bit 目标权重实测下：Apple M5 Max（`lfm3-metal`，tree=15，Q4_0 QAD）上 LFM3-1.7B 达 1,353 tok/s（较基线 400 提速 3.4x，文本平均每步接受 5.1 tokens）、LFM3-VL-2B 达 1,283 tok/s（较基线 426 提速 3.0x）；Samsung Galaxy S26 Ultra（Snapdragon NPU，tree=34）上 LFM3-1.7B 达 178 tok/s（较基线 40 提速 4.5x，文本平均每步接受 5.4 tokens）、LFM3-VL-2B 达 195 tok/s（较基线 51 提速 3.8x）。",
+      "why_it_matters": "端侧部署中，量化后的目标模型分布偏移会让常规 BF16 loss 选型失真；改用 4-bit 目标接受率作为模型选择指标，再根据芯片算力/带宽比调节草稿树大小，是后续学习 M2 课程 `m2-speculative`（投机采样）时极佳的工业级对照案例。",
+      "source_url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "source_label": "Hugging Face 官方博客（Liquid AI）",
+      "tags": [
+        "Speculative Decoding",
+        "Edge AI",
+        "Quantization"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261228-hf-tokenizers-v1",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face tokenizers v1.0.0 正式发布：最高提速 50x，99.99% 编码完全一致",
+      "change_type": "infra_release",
+      "date": "2026-12-16",
+      "summary": "Hugging Face 发布 tokenizers v1.0.0（2026-12-16）。在 AMD EPYC 7R13 单线程 `tokbench` 评测下，编码吞吐较上一稳定版 0.23 最高提升 50x；在对 Hub 下载量前 5 万模型的 143 个最常用分词器（覆盖 4,047,185 篇 FineWeb 文档、1,914 种语言，共 578,747,455 次编码）及 120,677 条对话的 parity 测试中，v1 与 0.23.3 有 99.99% 编码得到完全一致的 token ID（1,901 种语言零差异，仅 13 种罕见文字在 BERT 系分词器上因更新 Unicode/标点表存在差异）。核心优化包括：`bitcannon` SIMD 位流预分词器（每次处理 64 字节、用 35.5 KiB 查找表替代运行时 C 依赖 Oniguruma，预分词二进制体积缩小 13x）；`PtrHash` 最小完美哈希词表（Llama 3 的 128,000 基础 token 索引仅占 41.7 KiB）；按首字节分桶的 SIMD 特殊 token 扫描；fold 表与 65,536 槽 Swiss-table 词缓存；内部按合并秩重编号配合 512×512 热点网格（627.7 KiB）及 `<= 24` 字节循环 / 长词优先队列混合 BPE 引擎；64 分片 `ScratchPool` 复用临时缓冲（`encode_into` 稳态零堆分配）。体积与平台方面：Linux/macOS Python wheel 原生库缩小 2.1x、Rust API 加载 Llama 3 内存从 27.1 MiB 降至 9.8 MiB（2.7x），并新增低于 2 MB 的 WebAssembly 绑定 `tokenizers-wasm`；官方同时说明 v1.0.0 暂未开放训练 API，`transformers` 仍沿用 0.23（#2528）。",
+      "why_it_matters": "这篇文章堪称“AI 基础设施里的算法与系统优化合集”：位并行 SIMD、完美哈希、缓存局部性以及按输入长度切换 O(n²) 小数组循环 vs 优先队列的工程权衡，完美连接本科数据结构/计算机体系结构课与 M2 `m2-bpe` 分词原理。",
+      "source_url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "Tokenization",
+        "SIMD",
+        "Rust",
+        "Systems"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [],
+  "github_projects": [
+    {
+      "id": "repo-qwenlm-open-computer-use",
+      "full_name": "QwenLM/open-computer-use",
+      "name": "open-computer-use",
+      "repo_url": "https://github.com/QwenLM/open-computer-use",
+      "stars": 393,
+      "forks": 49,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-27T10:19:07Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "从 Qwen Code 拆分出来的独立 Computer Use 与 Browser Use 运行时（0.28 开发快照，非正式稳定版），基于系统无障碍 API 控制 macOS、Linux 与 Windows。仓库包含原生桌面驱动与 MCP（`cua-driver` 0.33.2）、TypeScript/Python SDK、Browser Use SDK、持久化 JavaScript MCP 服务器（`node-repl` 提供 `js` 与 `js_reset` 工具并预加载 `cua`）以及 Chrome 扩展（`chrome-extension` 0.26.7）。",
+      "why_interesting": "相比庞大的端到端框架，这个独立子仓库体量克制、语言分层清晰（Rust 原生驱动 + Node MCP Server + Chrome Bridge + Python/TS SDK），能让你直观读懂 MCP 工具如何桥接真实桌面与浏览器操作，并与今天 DeepMind 的执行期安全监督器形成工程对照。",
+      "study_points": [
+        "先读 `docs/design/standalone-cu-bu.md`，了解该运行时如何从 Qwen Code 主仓解耦为独立包",
+        "查看 `packages/node-repl/src/` 与 `packages/node-repl/README.md`，弄清持久化 JavaScript MCP server 如何暴露 `js` / `js_reset` 会话",
+        "对照 `packages/cua-driver/contract/`、`packages/cua-driver/rust/` 与 `packages/cua-driver/python/`，学习跨语言契约（UniFFI/SDK）的组织方式"
+      ]
+    },
+    {
+      "id": "repo-deepseek-ai-deepep-ascend",
+      "full_name": "deepseek-ai/DeepEP-Ascend",
+      "name": "DeepEP-Ascend",
+      "repo_url": "https://github.com/deepseek-ai/DeepEP-Ascend",
+      "stars": 395,
+      "forks": 97,
+      "language": "C++",
+      "license": "None",
+      "pushed_at": "2026-12-23T08:47:32Z",
+      "domain": "Inference & Systems",
+      "summary": "DeepSeek 开源的面向华为昇腾（Ascend）NPU 的高性能训练与推理通信库，公开 buffer API 与 NVIDIA 版 DeepEP 对齐。核心提供用于 MoE dispatch/combine 的专家并行（EP）all-to-all 通信（含 FP8 dispatch 与延迟 epilogue），并包含开发中面向 PP、CP/DP（Bucket collectives）与 Engram 远端内存访问的通信原语。底层 Ascend C 内核基于 HCOMM、UBMEM 和 URMA 实现，并通过 `third-party/deep_jit`（DeepJIT）在运行时编译。",
+      "why_interesting": "昨天刚推荐过 `deepseek-ai/DeepJIT`，今天顺着调用链就能看到它如何在真实大规模 MoE 通信库里充当运行时编译引擎。对 AI 系统与国产算力栈感兴趣的同学，可以直观对比 MoE `dispatch`/`combine` 的带宽瓶颈与非对称通信特征（README 实测 Ascend 950DT PoC HDK 下 EP8–EP128 的 FP8 dispatch 约 313–375 GB/s，BF16 combine 约 272–347 GB/s）。",
+      "study_points": [
+        "对照 `deep_ep/buffers/`、`deep_ep/comm/` 与 `csrc/python_api.cpp`，看懂 Python API 如何封装底层通信 buffer 与扩展调用",
+        "浏览 `csrc/kernels/` 与 `csrc/comm/`，认识 MoE `dispatch` 与 `combine` 在多卡/多机拓扑上的数据搬运与归约分工",
+        "查看 `tests/ep/`、`tests/pp/`、`tests/bucket/` 与 `tests/engram/`，了解通信原语的性能与正确性测试维度"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-m1-mha",
+    "curriculum_id": "m1-mha",
+    "module_name": "Transformer & Attention 底层原理",
+    "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
+    "type": "micro_lab",
+    "difficulty": "入门",
+    "summary": "紧接第 1 讲 `m1-attention` 与第 2 讲 `m1-kvcache`，今日用纯 Python 统一实现支持 MHA（多头注意力）、GQA（分组查询注意力）与 MQA（多查询注意力）的解码投影与注意力前向。通过两个定量实验亲手验证：① 多头为何能在不同子空间产生互补的注意力模式；② GQA 通过 `kv_idx = h // (n_q // n_kv)` 共享 KV 头如何在输出数学上严格等价于复制权重后的 MHA，并显著压缩 KV 参数量与每 token KV-Cache 显存占用。",
+    "concepts": [
+      "多头注意力（MHA）：将维度 d_model 拆分为 n_q 个维度为 d_head = d_model / n_q 的子空间，各头独立计算 Q_h、K_h、V_h 与 Softmax 注意力，再拼接经 W_O 线性融合，允许模型同时关注句法位置、指代关系与局部上下文。",
+      "分组查询注意力（GQA）：保留 n_q 个 Query 头，但仅设置 n_kv 个 Key/Value 头（要求 n_q 能被 n_kv 整除），每组 group_size = n_q / n_kv 个 Q 头共享同一组 KV 头（`kv_idx = h // group_size`）。n_kv = n_q 退化为 MHA，n_kv = 1 退化为 MQA。",
+      "参数量与 KV-Cache 压缩比：Q 与 O 投影参数量保持 d_model × d_model 不变；K 与 V 投影参数量与推理期每 token KV-Cache 字节数均随 n_kv / n_q 线性缩放（即压缩比为 group_size = n_q / n_kv）。",
+      "推理显存账本：在 L 层、BF16（2 字节）精度下，每 token KV-Cache 占用 = 2 (K 与 V) × L × n_kv × d_head × 2 字节。"
+    ],
+    "prerequisites": [
+      "Scaled Dot-Product Attention"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\n\ndef stable_softmax(scores):\n    m = max(scores)\n    exps = [math.exp(x - m) for x in scores]\n    s = sum(exps)\n    return [e / s for e in exps]\n\ndef linear(x, W):\n    # x: [T, d_in], W: [d_in, d_out] -> [T, d_out]\n    d_in, d_out = len(W), len(W[0])\n    return [[sum(row[i] * W[i][j] for i in range(d_in)) for j in range(d_out)] for row in x]\n\ndef grouped_query_attention(x, W_q, W_k, W_v, W_o, n_q, n_kv, causal=True):\n    assert n_q % n_kv == 0, \"n_q must be divisible by n_kv\"\n    T, d_model = len(x), len(x[0])\n    d_head = d_model // n_q\n    group_size = n_q // n_kv\n    scale = math.sqrt(d_head)\n\n    Q = linear(x, W_q)  # [T, n_q * d_head]\n    K = linear(x, W_k)  # [T, n_kv * d_head]\n    V = linear(x, W_v)  # [T, n_kv * d_head]\n\n    head_outs = []\n    head_weights = []\n    for h in range(n_q):\n        kv_h = h // group_size\n        qs, qe = h * d_head, (h + 1) * d_head\n        ks, ke = kv_h * d_head, (kv_h + 1) * d_head\n        weights_h = []\n        out_h = []\n        for i in range(T):\n            scores = []\n            for j in range(T):\n                if causal and j > i:\n                    scores.append(-1e9)\n                else:\n                    dot = sum(Q[i][qs + c] * K[j][ks + c] for c in range(d_head))\n                    scores.append(dot / scale)\n            w = stable_softmax(scores)\n            weights_h.append(w)\n            out_h.append([sum(w[j] * V[j][ks + c] for j in range(T)) for c in range(d_head)])\n        head_outs.append(out_h)\n        head_weights.append(weights_h)\n\n    concat = [[head_outs[h][i][c] for h in range(n_q) for c in range(d_head)] for i in range(T)]\n    return linear(concat, W_o), head_weights\n\ndef expand_kv_weights(W_kv, n_kv, group_size, d_head):\n    # Duplicate each KV head group_size times to verify GQA == expanded MHA.\n    d_in = len(W_kv)\n    expanded = []\n    for r in range(d_in):\n        row = []\n        for kv_h in range(n_kv):\n            block = W_kv[r][kv_h * d_head : (kv_h + 1) * d_head]\n            row.extend(block * group_size)\n        expanded.append(row)\n    return expanded\n\ndef rand_matrix(rows, cols, std=0.25):\n    return [[random.gauss(0, std) for _ in range(cols)] for _ in range(rows)]\n\n# Experiment 1: Toy forward pass (d_model=16, n_q=8, n_kv=2 -> group_size=4)\nrandom.seed(7)\nT, d_model, n_q, n_kv = 4, 16, 8, 2\nd_head = d_model // n_q\ngroup_size = n_q // n_kv\nx = rand_matrix(T, d_model, std=1.0)\nW_q = rand_matrix(d_model, n_q * d_head)\nW_k = rand_matrix(d_model, n_kv * d_head)\nW_v = rand_matrix(d_model, n_kv * d_head)\nW_o = rand_matrix(d_model, d_model)\n\nout_gqa, weights_gqa = grouped_query_attention(x, W_q, W_k, W_v, W_o, n_q, n_kv)\nW_k_exp = expand_kv_weights(W_k, n_kv, group_size, d_head)\nW_v_exp = expand_kv_weights(W_v, n_kv, group_size, d_head)\nout_mha_eq, _ = grouped_query_attention(x, W_q, W_k_exp, W_v_exp, W_o, n_q, n_q)\n\nmax_diff = max(abs(out_gqa[i][c] - out_mha_eq[i][c]) for i in range(T) for c in range(d_model))\nassert max_diff < 1e-12, f\"Equivalence check failed: {max_diff}\"\nprint(f\"[Experiment 1: GQA vs Expanded-MHA Equivalence (d_model={d_model}, n_q={n_q}, n_kv={n_kv})]\")\nprint(f\"  max |GQA - ExpandedMHA| = {max_diff:.2e} (exact match!)\")\nprint(\"  Last-token attention weights on heads sharing kv_h=0 (diverse subspaces!):\")\nfor h in range(4):\n    w_str = \" \".join(f\"{p:.3f}\" for p in weights_gqa[h][T - 1])\n    print(f\"    head {h} (kv_h={h // group_size}): [{w_str}]\")\n\n# Experiment 2: Generic 32-layer BF16 KV projection params & KV-Cache per token\nD, NQ, DH, NL, B = 4096, 32, 128, 32, 2\nprint(f\"\\n[Experiment 2: Generic Config (d_model={D}, n_q={NQ}, d_head={DH}, layers={NL}, BF16)]\")\nprint(f\"  {'Mode':<10} {'n_kv':>4} {'group':>5} {'KV Params/Layer':>16} {'Total Proj/Layer':>17} {'KV KiB/tok':>11} {'KV Ratio':>9}\")\nbase_kv = 2 * D * (NQ * DH)\nfor label, nkv in [(\"MHA\", 32), (\"GQA-4\", 8), (\"GQA-8\", 4), (\"MQA\", 1)]:\n    kv_params = 2 * D * (nkv * DH)\n    total_params = 2 * D * (NQ * DH) + kv_params\n    kv_kib_tok = (2 * NL * nkv * DH * B) / 1024\n    print(f\"  {label:<10} {nkv:>4} {NQ // nkv:>5} {kv_params:>16,} {total_params:>17,} {kv_kib_tok:>11.1f} {base_kv / kv_params:>8.1f}x\")\n",
+    "extension_tasks": [
+      "把 Experiment 1 的随机初始化 `W_q` 改为共享同一个投影子矩阵，观察头 0–3 的注意力权重是否完全重合，体会“不同子空间投影”才是多头多样性来源。",
+      "在 Experiment 2 中加入序列长度 `seq_len=32768` 与并发 `batch=8`，计算 MHA / GQA-4 / GQA-8 / MQA 的总 KV-Cache GB 数，对照 24 GB 显存显卡看哪个能放得下。",
+      "思考题：为什么 GQA-4 把 KV 参数压缩到 1/4，但整个注意力层的总投影参数（Q+K+V+O）只减少了 37.5%？（提示：Q 和 O 的尺寸没变！）"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[Experiment 1: GQA vs Expanded-MHA Equivalence (d_model=16, n_q=8, n_kv=2)]\n  max |GQA - ExpandedMHA| = 0.00e+00 (exact match!)\n  Last-token attention weights on heads sharing kv_h=0 (diverse subspaces!):\n    head 0 (kv_h=0): [0.218 0.432 0.104 0.247]\n    head 1 (kv_h=0): [0.095 0.113 0.770 0.022]\n    head 2 (kv_h=0): [0.248 0.104 0.293 0.355]\n    head 3 (kv_h=0): [0.181 0.356 0.389 0.075]\n\n[Experiment 2: Generic Config (d_model=4096, n_q=32, d_head=128, layers=32, BF16)]\n  Mode       n_kv group  KV Params/Layer  Total Proj/Layer  KV KiB/tok  KV Ratio\n  MHA          32     1       33,554,432        67,108,864       512.0      1.0x\n  GQA-4         8     4        8,388,608        41,943,040       128.0      4.0x\n  GQA-8         4     8        4,194,304        37,748,736        64.0      8.0x\n  MQA           1    32        1,048,576        34,603,008        16.0     32.0x"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2026-12-28/raw_sources.json, directly browsed official vendor pages, live gh api repo/directory/README checks, and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items are primary official vendor announcements present verbatim in raw_sources.json['vendor_feed_items'] (Google DeepMind cryptanalysis safeguards 2026-12-27; Google DeepMind agent security oversight RSS 2026-12-22 / page header December 21, 2026; Liquid AI LFM3-DFlash2 on Hugging Face blog 2026-12-21; Hugging Face tokenizers v1.0.0 2026-12-16). Minor audit refinements: softened '教科书级' to '典型' in DeepMind oversight why_it_matters and explicitly separated the 143 FineWeb tokenizers (578,747,455 encodes) from the ~1,500 chat-template tokenizers (9,150,779 encodes) in tokenizers v1.0.0 parity summary. No secondary aggregator domains used. Papers=[] strictly honors Day 2/2 stay cycle for RSIBench (2612.41450, published 2026-12-27, 180 upvotes); 2612.41291 (3DGameAgentBench, 229 HF upvotes) was intentionally deferred rather than replacing RSIBench after just 1 day so the 2-day reading cadence remains intact. Both GitHub repos (QwenLM/open-computer-use, deepseek-ai/DeepEP-Ascend) and all referenced paths/benchmarks were verified live via gh api. Monday learning_lab follows today_plan strictly (curriculum_id=m1-mha, type=micro_lab), uses Python stdlib only (math, random), achieves max |GQA - ExpandedMHA| = 0.00e+00, and labels the 32-layer BF16 KV-Cache table as an illustrative generic config.",
+    "verified_at": "2026-12-27T23:14:21Z",
+    "url_checks_passed": 6,
+    "url_checks_total": 6,
+    "github_verified_count": 2,
+    "papers_verified_count": 0,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T23:17:59Z",
-  "published_count": 2,
+  "updated_at": "2026-12-27T23:14:25Z",
+  "published_count": 3,
   "total_topics": 32,
   "hot_labs_count": 1,
   "modules": [
@@ -51,8 +51,16 @@
             "理解多头如何在不同子空间捕捉语义关系",
             "计算 MHA / MQA / GQA 的 KV 参数量与显存压缩比"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-28",
+            "issue_number": 4,
+            "title": "Multi-Head Attention 与 GQA 分组查询注意力对比",
+            "type": "micro_lab",
+            "difficulty": "入门",
+            "code_verified": true,
+            "summary": "紧接第 1 讲 `m1-attention` 与第 2 讲 `m1-kvcache`，今日用纯 Python 统一实现支持 MHA（多头注意力）、GQA（分组查询注意力）与 MQA（多查询注意力）的解码投影与注意力前向。通过两个定量实验亲手验证：① 多头为何能在不同子空间产生互补的注意力模式；② GQA 通过 `kv_idx = h // (n_q // n_kv)` 共享 KV 头如何在输出数学上严格等价于复制权重后的 MHA，并显著压缩 KV 参数量与每 token KV-Cache 显存占用。"
+          }
         },
         {
           "id": "m1-rope",

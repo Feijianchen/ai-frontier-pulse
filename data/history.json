@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-26T23:17:59Z",
+  "updated_at": "2026-12-27T23:14:25Z",
   "source_urls": {
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": "2026-12-28",
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": "2026-12-28",
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2": "2026-12-28",
+    "https://huggingface.co/blog/tokenizers-v1-release": "2026-12-28",
     "https://github.com/openai/openai-python/releases/tag/v3.75.0": "2026-12-27",
     "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0": "2026-12-27",
     "https://github.com/pytorch/pytorch/releases/tag/v2.16.0": "2026-12-27",
@@ -19,6 +23,8 @@
     "2612.32186": "2026-12-25"
   },
   "github_repos": {
+    "qwenlm/open-computer-use": "2026-12-28",
+    "deepseek-ai/deepep-ascend": "2026-12-28",
     "deepseek-ai/deepseek-harness": "2026-12-27",
     "deepseek-ai/deepjit": "2026-12-27",
     "qwenlm/flashqla": "2026-12-26",
@@ -27,6 +33,7 @@
     "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
+    "m1-mha": "2026-12-28",
     "hot-2026-12-27-rsi-harness-gate": "2026-12-27",
     "m1-kvcache": "2026-12-26",
     "m1-attention": "2026-12-25"
