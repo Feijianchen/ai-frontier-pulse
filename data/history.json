@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-27T23:14:25Z",
+  "updated_at": "2026-12-28T23:13:06Z",
   "source_urls": {
+    "https://openai.com/index/voyager": "2026-12-29",
+    "https://huggingface.co/blog/qwen4-harness-adapters": "2026-12-29",
+    "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/": "2026-12-29",
+    "https://huggingface.co/blog/smolswarm": "2026-12-29",
     "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": "2026-12-28",
     "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": "2026-12-28",
     "https://huggingface.co/blog/LiquidAI/lfm3-dflash2": "2026-12-28",
@@ -19,10 +23,13 @@
     "https://openai.com/index/gpt-ada-physics": "2026-12-25"
   },
   "arxiv_ids": {
+    "2612.41456": "2026-12-29",
     "2612.41450": "2026-12-27",
     "2612.32186": "2026-12-25"
   },
   "github_repos": {
+    "graphify-labs/graphify": "2026-12-29",
+    "bojieli/ai-agent-book": "2026-12-29",
     "qwenlm/open-computer-use": "2026-12-28",
     "deepseek-ai/deepep-ascend": "2026-12-28",
     "deepseek-ai/deepseek-harness": "2026-12-27",
@@ -33,6 +40,7 @@
     "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
+    "m1-rope": "2026-12-29",
     "m1-mha": "2026-12-28",
     "hot-2026-12-27-rsi-harness-gate": "2026-12-27",
     "m1-kvcache": "2026-12-26",

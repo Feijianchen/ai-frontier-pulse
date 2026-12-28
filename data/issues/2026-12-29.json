@@ -1,0 +1,195 @@
+{
+  "issue_number": 5,
+  "date": "2026-12-29",
+  "title": "周二精进期：OpenAI Voyager 与 GPT-Ada、Qwen4 单 LoRA Harness 适配器、EmbeddingGemma 生物医学版与手写 RoPE 旋转位置编码",
+  "summary": "正式第 5 期（2026-12-29，周二）：追踪 4 条一手官方发布（OpenAI Voyager 计划与 GPT-Ada、Hugging Face Qwen4-35B-A3B 多推理强度单 LoRA Harness 适配器、Google DeepMind EmbeddingGemma for Biomedicine 与 SmolSwarm 多智能体协作自蒸馏）；开启新一轮 2 天论文精读周期（Day 1/2），精选 HF Daily Papers 榜首《One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction》（Uspace，`2612.41456`，84 upvotes）；开源推荐 `Graphify-Labs/graphify` 与 `bojieli/ai-agent-book`；学习实验室按课表推进至 `m1-rope`，用纯 Python 验证 RoPE 相对位置内积不变性并定量对比 PI / NTK / YaRN 三种上下文外推基频缩放策略。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261229-openai-voyager-gpt-ada",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 Voyager 计划与首个前沿模型 GPT-Ada：覆盖芯片设计、GPU 算子优化与多智能体软件工程",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "OpenAI 宣布推出 Voyager 计划（面向选定企业与研究机构的渐进式前沿能力合作项目），首批开放模型为 GPT-Ada（可通过 Codex、OpenAI API 及合作平台接入）。官方披露多项定量结果：芯片设计方面，从零编写 64 位乱序执行 RISC-V（RV64GC）核心 RTL 并经 Spike 仿真校验，最高推理强度下 90% 的设计同时满足规范、面积与超越参考核心三项指标，通过设计的平均预估吞吐达参考核心的 5.0×（GPT-6.3 Astra 为 2.1×、GPT-6.2 Astra 为 1.6×）；在 SemiAnalysis 的 GDPx Chip Design 评测中 Persistent 模式得分 37.1%（GPT-6.3 Astra 29.4%、Claude Fable 5.2 15.6%）。算子优化方面，团队将 GPT-Ada 用于优化 Moonshot AI 的 Kimi K3.1-Pro（GB300 NVL72 与 AMD Instinct MI355X，AgentX 1.0），经 SemiAnalysis 复核，在特定目标生成速度下可将 1 亿美元硬件账单压低至最低约 2,800 万美元。具身与工程方面，BEHAVIOR-1K 2026 仿真达 60.8%（GPT-6.3 Astra 40.4%），Diode PCB Gym 高难度布线得 62.6（GPT-6.3 Astra 33.1）；ForecastBench 824 题回测中，相对市场与社区共识将 Brier 误差降低 7.8%（GPT-Ada）及最高 14.5%（另一 Voyager 候选内部模型）。软件工程案例中，约 70 个 GPT-Ada 智能体并行协作 2 天（累计 3,000 agent-hours，工程师用 2,130 词/88 条消息达成 >98% 一致性测试通过率），从零构建零依赖安全 Rust `no_std` JavaScript 引擎 `jillclimb`（含代码与测试超 37.5 万行），支持任意暂停点的版本化状态快照。安全评级方面，GPT-Ada 在 Preparedness Framework 下达到网络安全 Critical 及生化与 AI 自改进 High 阈值。",
+      "why_it_matters": "这篇公告清晰展示了前沿模型在“可验证闭环环境”（EDA 仿真、GPU Benchmark、物理仿真、99,162 项 JS 规范测试）中的杠杆效应：单人可编排数十个 Agent 交付底层基础设施，同时算子级优化直接改写每美元吞吐的算力账本。",
+      "source_url": "https://openai.com/index/voyager",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "GPT-Ada",
+        "Chip Design",
+        "Kernel Optimization",
+        "Agents"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261229-hf-qwen4-harness-adapters",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face 开源 Qwen4-35B-A3B 单 LoRA Harness 适配器：跨推理强度联合 GRPO 实战复盘",
+      "change_type": "model_release",
+      "date": "2026-12-18",
+      "summary": "Hugging Face 发布 `Qwen4-35B-A3B-pi-adapted`（基于 TRL `AsyncGRPOTrainer` 训练，权重与 GGUF 已开源），用单个 LoRA 适配器同时覆盖 Pi 编码智能体的 `low`、`high`、`xhigh` 三档推理强度。文章指出：单档推理强度上训练的 RL 增益难以迁移到其它档位，原因之一是聊天模板会随档位修改系统提示中的推理强度句子；因此实验将 `UltraTerminal` 高难子集 447 道任务在三档各复制一份，分别计算组内 GRPO 损失再求平均。作者系统对比了标准 GRPO（除以组内标准差）与 Dr. GRPO（`scale_rewards=\"none\"` 仅减均值）：当组内所有 rollout 都答对时，正确性常数相消，除以极小的 `std(b)` 会把微弱的长度差异放大到与“对/错”同量级，并抵消不同档位的惩罚斜率差异（引用 Baidu ERNIE Proposition 4.1）。但端到端评测显示，最终上线的反而是最简单的基线 run（`step 140`）：在 Terminal-Bench 2.1（86/89 共同评测题）与 SWE-bench Pro Hard（51 题）上，`avg@3` 平均仅变 −0.4 个百分点（TB2.1：−4.5 / +1.4 / +1.6；SWE-bench Pro Hard：−1.0 / 0.0 / 0.0），同时每个已解决任务的平均输出 token 下降 19%（配对评测中 TB2.1 少 9–11%，SWE-bench Pro 少 19–33%），且 6 个设置的工具调用数均低于基座模型。作者特别提醒 `step 120` 的教训：虽然节省 28% token，但 `avg@3` 暴跌 12.8 个百分点，说明仅看训练曲线会掩盖准确率崩塌。",
+      "why_it_matters": "这篇工程复盘是学习后训练与 M3 课程（`m3-lora`、`m3-grpo`）的绝佳材料：它用真实消融解释了 GRPO 组内归一化在“全对组”上的数学退化机制，并示范了为什么应该用“每个已解决尝试的输出 token”而不是单纯平均长度来评估推理效率。",
+      "source_url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "LoRA",
+        "GRPO",
+        "Agent Harness",
+        "Qwen4"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261229-google-embeddinggemma-biomed",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 开源 EmbeddingGemma for Biomedicine：270M/440M 轻量多模态医学嵌入模型",
+      "change_type": "model_release",
+      "date": "2026-12-17",
+      "summary": "Google DeepMind 推出面向医疗 AI 开发者的开源轻量多模态嵌入模型 EmbeddingGemma for Biomedicine，基于 Gemma 4 架构并延续 EmbeddingGemma 2 的端侧设计，将医学影像（如胸片、乳腺钼靶、病理切片）、临床文本与单细胞基因表达谱映射到同一 768 维共享向量空间，以支持医院内网或完全离线的检索、分类、聚类与 RAG 工作流。模型采用模块化加载：纯文本模式激活 270M 参数（权重内存约 550 MB），图文模式激活 440M 参数（约 880 MB），统一打包于保留 300M 音频编码器的 740M 参数 checkpoint 中；经 LiteRT-LM 压缩的端侧版本可小于 200 MB。上下文窗口为 8,192 tokens，并支持 Matryoshka Representation Learning 将向量从 768 维截断至 512 或 256 维（索引存储最高缩小 3×）。官方模型卡显示，其在 33 项主要生物医学基准中的 32 项超越基线，在 27 项影像与临床文本任务中的 26 项击败参数量近两倍的 MedSigLIP，并在全部 6 项单细胞 linear-probe 基准上领先 scFoundation 与 Geneformer；配合 MedGemma 2 26B A4B 在全部 10 项临床/多模态 RAG 基准上优于无检索基线（在合成纵向健康记录问答中，仅检索 Top-5 记录即达 95.0%，接近全量记录上界 97.4%）。模型以 HAI-DEF Terms of Use 在 Hugging Face、Gemini 平台与 Kaggle 开放，支持 Transformers、Sentence Transformers、LiteRT-LM、vLLM、SGLang、MLX、llama.cpp 与 Ollama。",
+      "why_it_matters": "隐私敏感场景展示了“轻量端侧专用 Embedding + 可溯源 RAG”的工程价值。其中 Matryoshka 表示学习（前 k 维即有效子向量）与模块化多模态编码器设计，是学习 M4 检索系统与 M6 跨模态对齐时值得关注的实用技巧。",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source_label": "Google 官方博客（DeepMind）",
+      "tags": [
+        "Embeddings",
+        "Multimodal",
+        "RAG",
+        "Edge AI"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261229-hf-smolswarm",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face 发布 SmolSwarm：通过自蒸馏训练小模型学会多智能体协作",
+      "change_type": "research",
+      "date": "2026-12-17",
+      "summary": "Hugging Face 开源 SmolSwarm 完整配方（含 `SmolSwarm-9B` 模型、`FineSwarms-Math` 数据集、训练评测代码与终端扩展 `Pi Swarm`），探索如何让开源小模型（基座 `Qwen3.5-9B`）在共享留言板（Legion）上高效协作而非盲目堆叠 Agent 数量。第一阶段通过迭代提示词（从 Minimal 到强调“先分享思路、用不同方法交叉核验、拒绝盲从”的 Stage 2），在 AoPS Bench 4 智能体团队（`Team@4`）上将沉默 Agent 比例从 84.1% 降至 37.2%，被 @ 回复率从 21.1% 升至 63.8%，准确率从 57.2% 提至 69.8%（+12.6 pp）。第二阶段用该提示词在 4,703 道 AoPS 训练题上生成 18,098 条轨迹（10.0k 条答对），按“个人与团队均正确、轨迹无异常、必须发言且存在真实互动”筛出 4,119 条（1,953 题，102.4M tokens），并在单张 NVIDIA B300 上做约 13 小时全参数 SFT（仅对 Agent 自身输出计损，共 52.6M loss tokens，屏蔽工具返回与队友消息，lr `1e-5`、cosine、batch 32、3 epochs、上下文 131,072）。实测在 AoPS Bench 上，4 个 `SmolSwarm-9B` 智能体达 76.0%（平均 75,600 输出 tokens），超过 16 个基座 `Qwen3.5-9B` 智能体（74.6%，约 360,000 tokens，输出 token 减少 4.8×），沉默比例从 37.8% 降至 11.9%；未见分布 SmallMath 的 `Team@4` 从 80.5% 升至 85.2%；仅用 4 人团队训练仍可外推至 16 人团队（AoPS Hard 子集上 k=16 时领先基座 11.2 pp）。",
+      "why_it_matters": "与单纯把单机解题能力做强的 SFT 不同，SmolSwarm 揭示“更会解题不等于更会配合”，并用非常干净的数据过滤 + loss masking 自蒸馏配方给出了低成本多智能体协作训练范本，非常适合本科生复现其“验证与协作动态指标”框架。",
+      "source_url": "https://huggingface.co/blog/smolswarm",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "Multi-Agent",
+        "Self-Distillation",
+        "Open Weights",
+        "SFT"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-2612-41456",
+      "arxiv_id": "2612.41456",
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "authors": [
+        "Yiran Guan",
+        "Cheng Wang",
+        "Yuhan Liu",
+        "Pei Fu",
+        "Zhenbo Luo",
+        "Jian Luan",
+        "Dingkang Liang",
+        "Xiang Bai"
+      ],
+      "published_at": "2026-12-24",
+      "domain": "Multimodal & Vision",
+      "difficulty": "进阶",
+      "reproducibility": "开源代码与模型权重（Apache-2.0，Hugging Face 已释放 `Uspace-4B` 与 `Uspace-9B`）",
+      "hf_upvotes": 84,
+      "core_intuition": "对视频流做空间问答需要显式理解三维几何（深度与相机位姿），但传统三维重建模型只会输出几何而无法推理，现有多模态大模型（MLLM）则往往缺少几何输出或需要外挂独立 3D 模块。Uspace 提出用一个原生 MLLM 在单次因果前向中同时完成流式空间推理与在线 3D 重建：预测头直接从 MLLM 的隐藏状态解码每帧稠密深度与相机位姿，而模型复用同一套隐藏状态来回答空间问题，并在视频帧到达时自主决定“何时开口回答”（answer timing）。为弥补标准 ViT 逐帧独立编码、缺乏跨帧对应的短板，论文引入 StreamLink 在视觉编码器早期建立时序建模，在 token 进入 LLM 之前将当前帧与历史帧关联起来。使用几何监督与空间指令数据联合训练后，几何监督反过来提升了空间推理表现。据 arXiv 摘要与仓库 Model Zoo：`Uspace-4B` 在 Co3Dv2 位姿上追平流式重建模型 CUT3R（AUC@30 `75.80`）、在 KITTI 视频深度上超越 CUT3R（`δ1` `0.944`）；同一套权重在 VSI-Bench 达 `74.2`（所比较空间 MLLM 中最优），在 Stream3D-Bench 上实现 `96.1%` 的回答时机准确率（ATA），并在单张 GPU 上达到约 `33 ms`/帧的流式处理速度。",
+      "prerequisites": [
+        "多模态大模型（MLLM）视觉编码器与 LLM 融合结构",
+        "单目深度估计与相机位姿（3D 重建）基本概念",
+        "自回归因果注意力（Causal Pass）与流式推理直觉"
+      ],
+      "why_it_matters": "位列本期未发布 HF Daily Papers 热度榜首（84 upvotes）。它把“感知几何”和“语义推理”从拼接双模型统一为共享隐藏状态的单个原生 MLLM，还给出了 `33 ms`/帧的实时指标与完整开源权重（Apache-2.0），非常适合想了解具身/视频理解前沿的同学切入。",
+      "paper_url": "https://arxiv.org/abs/2612.41456",
+      "hf_url": "https://huggingface.co/papers/2612.41456",
+      "code_url": "https://github.com/H-EmbodVis/Uspace"
+    }
+  ],
+  "github_projects": [
+    {
+      "id": "repo-graphify-labs-graphify",
+      "full_name": "Graphify-Labs/graphify",
+      "name": "graphify",
+      "repo_url": "https://github.com/Graphify-Labs/graphify",
+      "stars": 165998,
+      "forks": 16059,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-28T16:10:02Z",
+      "domain": "RAG & Retrieval",
+      "summary": "将任意代码库以及配套文档、SQL schema、配置与 PDF 转为可查询知识图谱的工具，并以 `/graphify` skill 形式接入 Claude Code、Cursor、Codex 与 Gemini CLI。特点是采用本地确定性 AST 解析构建节点与关系、为每条边保留解释且无需向量数据库。仓库模块边界清晰，并由 `tests/test_architecture_doc.py` 自动校验架构文档符号与源码一致，避免文档漂移。",
+      "why_interesting": "学习 RAG（M4）时容易默认“一切检索都靠向量库切片”。Graphify 展示了一条互补路线：用确定性 AST + 图社区分析（Louvain）+ MCP 服务暴露结构化关系，既能和向量检索对照优缺点，又能学到清晰的 Python 流水线工程设计。",
+      "study_points": [
+        "先读 `ARCHITECTURE.md` 中的模块表，并对照 `tests/test_architecture_doc.py` 学习如何用单元测试防止架构文档过时",
+        "顺着主流水线依次阅读 `graphify/detect.py`、`graphify/extract.py`、`graphify/build.py`、`graphify/cluster.py` 与 `graphify/analyze.py`（重点看 `god_nodes`、`find_import_cycles`）",
+        "查看 `graphify/serve.py` 与 `graphify/benchmark.py`，了解图谱如何通过 MCP stdio/HTTP 暴露给 Agent，以及如何定量对比整库 vs 子图 token 消耗"
+      ]
+    },
+    {
+      "id": "repo-bojieli-ai-agent-book",
+      "full_name": "bojieli/ai-agent-book",
+      "name": "ai-agent-book",
+      "repo_url": "https://github.com/bojieli/ai-agent-book",
+      "stars": 62442,
+      "forks": 7403,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:07:42Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "李博杰著作《深入理解 AI Agent：设计原理与工程实践》的开源主仓库（3.0 版），围绕“Agent = LLM + 上下文 + 工具”核心公式组织 10 章正文、115 幅重绘插图与 111 个配套实验（并提供中文原版与多语种社区译本的 PDF/EPUB 及在线阅读）。仓库支持按章使用 `uv sync --locked --extra ch1`（可替换为 `ch2`~`ch10`）隔离依赖复现实验，姊妹篇 `ai-infra-book` 也已同步开源。",
+      "why_interesting": "对尚未定细分方向的大三 AI 学生来说，这是把散落的论文与工程博客串联成体系的优质中文读物：既有理论框架，又直接把上下文工程、多模态/异步交互、Agent 评估和后训练落实到按章可运行的实验目录里。",
+      "study_points": [
+        "先翻 `book/chapter1.md` 并按 README 提示跑通 `chapter1/context`（注意模型实验需自行配置 API Key 或支持 Ollama 的实验选项）",
+        "结合今日 Uspace 多模态流式主题，浏览 `chapter6/` 目录（如 `async-agent`、`live-audio`、`streaming-speech`、`computer-use-open-model`）了解交互空间扩展",
+        "重点研读 `chapter7/`（`agent-cost-analysis`、`tau2-bench-eval`、`elo-leaderboard`、`model-action-threshold`），建立系统化的 Agent 评估与成本核算视角"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-m1-rope",
+    "curriculum_id": "m1-rope",
+    "module_name": "Transformer & Attention 底层原理",
+    "title": "RoPE 旋转位置编码的几何直觉与相对位置性质",
+    "type": "micro_lab",
+    "difficulty": "进阶",
+    "summary": "RoPE（Rotary Position Embedding）不向 token 向量相加位置偏置，而是把 `d_head` 维向量按两两一组切分为 `d_head / 2` 个二维平面，依据位置 `m` 与各频段角频率 `theta_i = base^(-2i / d_head)` 施加二维旋转矩阵 `R_m`。今日用纯 Python 实现 RoPE 并完成两个核心实验：① 数值验证旋转保持向量范数，且 Query（位置 `m`）与 Key（位置 `n`）的内积严格只依赖相对位置 `m - n`；② 在训练长度 `4096` 外推到 `16384` 时，定量对比原始 RoPE、线性位置插值（PI）、NTK-aware 基频缩放与 YaRN 分频混合策略在各维度上的旋转周期变化。",
+    "concepts": [
+      "二维旋转矩阵正交性：对任意二维子向量 `(x_{2i}, x_{2i+1})` 施加角度 `m * theta_i` 的旋转后，向量长度（L2 范数）保持不变，且逆旋转等价于角度取负 `R_m^T = R_{-m}`。",
+      "相对位置性质：由于 `R_m^T R_n = R_{n-m}`，有 `<R_m q, R_n k> = q^T R_m^T R_n k = <q, R_{n-m} k> = <R_{m-n} q, k>`，绝对位置 `m, n` 在点积中精确抵消，只留下相对偏移 `m - n`。",
+      "几何频率谱：低索引维度（`i` 小）角频率高、波长短，负责刻画局部相邻 token 的精细相对顺序；高索引维度（`i` 大）角频率低、波长长，负责捕捉长距离全局依赖。直接外推超过训练长度 `L_train` 时，低频维会首次进入训练中未见过的相位角。",
+      "上下文外推三板斧（scale `s = L_ext / L_train`）：线性 PI 将所有频率除以 `s`（压低高频局部辨识度）；NTK-aware 将基频改为 `base' = base * s^(d / (d - 2))`，精确保持高频不变而将最低频拉长 `s` 倍；YaRN 按波长比 `r_i = L_train / lambda_i` 划分高频保持、低频插值与中间线性过渡带。"
+    ],
+    "prerequisites": [
+      "二维旋转矩阵",
+      "内积性质"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\n\ndef rope_inv_freqs(d_head, base=10000.0):\n    assert d_head % 2 == 0, \"d_head must be even\"\n    return [base ** (-2.0 * i / d_head) for i in range(d_head // 2)]\n\ndef apply_rope(vec, pos, inv_freqs):\n    out = []\n    for i, theta in enumerate(inv_freqs):\n        angle = pos * theta\n        c, s = math.cos(angle), math.sin(angle)\n        x0, x1 = vec[2 * i], vec[2 * i + 1]\n        out.append(x0 * c - x1 * s)\n        out.append(x0 * s + x1 * c)\n    return out\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef l2_norm(v):\n    return math.sqrt(dot(v, v))\n\n# Experiment 1: Norm preservation & relative-position invariance <R_m q, R_n k> == <R_{m-n} q, k>\nrandom.seed(42)\nd_exp = 8\nfreqs_exp = rope_inv_freqs(d_exp, base=10000.0)\nq = [random.gauss(0, 1) for _ in range(d_exp)]\nk = [random.gauss(0, 1) for _ in range(d_exp)]\n\nnorm_diff = abs(l2_norm(apply_rope(q, 137, freqs_exp)) - l2_norm(q))\nassert norm_diff < 1e-12, f\"Norm not preserved: {norm_diff}\"\n\nrel_offset = -3\nref_score = dot(apply_rope(q, rel_offset, freqs_exp), k)\npairs = [(0, 3), (5, 8), (42, 45), (1000, 1003), (4090, 4093)]\nprint(\"[Experiment 1: RoPE Norm & Relative-Position Invariance (m - n = -3)]\")\nprint(f\"  | ||R_137 q|| - ||q|| | = {norm_diff:.2e}\")\nprint(f\"  Reference <R_{rel_offset} q, k>   = {ref_score:+.12f}\")\nfor m, n in pairs:\n    score = dot(apply_rope(q, m, freqs_exp), apply_rope(k, n, freqs_exp))\n    err = abs(score - ref_score)\n    assert err < 1e-11, f\"Shift invariance broken at ({m}, {n}): {err}\"\n    print(f\"  (m={m:>4}, n={n:>4}) score = {score:+.12f} | err = {err:.2e}\")\n\n# Experiment 2: Context extrapolation schedules (L_train=4096 -> L_ext=16384, s=4, d_head=64)\nd_head = 64\nbase = 10000.0\nL_train, L_ext = 4096, 16384\nscale = L_ext / L_train\nalpha, beta = 1.0, 32.0  # YaRN wavelength-ratio thresholds\n\norig_freqs = rope_inv_freqs(d_head, base=base)\nntk_base = base * (scale ** (d_head / (d_head - 2)))\nntk_freqs = rope_inv_freqs(d_head, base=ntk_base)\n\ndef yarn_freq(theta):\n    wavelength = 2.0 * math.pi / theta\n    r = L_train / wavelength\n    if r > beta:\n        gamma = 1.0  # high freq: keep unscaled\n    elif r < alpha:\n        gamma = 0.0  # low freq: linear interpolation\n    else:\n        gamma = (r - alpha) / (beta - alpha)\n    return gamma * theta + (1.0 - gamma) * (theta / scale)\n\nyarn_freqs = [yarn_freq(t) for t in orig_freqs]\n\n# Sanity check NTK matches PI at slowest pair and preserves fastest pair\nassert abs(ntk_freqs[-1] - orig_freqs[-1] / scale) < 1e-12\nassert abs(ntk_freqs[0] - orig_freqs[0]) < 1e-12\n\nprint(f\"\\n[Experiment 2: Extrapolation Rotations (cycles = pos * theta / 2pi), {L_train} -> {L_ext} (s={scale:.0f}x)]\")\nprint(f\"  NTK scaled base = {ntk_base:,.2f} (orig = {base:,.0f})\")\nprint(f\"  {'pair':>4} {'orig@4k':>9} {'orig@16k':>9} {'PI@16k':>9} {'NTK@16k':>9} {'YaRN@16k':>9} {'YaRN_band':>10}\")\nfor i in [0, 4, 8, 12, 16, 24, 31]:\n    t0 = orig_freqs[i]\n    r_train = L_train * t0 / (2.0 * math.pi)\n    band = \"keep\" if r_train > beta else (\"PI\" if r_train < alpha else \"ramp\")\n    c_orig_16 = L_ext * t0 / (2.0 * math.pi)\n    c_pi_16 = L_ext * (t0 / scale) / (2.0 * math.pi)\n    c_ntk_16 = L_ext * ntk_freqs[i] / (2.0 * math.pi)\n    c_yarn_16 = L_ext * yarn_freqs[i] / (2.0 * math.pi)\n    print(f\"  {i:>4} {r_train:>9.3f} {c_orig_16:>9.3f} {c_pi_16:>9.3f} {c_ntk_16:>9.3f} {c_yarn_16:>9.3f} {band:>10}\")\n",
+    "extension_tasks": [
+      "把 Experiment 1 的 `m, n` 改成极远距离（如 `(100000, 100003)`），观察浮点精度误差随角度增大而微微上升的现象，理解为何工程中常用 `float32` 计算 RoPE 三角函数。",
+      "在 Experiment 2 中打印所有 32 个频率对，数一数在 `L_train=4096`、`base=10000` 下有多少维在训练窗口内转不满 1 圈（`orig@4k < 1.0`），并将 `base` 换成 `500000`（现代长上下文模型常用量级）再对比一次。",
+      "思考题：为什么单纯把 `theta` 除以 `s`（线性 PI）会让高频维度损失局部位置分辨率，而 YaRN 的 `keep / ramp / PI` 三段式设计能兼顾局部语法与长程依赖？"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[Experiment 1: RoPE Norm & Relative-Position Invariance (m - n = -3)]\n  | ||R_137 q|| - ||q|| | = 0.00e+00\n  Reference <R_-3 q, k>   = +0.587917862454\n  (m=   0, n=   3) score = +0.587917862454 | err = 0.00e+00\n  (m=   5, n=   8) score = +0.587917862454 | err = 1.11e-16\n  (m=  42, n=  45) score = +0.587917862454 | err = 0.00e+00\n  (m=1000, n=1003) score = +0.587917862454 | err = 1.11e-15\n  (m=4090, n=4093) score = +0.587917862454 | err = 5.55e-16\n\n[Experiment 2: Extrapolation Rotations (cycles = pos * theta / 2pi), 4096 -> 16384 (s=4x)]\n  NTK scaled base = 41,829.37 (orig = 10,000)\n  pair   orig@4k  orig@16k    PI@16k   NTK@16k  YaRN@16k  YaRN_band\n     0   651.899  2607.595   651.899  2607.595  2607.595       keep\n     4   206.148   824.594   206.148   689.533   824.594       keep\n     8    65.190   260.759    65.190   182.335   260.759       keep\n    12    20.615    82.459    20.615    48.215    59.746       ramp\n    16     6.519    26.076     6.519    12.750    10.001       ramp\n    24     0.652     2.608     0.652     0.892     0.652         PI\n    31     0.087     0.348     0.087     0.087     0.087         PI"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2026-12-29/raw_sources.json, directly browsed primary official pages (OpenAI Voyager, Hugging Face qwen4-harness-adapters, Google Blog EmbeddingGemma for Biomedicine, Hugging Face SmolSwarm, arXiv 2612.41456), live gh api checks (H-EmbodVis/Uspace Model Zoo, Graphify-Labs/graphify ARCHITECTURE.md & module paths, bojieli/ai-agent-book README & chapter directories), and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items are primary official announcements present verbatim in raw_sources.json['vendor_feed_items'] with matching dates (2026-12-21, 2026-12-18, 2026-12-17, 2026-12-17); zero secondary/aggregator domains used. Key audit catch fixed: on OpenAI Voyager ForecastBench (824 questions), separated GPT-Ada (7.8% Brier error reduction) from the Voyager candidate internal model (14.5%), and tightened '$28 million' wording to '最低约 2,800 万美元' ('as little as $28 million'). Papers[0] (2612.41456, Uspace) matches raw_sources.json title/upvotes (84)/code_url and arXiv abstract/Model Zoo verbatim; Day 1/2 strictly follows today_plan. Tuesday learning_lab strictly follows today_plan (curriculum_id=m1-rope, type=micro_lab), uses Python stdlib only (math, random), passes norm preservation (0.00e+00), relative-position invariance (<=1.11e-15), and NTK boundary assertions.",
+    "verified_at": "2026-12-28T23:13:02Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
+    "github_verified_count": 2,
+    "papers_verified_count": 1,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

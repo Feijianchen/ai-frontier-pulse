@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-27T23:14:25Z",
-  "latest_date": "2026-12-28",
+  "updated_at": "2026-12-28T23:13:06Z",
+  "latest_date": "2026-12-29",
   "totals": {
-    "issues": 4,
-    "vendor_news": 16,
-    "papers": 2,
-    "github_projects": 8,
-    "labs_published": 3,
+    "issues": 5,
+    "vendor_news": 20,
+    "papers": 3,
+    "github_projects": 10,
+    "labs_published": 4,
     "hot_labs_published": 1,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 5,
+      "date": "2026-12-29",
+      "title": "周二精进期：OpenAI Voyager 与 GPT-Ada、Qwen4 单 LoRA Harness 适配器、EmbeddingGemma 生物医学版与手写 RoPE 旋转位置编码",
+      "summary": "正式第 5 期（2026-12-29，周二）：追踪 4 条一手官方发布（OpenAI Voyager 计划与 GPT-Ada、Hugging Face Qwen4-35B-A3B 多推理强度单 LoRA Harness 适配器、Google DeepMind EmbeddingGemma for Biomedicine 与 SmolSwarm 多智能体协作自蒸馏）；开启新一轮 2 天论文精读周期（Day 1/2），精选 HF Daily Papers 榜首《One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction》（Uspace，`2612.41456`，84 upvotes）；开源推荐 `Graphify-Labs/graphify` 与 `bojieli/ai-agent-book`；学习实验室按课表推进至 `m1-rope`，用纯 Python 验证 RoPE 相对位置内积不变性并定量对比 PI / NTK / YaRN 三种上下文外推基频缩放策略。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 4,
       "date": "2026-12-28",
