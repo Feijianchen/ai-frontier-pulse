@@ -1,11 +1,44 @@
 {
-  "updated_at": "2026-12-27T23:14:25Z",
-  "count": 2,
+  "updated_at": "2026-12-28T23:13:06Z",
+  "count": 3,
   "domains": [
     "AI Agents & Tool Use",
-    "Inference & Systems"
+    "Inference & Systems",
+    "Multimodal & Vision"
   ],
   "items": [
+    {
+      "id": "paper-2612-41456",
+      "arxiv_id": "2612.41456",
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "authors": [
+        "Yiran Guan",
+        "Cheng Wang",
+        "Yuhan Liu",
+        "Pei Fu",
+        "Zhenbo Luo",
+        "Jian Luan",
+        "Dingkang Liang",
+        "Xiang Bai"
+      ],
+      "published_at": "2026-12-24",
+      "domain": "Multimodal & Vision",
+      "difficulty": "进阶",
+      "reproducibility": "开源代码与模型权重（Apache-2.0，Hugging Face 已释放 `Uspace-4B` 与 `Uspace-9B`）",
+      "hf_upvotes": 84,
+      "core_intuition": "对视频流做空间问答需要显式理解三维几何（深度与相机位姿），但传统三维重建模型只会输出几何而无法推理，现有多模态大模型（MLLM）则往往缺少几何输出或需要外挂独立 3D 模块。Uspace 提出用一个原生 MLLM 在单次因果前向中同时完成流式空间推理与在线 3D 重建：预测头直接从 MLLM 的隐藏状态解码每帧稠密深度与相机位姿，而模型复用同一套隐藏状态来回答空间问题，并在视频帧到达时自主决定“何时开口回答”（answer timing）。为弥补标准 ViT 逐帧独立编码、缺乏跨帧对应的短板，论文引入 StreamLink 在视觉编码器早期建立时序建模，在 token 进入 LLM 之前将当前帧与历史帧关联起来。使用几何监督与空间指令数据联合训练后，几何监督反过来提升了空间推理表现。据 arXiv 摘要与仓库 Model Zoo：`Uspace-4B` 在 Co3Dv2 位姿上追平流式重建模型 CUT3R（AUC@30 `75.80`）、在 KITTI 视频深度上超越 CUT3R（`δ1` `0.944`）；同一套权重在 VSI-Bench 达 `74.2`（所比较空间 MLLM 中最优），在 Stream3D-Bench 上实现 `96.1%` 的回答时机准确率（ATA），并在单张 GPU 上达到约 `33 ms`/帧的流式处理速度。",
+      "prerequisites": [
+        "多模态大模型（MLLM）视觉编码器与 LLM 融合结构",
+        "单目深度估计与相机位姿（3D 重建）基本概念",
+        "自回归因果注意力（Causal Pass）与流式推理直觉"
+      ],
+      "why_it_matters": "位列本期未发布 HF Daily Papers 热度榜首（84 upvotes）。它把“感知几何”和“语义推理”从拼接双模型统一为共享隐藏状态的单个原生 MLLM，还给出了 `33 ms`/帧的实时指标与完整开源权重（Apache-2.0），非常适合想了解具身/视频理解前沿的同学切入。",
+      "paper_url": "https://arxiv.org/abs/2612.41456",
+      "hf_url": "https://huggingface.co/papers/2612.41456",
+      "code_url": "https://github.com/H-EmbodVis/Uspace",
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
     {
       "id": "paper-2612-41450",
       "arxiv_id": "2612.41450",

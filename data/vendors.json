@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T23:14:25Z",
-  "count": 16,
+  "updated_at": "2026-12-28T23:13:06Z",
+  "count": 20,
   "vendors": [
     "Anthropic",
     "Google DeepMind",
@@ -20,6 +20,86 @@
     "sdk_release"
   ],
   "items": [
+    {
+      "id": "vn-20261229-openai-voyager-gpt-ada",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 Voyager 计划与首个前沿模型 GPT-Ada：覆盖芯片设计、GPU 算子优化与多智能体软件工程",
+      "change_type": "model_release",
+      "date": "2026-12-21",
+      "summary": "OpenAI 宣布推出 Voyager 计划（面向选定企业与研究机构的渐进式前沿能力合作项目），首批开放模型为 GPT-Ada（可通过 Codex、OpenAI API 及合作平台接入）。官方披露多项定量结果：芯片设计方面，从零编写 64 位乱序执行 RISC-V（RV64GC）核心 RTL 并经 Spike 仿真校验，最高推理强度下 90% 的设计同时满足规范、面积与超越参考核心三项指标，通过设计的平均预估吞吐达参考核心的 5.0×（GPT-6.3 Astra 为 2.1×、GPT-6.2 Astra 为 1.6×）；在 SemiAnalysis 的 GDPx Chip Design 评测中 Persistent 模式得分 37.1%（GPT-6.3 Astra 29.4%、Claude Fable 5.2 15.6%）。算子优化方面，团队将 GPT-Ada 用于优化 Moonshot AI 的 Kimi K3.1-Pro（GB300 NVL72 与 AMD Instinct MI355X，AgentX 1.0），经 SemiAnalysis 复核，在特定目标生成速度下可将 1 亿美元硬件账单压低至最低约 2,800 万美元。具身与工程方面，BEHAVIOR-1K 2026 仿真达 60.8%（GPT-6.3 Astra 40.4%），Diode PCB Gym 高难度布线得 62.6（GPT-6.3 Astra 33.1）；ForecastBench 824 题回测中，相对市场与社区共识将 Brier 误差降低 7.8%（GPT-Ada）及最高 14.5%（另一 Voyager 候选内部模型）。软件工程案例中，约 70 个 GPT-Ada 智能体并行协作 2 天（累计 3,000 agent-hours，工程师用 2,130 词/88 条消息达成 >98% 一致性测试通过率），从零构建零依赖安全 Rust `no_std` JavaScript 引擎 `jillclimb`（含代码与测试超 37.5 万行），支持任意暂停点的版本化状态快照。安全评级方面，GPT-Ada 在 Preparedness Framework 下达到网络安全 Critical 及生化与 AI 自改进 High 阈值。",
+      "why_it_matters": "这篇公告清晰展示了前沿模型在“可验证闭环环境”（EDA 仿真、GPU Benchmark、物理仿真、99,162 项 JS 规范测试）中的杠杆效应：单人可编排数十个 Agent 交付底层基础设施，同时算子级优化直接改写每美元吞吐的算力账本。",
+      "source_url": "https://openai.com/index/voyager",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "GPT-Ada",
+        "Chip Design",
+        "Kernel Optimization",
+        "Agents"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
+    {
+      "id": "vn-20261229-hf-qwen4-harness-adapters",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face 开源 Qwen4-35B-A3B 单 LoRA Harness 适配器：跨推理强度联合 GRPO 实战复盘",
+      "change_type": "model_release",
+      "date": "2026-12-18",
+      "summary": "Hugging Face 发布 `Qwen4-35B-A3B-pi-adapted`（基于 TRL `AsyncGRPOTrainer` 训练，权重与 GGUF 已开源），用单个 LoRA 适配器同时覆盖 Pi 编码智能体的 `low`、`high`、`xhigh` 三档推理强度。文章指出：单档推理强度上训练的 RL 增益难以迁移到其它档位，原因之一是聊天模板会随档位修改系统提示中的推理强度句子；因此实验将 `UltraTerminal` 高难子集 447 道任务在三档各复制一份，分别计算组内 GRPO 损失再求平均。作者系统对比了标准 GRPO（除以组内标准差）与 Dr. GRPO（`scale_rewards=\"none\"` 仅减均值）：当组内所有 rollout 都答对时，正确性常数相消，除以极小的 `std(b)` 会把微弱的长度差异放大到与“对/错”同量级，并抵消不同档位的惩罚斜率差异（引用 Baidu ERNIE Proposition 4.1）。但端到端评测显示，最终上线的反而是最简单的基线 run（`step 140`）：在 Terminal-Bench 2.1（86/89 共同评测题）与 SWE-bench Pro Hard（51 题）上，`avg@3` 平均仅变 −0.4 个百分点（TB2.1：−4.5 / +1.4 / +1.6；SWE-bench Pro Hard：−1.0 / 0.0 / 0.0），同时每个已解决任务的平均输出 token 下降 19%（配对评测中 TB2.1 少 9–11%，SWE-bench Pro 少 19–33%），且 6 个设置的工具调用数均低于基座模型。作者特别提醒 `step 120` 的教训：虽然节省 28% token，但 `avg@3` 暴跌 12.8 个百分点，说明仅看训练曲线会掩盖准确率崩塌。",
+      "why_it_matters": "这篇工程复盘是学习后训练与 M3 课程（`m3-lora`、`m3-grpo`）的绝佳材料：它用真实消融解释了 GRPO 组内归一化在“全对组”上的数学退化机制，并示范了为什么应该用“每个已解决尝试的输出 token”而不是单纯平均长度来评估推理效率。",
+      "source_url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "LoRA",
+        "GRPO",
+        "Agent Harness",
+        "Qwen4"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
+    {
+      "id": "vn-20261229-google-embeddinggemma-biomed",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 开源 EmbeddingGemma for Biomedicine：270M/440M 轻量多模态医学嵌入模型",
+      "change_type": "model_release",
+      "date": "2026-12-17",
+      "summary": "Google DeepMind 推出面向医疗 AI 开发者的开源轻量多模态嵌入模型 EmbeddingGemma for Biomedicine，基于 Gemma 4 架构并延续 EmbeddingGemma 2 的端侧设计，将医学影像（如胸片、乳腺钼靶、病理切片）、临床文本与单细胞基因表达谱映射到同一 768 维共享向量空间，以支持医院内网或完全离线的检索、分类、聚类与 RAG 工作流。模型采用模块化加载：纯文本模式激活 270M 参数（权重内存约 550 MB），图文模式激活 440M 参数（约 880 MB），统一打包于保留 300M 音频编码器的 740M 参数 checkpoint 中；经 LiteRT-LM 压缩的端侧版本可小于 200 MB。上下文窗口为 8,192 tokens，并支持 Matryoshka Representation Learning 将向量从 768 维截断至 512 或 256 维（索引存储最高缩小 3×）。官方模型卡显示，其在 33 项主要生物医学基准中的 32 项超越基线，在 27 项影像与临床文本任务中的 26 项击败参数量近两倍的 MedSigLIP，并在全部 6 项单细胞 linear-probe 基准上领先 scFoundation 与 Geneformer；配合 MedGemma 2 26B A4B 在全部 10 项临床/多模态 RAG 基准上优于无检索基线（在合成纵向健康记录问答中，仅检索 Top-5 记录即达 95.0%，接近全量记录上界 97.4%）。模型以 HAI-DEF Terms of Use 在 Hugging Face、Gemini 平台与 Kaggle 开放，支持 Transformers、Sentence Transformers、LiteRT-LM、vLLM、SGLang、MLX、llama.cpp 与 Ollama。",
+      "why_it_matters": "隐私敏感场景展示了“轻量端侧专用 Embedding + 可溯源 RAG”的工程价值。其中 Matryoshka 表示学习（前 k 维即有效子向量）与模块化多模态编码器设计，是学习 M4 检索系统与 M6 跨模态对齐时值得关注的实用技巧。",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source_label": "Google 官方博客（DeepMind）",
+      "tags": [
+        "Embeddings",
+        "Multimodal",
+        "RAG",
+        "Edge AI"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
+    {
+      "id": "vn-20261229-hf-smolswarm",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face 发布 SmolSwarm：通过自蒸馏训练小模型学会多智能体协作",
+      "change_type": "research",
+      "date": "2026-12-17",
+      "summary": "Hugging Face 开源 SmolSwarm 完整配方（含 `SmolSwarm-9B` 模型、`FineSwarms-Math` 数据集、训练评测代码与终端扩展 `Pi Swarm`），探索如何让开源小模型（基座 `Qwen3.5-9B`）在共享留言板（Legion）上高效协作而非盲目堆叠 Agent 数量。第一阶段通过迭代提示词（从 Minimal 到强调“先分享思路、用不同方法交叉核验、拒绝盲从”的 Stage 2），在 AoPS Bench 4 智能体团队（`Team@4`）上将沉默 Agent 比例从 84.1% 降至 37.2%，被 @ 回复率从 21.1% 升至 63.8%，准确率从 57.2% 提至 69.8%（+12.6 pp）。第二阶段用该提示词在 4,703 道 AoPS 训练题上生成 18,098 条轨迹（10.0k 条答对），按“个人与团队均正确、轨迹无异常、必须发言且存在真实互动”筛出 4,119 条（1,953 题，102.4M tokens），并在单张 NVIDIA B300 上做约 13 小时全参数 SFT（仅对 Agent 自身输出计损，共 52.6M loss tokens，屏蔽工具返回与队友消息，lr `1e-5`、cosine、batch 32、3 epochs、上下文 131,072）。实测在 AoPS Bench 上，4 个 `SmolSwarm-9B` 智能体达 76.0%（平均 75,600 输出 tokens），超过 16 个基座 `Qwen3.5-9B` 智能体（74.6%，约 360,000 tokens，输出 token 减少 4.8×），沉默比例从 37.8% 降至 11.9%；未见分布 SmallMath 的 `Team@4` 从 80.5% 升至 85.2%；仅用 4 人团队训练仍可外推至 16 人团队（AoPS Hard 子集上 k=16 时领先基座 11.2 pp）。",
+      "why_it_matters": "与单纯把单机解题能力做强的 SFT 不同，SmolSwarm 揭示“更会解题不等于更会配合”，并用非常干净的数据过滤 + loss masking 自蒸馏配方给出了低成本多智能体协作训练范本，非常适合本科生复现其“验证与协作动态指标”框架。",
+      "source_url": "https://huggingface.co/blog/smolswarm",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "Multi-Agent",
+        "Self-Distillation",
+        "Open Weights",
+        "SFT"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
     {
       "id": "vn-20261228-deepmind-cryptanalysis",
       "vendor": "Google DeepMind",

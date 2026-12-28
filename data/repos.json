@@ -1,12 +1,55 @@
 {
-  "updated_at": "2026-12-27T23:14:25Z",
-  "count": 8,
+  "updated_at": "2026-12-28T23:13:06Z",
+  "count": 10,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
-    "ML Foundations"
+    "ML Foundations",
+    "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "repo-graphify-labs-graphify",
+      "full_name": "Graphify-Labs/graphify",
+      "name": "graphify",
+      "repo_url": "https://github.com/Graphify-Labs/graphify",
+      "stars": 165998,
+      "forks": 16059,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-28T16:10:02Z",
+      "domain": "RAG & Retrieval",
+      "summary": "将任意代码库以及配套文档、SQL schema、配置与 PDF 转为可查询知识图谱的工具，并以 `/graphify` skill 形式接入 Claude Code、Cursor、Codex 与 Gemini CLI。特点是采用本地确定性 AST 解析构建节点与关系、为每条边保留解释且无需向量数据库。仓库模块边界清晰，并由 `tests/test_architecture_doc.py` 自动校验架构文档符号与源码一致，避免文档漂移。",
+      "why_interesting": "学习 RAG（M4）时容易默认“一切检索都靠向量库切片”。Graphify 展示了一条互补路线：用确定性 AST + 图社区分析（Louvain）+ MCP 服务暴露结构化关系，既能和向量检索对照优缺点，又能学到清晰的 Python 流水线工程设计。",
+      "study_points": [
+        "先读 `ARCHITECTURE.md` 中的模块表，并对照 `tests/test_architecture_doc.py` 学习如何用单元测试防止架构文档过时",
+        "顺着主流水线依次阅读 `graphify/detect.py`、`graphify/extract.py`、`graphify/build.py`、`graphify/cluster.py` 与 `graphify/analyze.py`（重点看 `god_nodes`、`find_import_cycles`）",
+        "查看 `graphify/serve.py` 与 `graphify/benchmark.py`，了解图谱如何通过 MCP stdio/HTTP 暴露给 Agent，以及如何定量对比整库 vs 子图 token 消耗"
+      ],
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
+    {
+      "id": "repo-bojieli-ai-agent-book",
+      "full_name": "bojieli/ai-agent-book",
+      "name": "ai-agent-book",
+      "repo_url": "https://github.com/bojieli/ai-agent-book",
+      "stars": 62442,
+      "forks": 7403,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-16T04:07:42Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "李博杰著作《深入理解 AI Agent：设计原理与工程实践》的开源主仓库（3.0 版），围绕“Agent = LLM + 上下文 + 工具”核心公式组织 10 章正文、115 幅重绘插图与 111 个配套实验（并提供中文原版与多语种社区译本的 PDF/EPUB 及在线阅读）。仓库支持按章使用 `uv sync --locked --extra ch1`（可替换为 `ch2`~`ch10`）隔离依赖复现实验，姊妹篇 `ai-infra-book` 也已同步开源。",
+      "why_interesting": "对尚未定细分方向的大三 AI 学生来说，这是把散落的论文与工程博客串联成体系的优质中文读物：既有理论框架，又直接把上下文工程、多模态/异步交互、Agent 评估和后训练落实到按章可运行的实验目录里。",
+      "study_points": [
+        "先翻 `book/chapter1.md` 并按 README 提示跑通 `chapter1/context`（注意模型实验需自行配置 API Key 或支持 Ollama 的实验选项）",
+        "结合今日 Uspace 多模态流式主题，浏览 `chapter6/` 目录（如 `async-agent`、`live-audio`、`streaming-speech`、`computer-use-open-model`）了解交互空间扩展",
+        "重点研读 `chapter7/`（`agent-cost-analysis`、`tau2-bench-eval`、`elo-leaderboard`、`model-action-threshold`），建立系统化的 Agent 评估与成本核算视角"
+      ],
+      "issue_date": "2026-12-29",
+      "issue_number": 5
+    },
     {
       "id": "repo-qwenlm-open-computer-use",
       "full_name": "QwenLM/open-computer-use",

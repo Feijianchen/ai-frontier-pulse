@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T23:14:25Z",
-  "published_count": 3,
+  "updated_at": "2026-12-28T23:13:06Z",
+  "published_count": 4,
   "total_topics": 32,
   "hot_labs_count": 1,
   "modules": [
@@ -77,8 +77,16 @@
             "验证 RoPE 旋转后的 Q·K 点积仅依赖相对位置 m-n",
             "理解上下文外推（NTK / YaRN）调整基频的基本思路"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-29",
+            "issue_number": 5,
+            "title": "RoPE 旋转位置编码的几何直觉与相对位置性质",
+            "type": "micro_lab",
+            "difficulty": "进阶",
+            "code_verified": true,
+            "summary": "RoPE（Rotary Position Embedding）不向 token 向量相加位置偏置，而是把 `d_head` 维向量按两两一组切分为 `d_head / 2` 个二维平面，依据位置 `m` 与各频段角频率 `theta_i = base^(-2i / d_head)` 施加二维旋转矩阵 `R_m`。今日用纯 Python 实现 RoPE 并完成两个核心实验：① 数值验证旋转保持向量范数，且 Query（位置 `m`）与 Key（位置 `n`）的内积严格只依赖相对位置 `m - n`；② 在训练长度 `4096` 外推到 `16384` 时，定量对比原始 RoPE、线性位置插值（PI）、NTK-aware 基频缩放与 YaRN 分频混合策略在各维度上的旋转周期变化。"
+          }
         },
         {
           "id": "m1-kvcache",
