@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T23:13:06Z",
-  "count": 10,
+  "updated_at": "2026-12-29T23:09:53Z",
+  "count": 12,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
@@ -8,6 +8,48 @@
     "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "repo-qwenlm-qwen-code",
+      "full_name": "QwenLM/qwen-code",
+      "name": "qwen-code",
+      "repo_url": "https://github.com/QwenLM/qwen-code",
+      "stars": 31677,
+      "forks": 3691,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-29T23:08:00Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "Qwen 开源的全端 AI 编程智能体（Apache-2.0，TypeScript），覆盖终端、IDE 插件、桌面端、浏览器、Web UI 与即时通讯集成（Telegram/钉钉/微信/企微/飞书等），内置 Auto-Memory、Skills、SubAgents、MCP 以及实验性 Agent Teams/Dynamic Workflows，并支持多协议切换 OpenAI、Anthropic、Gemini、Qwen 与本地 Ollama/vLLM 模型及 Python/TypeScript/Java SDK。主仓库近期持续活跃，同时提供 `v1.0.0-preview` 预览分支。",
+      "why_interesting": "对想亲眼拆解生产级 Coding Agent 的本科生来说，`qwen-code` 的 monorepo 分层极其清晰：从核心循环、沙箱与权限确认总线，到 `browser-use`、`cua-driver` 甚至实时语音模块（`qwen-live`、`audio-capture`），几乎涵盖了当下 Agent 工程的全部核心拼图。",
+      "study_points": [
+        "从 `packages/core/src/` 入手，重点浏览 `agents/`、`mcp/`、`memory/`、`skills/`、`subagents/`、`sandbox/` 与 `confirmation-bus/`，理解工具调用与安全确认如何解耦",
+        "查看 `packages/harness/`（含 `core/`、`cli/`、`resource/`）与多语言 SDK 目录（`sdk-python/`、`sdk-typescript/`、`sdk-java/`），对比本地 CLI 与被嵌入 SDK 时的协议边界",
+        "结合今日 `Gemini Live Duplex 1` 话题，顺带浏览 `packages/live-host/`、`packages/qwen-live/`、`packages/audio-capture/` 与 `packages/browser-use/` 的职责划分"
+      ],
+      "issue_date": "2026-12-30",
+      "issue_number": 6
+    },
+    {
+      "id": "repo-infiniflow-ragflow",
+      "full_name": "infiniflow/ragflow",
+      "name": "ragflow",
+      "repo_url": "https://github.com/infiniflow/ragflow",
+      "stars": 96639,
+      "forks": 11849,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-29T14:33:45Z",
+      "domain": "RAG & Retrieval",
+      "summary": "InfiniFlow 开源的 Agent-native 上下文基础设施与 RAG 引擎（Go 主体 + Apache-2.0，2026-11-06 发布 `1.0.0`）。在文档解析（`deepdoc`）、混合检索与可溯源引用基础上，新增 Knowledge Compilation（可将文档与数据集编译为 Wiki、图谱、树、PageIndex、思维导图、时间线与 Skills）以及带决策头的 Agentic RAG 流水线与 MCP 支持。",
+      "why_interesting": "与今天 `Gemini Decision 2` 和 `Granite Switch 4.1.2` 讨论的“校准决策模型做 RAG 重排/过滤”完美呼应：翻开 `ragflow` 最新源码，就能直接看到一线 Go 工程项目如何把校准阈值、决策熔断/故障转移与结构化图/树导航整合进生产级检索系统。",
+      "study_points": [
+        "精读 `internal/agentic_rag/decision_judge.go` 及其依赖的 `internal/agentic_rag/decisionhead/`（尤其是 `contract.go`、`decisionhead.go`），留意源码注释对“校准阈值不能跨 provider 直接复用”的工程警示",
+        "对比查看同目录下的 `decision_breaker.go`、`decision_failover.go`、`decision_filter.go` 以及多模态检索工具（`tool_search_bm25_chunks.go`、`tool_search_semantic_chunks.go`、`tool_navigate_tree.go`、`tool_graph_explore.go`）",
+        "浏览 `internal/harness/`（`core/`、`events/`、`graph/`、`metrics/`、`replay/`）与 `internal/mcp/`，理解检索系统如何演进为可观测、可回放的 Agent 上下文层"
+      ],
+      "issue_date": "2026-12-30",
+      "issue_number": 6
+    },
     {
       "id": "repo-graphify-labs-graphify",
       "full_name": "Graphify-Labs/graphify",

@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-28T23:13:06Z",
+  "updated_at": "2026-12-29T23:09:53Z",
   "published_count": 4,
   "total_topics": 32,
-  "hot_labs_count": 1,
+  "hot_labs_count": 2,
   "modules": [
     {
       "id": "m1",
@@ -663,6 +663,24 @@
     }
   ],
   "hot_labs": [
+    {
+      "id": "lab-hot-2026-12-30-decision-model-calibration",
+      "curriculum_id": "hot-2026-12-30-decision-model-calibration",
+      "module_name": "热点专题实验室（周三加餐）",
+      "concepts": [
+        "单次前向决策原语（noul / choice / score）：固定选项对应词表 logits 后直接做 softmax 读出概率，无需逐 token 自回归生成；`score` 可用离散等级期望 `E[s] = sum(k * p_k)` 给出连续评分，并用归一化香农熵 `1 - H(p) / log(K)` 度量置信度。",
+        "温度缩放（Temperature Scaling）：用单个正标量 `T > 0` 计算 `softmax(z / T)`。因除以正数保持单调顺序，Top-1 预测与 Accuracy 严格不变，但能修正模型过自信（`T > 1` 拉平极端概率），从而同时降低 NLL、Brier Score 与期望校准误差（ECE）。",
+        "校准度指标（Brier & ECE）：Brier Score = `mean((p - y)^2)` 同时惩罚排序错误与置信失真；ECE 将预测置信度分桶，计算桶内平均置信度与真实准确率加权绝对差。如今天 `ragflow` 源码注释所警示，不同模型的校准阈值不可直接套用。",
+        "共享 Prefill 计费经济学：假设文档长 `L` tokens、并行挂载 `N` 个问题（每题约 `q` tokens）。非缓存生成式调用需付 `N * (L + q)` 输入与 `N * O` 输出；即便有 90% prefix cache 折扣，仍需反复支付输出 token 与思考 token；而共享输入单次前向决策模型仅付 `L + N * q` 输入且输出为 `$0`。"
+      ],
+      "issue_date": "2026-12-30",
+      "issue_number": 6,
+      "title": "拆解 Decision 模型核心：单次前向三原语、温度缩放校准与共享 Prefill 成本模型",
+      "type": "hot_topic_lab",
+      "difficulty": "进阶",
+      "code_verified": true,
+      "summary": "周三热点专题实验：紧扣今日双主线 `Gemini Decision 2` 与 `Granite Switch 4.1.2`，用零依赖纯 Python 完成三个可验证实验：① 实现 `noul`（是非）、`choice`（多选）与 `score`（量表期望分 + 归一化熵置信度）三个单次前向决策原语；② 在合成过自信验证集上执行温度缩放（Temperature Scaling），量化对比校准前后的 Accuracy、NLL、Brier Score 与 ECE；③ 基于 `Gemini Decision 2` 官方公布的 `$0.10 / 1M` 输入、`$0` 输出（共享输入仅计费一次）定价，与假设的独立生成式调用基线对比在 50K token 合同上并行做 `1`–`100` 项检查时的成本差异。"
+    },
     {
       "id": "lab-hot-2026-12-27-rsi-harness-gate",
       "curriculum_id": "hot-2026-12-27-rsi-harness-gate",
