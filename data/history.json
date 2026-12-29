@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-28T23:13:06Z",
+  "updated_at": "2026-12-29T23:09:53Z",
   "source_urls": {
+    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/": "2026-12-30",
+    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/": "2026-12-30",
+    "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": "2026-12-30",
+    "https://huggingface.co/blog/allenai/molmo3-vllm": "2026-12-30",
     "https://openai.com/index/voyager": "2026-12-29",
     "https://huggingface.co/blog/qwen4-harness-adapters": "2026-12-29",
     "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/": "2026-12-29",
@@ -28,6 +32,8 @@
     "2612.32186": "2026-12-25"
   },
   "github_repos": {
+    "qwenlm/qwen-code": "2026-12-30",
+    "infiniflow/ragflow": "2026-12-30",
     "graphify-labs/graphify": "2026-12-29",
     "bojieli/ai-agent-book": "2026-12-29",
     "qwenlm/open-computer-use": "2026-12-28",
@@ -40,6 +46,7 @@
     "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
+    "hot-2026-12-30-decision-model-calibration": "2026-12-30",
     "m1-rope": "2026-12-29",
     "m1-mha": "2026-12-28",
     "hot-2026-12-27-rsi-harness-gate": "2026-12-27",

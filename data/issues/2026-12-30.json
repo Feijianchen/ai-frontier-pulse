@@ -1,0 +1,166 @@
+{
+  "issue_number": 6,
+  "date": "2026-12-30",
+  "title": "周三热点期：Gemini Live Duplex 1 全双工多模态对话、Decision 模型双雄对决与 Molmo 3 接入 vLLM 工程复盘",
+  "summary": "正式第 6 期（2026-12-30，周三）：追踪 4 条一手官方发布（Google DeepMind Gemini Live 1 / Gemini Live Duplex 1、Gemini Decision 2 单次前向决策模型、IBM Granite Switch 4.1.2 开源决策适配器与 Ai2 Molmo 3 接入 vLLM 插件实战）；按 2 天论文精读节奏，今日为 Day 2/2 停留日，界面继续精选《One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction》（Uspace，`2612.41456`）；开源推荐 `QwenLM/qwen-code` 与 `infiniflow/ragflow`；周三热点专题实验室 `hot-2026-12-30-decision-model-calibration` 用纯 Python 复现 `noul` / `choice` / `score` 决策头、温度缩放校准（Brier / ECE / NLL）以及共享 prefill 计费模型。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261230-google-gemini-live-duplex-1",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1：迈向全双工音视频实时对话",
+      "change_type": "model_release",
+      "date": "2026-12-16",
+      "summary": "Google DeepMind 发布新一代实时音视频对话双模型（基于升级的 Gemini 4 Live 底座，沿用 Gemini Transcribe 1 新命名体系）：`Gemini Live 1`（API 模型名 `gemini-live-1`）面向全球规模语音 Agent 生产部署，覆盖 70+ 种语言与 2000+ 种音色，将 Sierra Tau-Bench 3.0 Voice 多语言任务完成率提升至 88.0%（前代为 79.2%），在 Artificial Analysis Speech-to-Speech Index 位列第 3，并在执行多步工具调用时提供更自然的边思考边播报体验；`Gemini Live Duplex 1`（`gemini-live-duplex-1`，主要面向英语优化，同样支持 2000+ 音色）是其首个全双工模型，将用户视频、用户音频与模型输出语音编织进三条并行连续流，可“边看、边听、边说”，支持主动聆听提示（如 “mm-hmm”）及双向打断，在 Full-Duplex-Bench v1.5 四任务均值达 88.4%，并登顶 Artificial Analysis Speech-to-Speech Index 第 1。两款模型均支持隐式上下文缓存（cached input tokens 享 95% 折扣）与全音频流不可感知 SynthID 水印；官方同步推出音视频全双工评测基准 `LiveAV-Bench`。开发者可通过 Google AI Studio 及 Live Interactions API（`gemini-live-duplex-1` 支持 WebRTC 与 WebSocket 及异步工具调用）接入，移动端 Gemini app 已上线 `Gemini Live 1`。",
+      "why_it_matters": "传统语音 Agent 本质是“轮流发言（turn-taking）”，一声简短的“嗯/好”就会误触发打断；Duplex 1 把音视频三路流改为并行连续状态机，代表实时交互的范式迁移。这也与今天 HF Daily Papers 榜首《LLaDA3.0-Live》（`2612.44721`）探索的实时全双工方向形成呼应。",
+      "source_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "Full-Duplex",
+        "Voice Agent",
+        "Multimodal",
+        "Gemini"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261230-google-gemini-decision-2",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 发布 Gemini Decision 2：单次前向返回校准概率，输入 $0.10/1M 且输出免费",
+      "change_type": "model_release",
+      "date": "2026-12-15",
+      "summary": "Google DeepMind 推出非生成式决策模型 `Gemini Decision 2`（模型名 `gemini-decision-2`，通过 `google-genai` SDK 的 `client.decisions.create` 与 `v1beta` Decisions API 调用）。与逐词生成文本的 LLM 不同，它将共享输入（原生支持文本、图像、音频、视频、PDF，上下文最高 256K tokens）与一组固定问题同时送入，在单次前向计算中直接返回三类校准概率结果：是非题（`noul`）、多选题（`choice`）与量表打分（`score`，含 `score` 与 `confidence`）。官方披露，模型在 Artificial Analysis Decision Index 上以 79 分并列第 1（较 Gemini Decision 1 提升 13 分），端到端 API 延迟降至 120–170 ms；自上月推出 Decisions API 以来已累计处理超 300 亿次决策。官方演示包括不到 1 秒扫描 100 份 PDF 合同（标出 97 份已签与 3 份未签）、免 STT 直接对客服音频分类路由，以及 9.7 秒完成 2,330 次并行视觉判定。定价与前代持平：每 100 万输入 tokens 仅 $0.10，输出 tokens 为 $0（且共享输入无论挂载多少问题仅计费一次，无思考 token 账单），Google AI Studio 提供原型测试免费额度；内部已在 YouTube 推荐内容质量评估与 Google Shopping 商品筛选中落地。",
+      "why_it_matters": "大量 Agent 路由、RAG 重排、合规审计与视觉状态校验其实不需要模型“写作文”，只需要低延迟、可校准的概率分布。共享 prefill 一次计费 + $0 输出的定价结构，大幅压缩了多维度质检成本——详见今天周三热点实验的定量对比。",
+      "source_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "Decision Model",
+        "Calibration",
+        "Pricing",
+        "RAG Rerank"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261230-hf-granite-switch-412",
+      "vendor": "Hugging Face",
+      "title": "IBM 发布 Granite Switch 4.1.2：开源 Decision LoRA/aLoRA 适配器对接 vLLM `/v1/systemone` 与 MCP",
+      "change_type": "model_release",
+      "date": "2026-12-17",
+      "summary": "IBM Granite 团队在 Hugging Face 博客发布 `Granite Switch 4.1.2`，聚焦两项更新：第一，用新训练目标（同时奖励正确选项排第一与概率匹配真实置信度）重训了 `Granite 4.1 8B` 与 `30B` 的 Decision LoRA 及 aLoRA 适配器，在 Jev Decision Index 上 `30B LoRA` 总分由 53.8 升至 67.6，`8B LoRA` 由 48.2 升至 64.4（aLoRA 版本亦有类似提升）。部署端现已支持 vLLM 新增的 `/v1/systemone` 接口（传入状态与带标签问题，一次返回校准概率）；Decision aLoRA 可在携带问题的用户轮次按需切换，并与主模型共享 prompt cache。在面向 25 万余员工、日均约 20,000 次对话的 AskIBM 实测中，团队将快捷动作、路由与提示注入护栏三个适配器组合进单张 GPU 上的 `Granite Switch 4.1 8B`（模型体积仅增加约 3.5%），完整一轮中位耗时 3.65 秒，比现行 `Claude Sonnet 5` 单次路由调用（中位 8.5 秒）快一倍以上；在 1,000 条未见真实对话上与 Claude 的路由决策一致率为 85%，快捷动作开箱准确率 69%、经 AskIBM 数据微调后达 87%。第二，将查询澄清、可回答性检查、幻觉检测与引用生成等适配器封装为 MCP Server，供任意支持工具调用的闭源前沿模型按需调用；在 507 段多轮对话的 `MT-RAG-UN` 基准上，接入 Granite Switch 后 Claude Opus 三项指标均获提升，其中面对 78 段歧义对话主动追问澄清的次数从 31 次升至 67 次。",
+      "why_it_matters": "与闭源 API 形态的 `Gemini Decision 2` 形成绝佳对照：`Granite Switch 4.1.2` 展示了开源轻量化路线——用仅增约 3.5% 体积的可组合 LoRA/aLoRA 适配器共享 prompt cache，并以 MCP 协议成为前沿闭源模型的“专业副驾”。",
+      "source_url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "source_label": "Hugging Face 官方博客（IBM Granite）",
+      "tags": [
+        "Decision Model",
+        "LoRA",
+        "MCP",
+        "vLLM"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261230-hf-allenai-molmo3-vllm",
+      "vendor": "Hugging Face",
+      "title": "Ai2 工程复盘：免分叉将 Molmo 3 的注意力指向与分割头塞进 vLLM-Omni 推理管线",
+      "change_type": "infra_release",
+      "date": "2026-12-17",
+      "summary": "Allen Institute for AI（Ai2）在 Hugging Face 博客发布长文复盘如何以插件方式（零 fork）将 `Molmo 3` 接入 `vLLM`。与直接输出坐标文本（如 `x=64.2, y=45.2`）的常规 VLM 不同，`Molmo 3` 使用三级图像键（`28x28` patch 键、`14x14` ViT subpatch 键与每 subpatch 16 个 `3.5x3.5` 像素的 location 键）配合 `<|PATCH|>`、`<|SUBPATCH|>`、`<|LOCATION|>` 与 `<|MASK|>` 特殊 grounding token 做由粗到细的注意力点积指向与掩码分割。为适配 vLLM 高度固化的推理管线，团队设计了多条侧信道（side channels）：`pre_process` 注入如 `<|PATCH_591|>` 的伪扩展 token 夹带位置 ID；`embed_multimodal` 返回超宽张量夹带 ViT 特征与位置映射（因 `bf16` 仅能精确表示 ≤256 的整数，把整数拆成多份 base-256 位存入 `bf16`），以兼容 vLLM 图像特征缓存；`forward` 切换至 `vLLM-Omni` 获取按请求隔离的状态字典与 `OmniOutput.multimodal_outputs`（默认将大张量卸载至 CPU，也支持 `MOLMO3_GROUNDING_STORE=kv` 纳入 KV Cache 显存账本），并在请求抢占重放时重建嵌入；`compute_logits` 依据前一步状态屏蔽非法 grounding token 顺序；`post_process` 解码像素坐标并做 RLE 掩码压缩。文章同时列出限制（暂不支持 `FULL_AND_PIECEWISE` / `FULL` 编译、prefix caching、流水线并行、投机解码与 beam search），并在复盘中记录使用 `Claude Opus 5.1`–`5.4` 辅助编码时发现了一处 vLLM 拆分图像 token 的核心 bug，由此提醒学界警惕过度优化特定架构带来的“基础设施锁定效应（infrastructure lock-in）”。",
+      "why_it_matters": "这篇博客堪称大模型推理系统（M2 课程）的教科书级案例：它拆解了 `vLLM` 六个生命周期钩子的数据流约束，也点破了一个容易被忽视的真相——今天很多模型长得很像，往往不是因为没有更好的设计，而是为了顺滑跑进现有的推理基础设施。",
+      "source_url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "source_label": "Hugging Face 官方博客（Ai2）",
+      "tags": [
+        "vLLM",
+        "VLM",
+        "Grounding",
+        "Inference Systems"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [],
+  "github_projects": [
+    {
+      "id": "repo-qwenlm-qwen-code",
+      "full_name": "QwenLM/qwen-code",
+      "name": "qwen-code",
+      "repo_url": "https://github.com/QwenLM/qwen-code",
+      "stars": 31677,
+      "forks": 3691,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-29T23:08:00Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "Qwen 开源的全端 AI 编程智能体（Apache-2.0，TypeScript），覆盖终端、IDE 插件、桌面端、浏览器、Web UI 与即时通讯集成（Telegram/钉钉/微信/企微/飞书等），内置 Auto-Memory、Skills、SubAgents、MCP 以及实验性 Agent Teams/Dynamic Workflows，并支持多协议切换 OpenAI、Anthropic、Gemini、Qwen 与本地 Ollama/vLLM 模型及 Python/TypeScript/Java SDK。主仓库近期持续活跃，同时提供 `v1.0.0-preview` 预览分支。",
+      "why_interesting": "对想亲眼拆解生产级 Coding Agent 的本科生来说，`qwen-code` 的 monorepo 分层极其清晰：从核心循环、沙箱与权限确认总线，到 `browser-use`、`cua-driver` 甚至实时语音模块（`qwen-live`、`audio-capture`），几乎涵盖了当下 Agent 工程的全部核心拼图。",
+      "study_points": [
+        "从 `packages/core/src/` 入手，重点浏览 `agents/`、`mcp/`、`memory/`、`skills/`、`subagents/`、`sandbox/` 与 `confirmation-bus/`，理解工具调用与安全确认如何解耦",
+        "查看 `packages/harness/`（含 `core/`、`cli/`、`resource/`）与多语言 SDK 目录（`sdk-python/`、`sdk-typescript/`、`sdk-java/`），对比本地 CLI 与被嵌入 SDK 时的协议边界",
+        "结合今日 `Gemini Live Duplex 1` 话题，顺带浏览 `packages/live-host/`、`packages/qwen-live/`、`packages/audio-capture/` 与 `packages/browser-use/` 的职责划分"
+      ]
+    },
+    {
+      "id": "repo-infiniflow-ragflow",
+      "full_name": "infiniflow/ragflow",
+      "name": "ragflow",
+      "repo_url": "https://github.com/infiniflow/ragflow",
+      "stars": 96639,
+      "forks": 11849,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-29T14:33:45Z",
+      "domain": "RAG & Retrieval",
+      "summary": "InfiniFlow 开源的 Agent-native 上下文基础设施与 RAG 引擎（Go 主体 + Apache-2.0，2026-11-06 发布 `1.0.0`）。在文档解析（`deepdoc`）、混合检索与可溯源引用基础上，新增 Knowledge Compilation（可将文档与数据集编译为 Wiki、图谱、树、PageIndex、思维导图、时间线与 Skills）以及带决策头的 Agentic RAG 流水线与 MCP 支持。",
+      "why_interesting": "与今天 `Gemini Decision 2` 和 `Granite Switch 4.1.2` 讨论的“校准决策模型做 RAG 重排/过滤”完美呼应：翻开 `ragflow` 最新源码，就能直接看到一线 Go 工程项目如何把校准阈值、决策熔断/故障转移与结构化图/树导航整合进生产级检索系统。",
+      "study_points": [
+        "精读 `internal/agentic_rag/decision_judge.go` 及其依赖的 `internal/agentic_rag/decisionhead/`（尤其是 `contract.go`、`decisionhead.go`），留意源码注释对“校准阈值不能跨 provider 直接复用”的工程警示",
+        "对比查看同目录下的 `decision_breaker.go`、`decision_failover.go`、`decision_filter.go` 以及多模态检索工具（`tool_search_bm25_chunks.go`、`tool_search_semantic_chunks.go`、`tool_navigate_tree.go`、`tool_graph_explore.go`）",
+        "浏览 `internal/harness/`（`core/`、`events/`、`graph/`、`metrics/`、`replay/`）与 `internal/mcp/`，理解检索系统如何演进为可观测、可回放的 Agent 上下文层"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-hot-2026-12-30-decision-model-calibration",
+    "curriculum_id": "hot-2026-12-30-decision-model-calibration",
+    "module_name": "热点专题实验室（周三加餐）",
+    "title": "拆解 Decision 模型核心：单次前向三原语、温度缩放校准与共享 Prefill 成本模型",
+    "type": "hot_topic_lab",
+    "difficulty": "进阶",
+    "summary": "周三热点专题实验：紧扣今日双主线 `Gemini Decision 2` 与 `Granite Switch 4.1.2`，用零依赖纯 Python 完成三个可验证实验：① 实现 `noul`（是非）、`choice`（多选）与 `score`（量表期望分 + 归一化熵置信度）三个单次前向决策原语；② 在合成过自信验证集上执行温度缩放（Temperature Scaling），量化对比校准前后的 Accuracy、NLL、Brier Score 与 ECE；③ 基于 `Gemini Decision 2` 官方公布的 `$0.10 / 1M` 输入、`$0` 输出（共享输入仅计费一次）定价，与假设的独立生成式调用基线对比在 50K token 合同上并行做 `1`–`100` 项检查时的成本差异。",
+    "concepts": [
+      "单次前向决策原语（noul / choice / score）：固定选项对应词表 logits 后直接做 softmax 读出概率，无需逐 token 自回归生成；`score` 可用离散等级期望 `E[s] = sum(k * p_k)` 给出连续评分，并用归一化香农熵 `1 - H(p) / log(K)` 度量置信度。",
+      "温度缩放（Temperature Scaling）：用单个正标量 `T > 0` 计算 `softmax(z / T)`。因除以正数保持单调顺序，Top-1 预测与 Accuracy 严格不变，但能修正模型过自信（`T > 1` 拉平极端概率），从而同时降低 NLL、Brier Score 与期望校准误差（ECE）。",
+      "校准度指标（Brier & ECE）：Brier Score = `mean((p - y)^2)` 同时惩罚排序错误与置信失真；ECE 将预测置信度分桶，计算桶内平均置信度与真实准确率加权绝对差。如今天 `ragflow` 源码注释所警示，不同模型的校准阈值不可直接套用。",
+      "共享 Prefill 计费经济学：假设文档长 `L` tokens、并行挂载 `N` 个问题（每题约 `q` tokens）。非缓存生成式调用需付 `N * (L + q)` 输入与 `N * O` 输出；即便有 90% prefix cache 折扣，仍需反复支付输出 token 与思考 token；而共享输入单次前向决策模型仅付 `L + N * q` 输入且输出为 `$0`。"
+    ],
+    "prerequisites": [
+      "Softmax 函数与香农熵定义",
+      "二分类概率、Brier Score 与对数似然（NLL）基础",
+      "LLM Prefill vs Decode 计费直觉"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\n\n# Educational pure-Python simulation inspired by Gemini Decision 2 & Granite Switch 4.1.2.\n# NOTE: All logits/samples and generative baseline prices below are SYNTHETIC/ILLUSTRATIVE\n# (only Gemini Decision 2's $0.10/1M input & $0 output rate is from the Dec 15, 2026 official blog).\n\ndef softmax(logits, temp=1.0):\n    scaled = [z / temp for z in logits]\n    m = max(scaled)\n    exps = [math.exp(z - m) for z in scaled]\n    total = sum(exps)\n    return [e / total for e in exps]\n\ndef normalized_confidence(probs):\n    k = len(probs)\n    entropy = -sum(p * math.log(max(p, 1e-12)) for p in probs)\n    return 1.0 - entropy / math.log(k)\n\n# Experiment 1: Single-pass decision primitives (noul / choice / score)\nnoul_p_yes = softmax([-1.4, 2.1])[1]\nchoice_labels = [\"billing\", \"it_support\", \"shipping\", \"sales\"]\nchoice_probs = softmax([0.2, 2.7, -0.5, 0.1])\nchoice_best = choice_labels[max(range(len(choice_probs)), key=lambda i: choice_probs[i])]\nrubric_probs = softmax([-0.6, 1.3, 1.8])\nrubric_score = sum(k * p for k, p in enumerate(rubric_probs))  # levels 0, 1, 2\n\nprint(\"[Experiment 1: Single-Pass Decision Primitives (Synthetic Logits)]\")\nprint(f\"  noul   has_fire   : P(yes) = {noul_p_yes:.4f}\")\nprint(f\"  choice route      : best = {choice_best} | probs = {[round(p, 3) for p in choice_probs]} | conf = {normalized_confidence(choice_probs):.3f}\")\nprint(f\"  score  intensity  : E[s] = {rubric_score:.3f} (0..2) | probs = {[round(p, 3) for p in rubric_probs]} | conf = {normalized_confidence(rubric_probs):.3f}\")\n\n# Experiment 2: Temperature Scaling on synthetic overconfident binary validation logits\nrandom.seed(7)\nn_samples = 400\nval_logits = []\nval_labels = []\nfor _ in range(n_samples):\n    true_logit = random.gauss(0.0, 1.6)\n    true_p = 1.0 / (1.0 + math.exp(-true_logit))\n    y = 1 if random.random() < true_p else 0\n    # Model is ~2.4x overconfident (sharper logits than true data-generating odds)\n    pred_logit = 2.4 * true_logit + random.gauss(0.0, 0.25)\n    val_logits.append(pred_logit)\n    val_labels.append(y)\n\ndef sigmoid(x):\n    if x >= 0:\n        z = math.exp(-x)\n        return 1.0 / (1.0 + z)\n    z = math.exp(x)\n    return z / (1.0 + z)\n\ndef eval_calibration(logits, labels, temp, bins=5):\n    probs = [sigmoid(z / temp) for z in logits]\n    n = len(labels)\n    acc = sum(1 for p, y in zip(probs, labels) if (p >= 0.5) == bool(y)) / n\n    brier = sum((p - y) ** 2 for p, y in zip(probs, labels)) / n\n    nll = -sum(y * math.log(max(p, 1e-12)) + (1 - y) * math.log(max(1 - p, 1e-12)) for p, y in zip(probs, labels)) / n\n    ece = 0.0\n    for b in range(bins):\n        lo, hi = b / bins, (b + 1) / bins\n        idx = [i for i, p in enumerate(probs) if (lo <= p < hi) or (b == bins - 1 and p == 1.0)]\n        if idx:\n            avg_p = sum(probs[i] for i in idx) / len(idx)\n            avg_y = sum(labels[i] for i in idx) / len(idx)\n            ece += (len(idx) / n) * abs(avg_p - avg_y)\n    return acc, nll, brier, ece\n\ncandidates = [0.8, 1.0, 1.5, 2.0, 2.4, 3.0, 4.0]\nraw_metrics = eval_calibration(val_logits, val_labels, 1.0)\nbest_t, best_metrics = min(((t, eval_calibration(val_logits, val_labels, t)) for t in candidates), key=lambda x: x[1][1])\n\nassert abs(raw_metrics[0] - best_metrics[0]) < 1e-12, \"Temperature scaling must preserve accuracy!\"\nassert best_metrics[1] < raw_metrics[1] and best_metrics[2] < raw_metrics[2]\n\nprint(f\"\\n[Experiment 2: Temperature Scaling Calibration (N={n_samples} Synthetic Overconfident Samples)]\")\nprint(f\"  {'T':>5} {'Acc':>7} {'NLL':>8} {'Brier':>8} {'ECE(5)':>8}\")\nfor t in [1.0, 1.5, 2.0, 2.4, 3.0]:\n    a, nll, br, ece = eval_calibration(val_logits, val_labels, t)\n    mark = \" <-- best NLL\" if t == best_t else \"\"\n    print(f\"  {t:>5.1f} {a:>7.3f} {nll:>8.4f} {br:>8.4f} {ece:>8.4f}{mark}\")\n\n# Experiment 3: Shared-prefill cost model on a 50,000-token contract\n# Official Decision 2 rate: $0.10/1M input, $0 output, shared input billed once.\n# Illustrative generative baseline: $1.00/1M uncached input, $0.10/1M cached input, $4.00/1M output.\nL_doc = 50_000\nq_tokens = 40      # illustrative tokens per question instruction\no_tokens = 150     # illustrative JSON/reasoning output tokens per generative call\nprint(f\"\\n[Experiment 3: Cost per 1,000 Contracts (L={L_doc:,} tok, q={q_tokens}, gen_out={o_tokens})]\")\nprint(f\"  {'Checks(N)':>10} {'Decision($)':>13} {'Gen+Cache($)':>14} {'GenNoCache($)':>15} {'vs Cache':>10}\")\nfor n_q in [1, 5, 20, 100]:\n    # 1,000 contracts\n    dec_cost = 1000 * ((L_doc + n_q * q_tokens) * 0.10 / 1e6)\n    gen_nocache = 1000 * (n_q * (L_doc + q_tokens) * 1.00 + n_q * o_tokens * 4.00) / 1e6\n    # 1st call pays uncached L_doc; remaining (n_q - 1) calls hit 90%-discounted cache on L_doc\n    gen_cache = 1000 * (((L_doc + n_q * q_tokens) * 1.00 if n_q == 1 else (L_doc * 1.00 + (n_q - 1) * L_doc * 0.10 + n_q * q_tokens * 1.00)) + n_q * o_tokens * 4.00) / 1e6\n    print(f\"  {n_q:>10} {dec_cost:>13.2f} {gen_cache:>14.2f} {gen_nocache:>15.2f} {gen_cache / dec_cost:>9.1f}x\")\n",
+    "extension_tasks": [
+      "把 Experiment 2 中的 `pred_logit = 2.4 * true_logit` 改为 `0.5 * true_logit`（模拟欠自信模型），验证最优温度是否会落到 `T < 1.0`，同时检查 Accuracy 是否依然保持不变。",
+      "绘制可靠性图（Reliability Diagram）：在每个置信度桶打印样本数、平均置信度与真实准确率，观察高分桶在 `T=1.0` 时“说 95% 把握、实际只对 78%”的典型过自信现象。",
+      "结合今日开源仓库 `infiniflow/ragflow` 的 `internal/agentic_rag/decision_judge.go`（体会其注释强调的 relevance vs sufficiency 区分），给 Experiment 2 分别加上 `0.80` 与 `0.71` 操作点阈值，对比校准前后的召回率与误报率。",
+      "思考题：为什么在 Experiment 3 里即使生成式 LLM 启用了 90% prefix cache 折扣，并行做 100 项检查时成本仍远高于单次前向决策模型？（提示：分解 cached input、输出 token 费与 TTFT/延迟）"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[Experiment 1: Single-Pass Decision Primitives (Synthetic Logits)]\n  noul   has_fire   : P(yes) = 0.9707\n  choice route      : best = it_support | probs = [0.069, 0.835, 0.034, 0.062] | conf = 0.552\n  score  intensity  : E[s] = 1.536 (0..2) | probs = [0.053, 0.357, 0.589] | conf = 0.239\n\n[Experiment 2: Temperature Scaling Calibration (N=400 Synthetic Overconfident Samples)]\n      T     Acc      NLL    Brier   ECE(5)\n    1.0   0.740   0.6524   0.1944   0.1150\n    1.5   0.740   0.5601   0.1837   0.0647\n    2.0   0.740   0.5332   0.1791   0.0449\n    2.4   0.740   0.5282   0.1781   0.0387 <-- best NLL\n    3.0   0.740   0.5313   0.1789   0.0401\n\n[Experiment 3: Cost per 1,000 Contracts (L=50,000 tok, q=40, gen_out=150)]\n   Checks(N)   Decision($)   Gen+Cache($)   GenNoCache($)   vs Cache\n           1          5.00          50.64           50.64      10.1x\n           5          5.02          73.20          253.20      14.6x\n          20          5.08         157.80         1012.80      31.1x\n         100          5.40         609.00         5064.00     112.8x"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2026-12-30/raw_sources.json, directly browsed primary official pages (Google DeepMind Gemini Live 1 & Duplex 1, Google DeepMind Gemini Decision 2, Hugging Face IBM Granite Switch 4.1.2, Hugging Face Ai2 Molmo 3 in vLLM), live gh api checks (QwenLM/qwen-code README & packages/* directories, infiniflow/ragflow README & internal/agentic_rag/decision_judge.go & internal/harness/* & internal/mcp/*), and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items are primary official announcements present verbatim with primary=true in raw_sources.json['vendor_feed_items'] and matching published dates (2026-12-16, 2026-12-15, 2026-12-17, 2026-12-17); zero secondary/aggregator domains used. Audit catches fixed: softened '压缩了数个量级' to '大幅压缩' in Gemini Decision 2 why_it_matters, tightened 'KV/prompt cache' to 'prompt cache' in Granite Switch 4.1.2, and aligned ragflow 0.80/0.71 operating point wording to decision_judge.go verbatim. Papers[] is empty per today_plan Day 2/2 stay day for 2612.41456 (max HF upvote today is 62 < 100). Wednesday hot_topic_lab strictly follows today_plan (curriculum_id=hot-2026-12-30-decision-model-calibration, type=hot_topic_lab), uses Python stdlib only (math, random), and clearly labels synthetic logits and illustrative generative baseline rates.",
+    "verified_at": "2026-12-29T23:09:46Z",
+    "url_checks_passed": 6,
+    "url_checks_total": 6,
+    "github_verified_count": 2,
+    "papers_verified_count": 0,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

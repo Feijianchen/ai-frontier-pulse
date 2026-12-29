@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-28T23:13:06Z",
-  "latest_date": "2026-12-29",
+  "updated_at": "2026-12-29T23:09:53Z",
+  "latest_date": "2026-12-30",
   "totals": {
-    "issues": 5,
-    "vendor_news": 20,
+    "issues": 6,
+    "vendor_news": 24,
     "papers": 3,
-    "github_projects": 10,
+    "github_projects": 12,
     "labs_published": 4,
-    "hot_labs_published": 1,
+    "hot_labs_published": 2,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 6,
+      "date": "2026-12-30",
+      "title": "周三热点期：Gemini Live Duplex 1 全双工多模态对话、Decision 模型双雄对决与 Molmo 3 接入 vLLM 工程复盘",
+      "summary": "正式第 6 期（2026-12-30，周三）：追踪 4 条一手官方发布（Google DeepMind Gemini Live 1 / Gemini Live Duplex 1、Gemini Decision 2 单次前向决策模型、IBM Granite Switch 4.1.2 开源决策适配器与 Ai2 Molmo 3 接入 vLLM 插件实战）；按 2 天论文精读节奏，今日为 Day 2/2 停留日，界面继续精选《One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction》（Uspace，`2612.41456`）；开源推荐 `QwenLM/qwen-code` 与 `infiniflow/ragflow`；周三热点专题实验室 `hot-2026-12-30-decision-model-calibration` 用纯 Python 复现 `noul` / `choice` / `score` 决策头、温度缩放校准（Brier / ECE / NLL）以及共享 prefill 计费模型。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 5,
       "date": "2026-12-29",
