@@ -1,0 +1,164 @@
+{
+  "issue_number": 7,
+  "date": "2026-12-31",
+  "title": "周四精进期：OpenAI SDK v3.77.0、Anthropic 工具沙箱加固、Ollama 控制词元修复与手写 Byte-Level BPE 分词器",
+  "summary": "正式第 7 期（2026-12-31，周四）：追踪 4 条一手官方 GitHub Release（`openai/openai-python` `v3.77.0` 今日新发，并补录未收录的 `ollama/ollama` `v0.40.25`、`anthropics/anthropic-sdk-python` `v2.23.0` 与 `vllm-project/vllm` `v0.35.0` 重大基础设施版本）；今日按 2 天论文精读节奏虽为 Day 1/2，但因 GitHub Actions 源缓存工作流持续排队且沙箱屏蔽非 GitHub DNS，本机 `raw_sources.json` 未拉取到 `hf_daily_papers` / `arxiv_recent` 条目，遵循 fail-closed“宁缺毋滥”原则暂置 `papers: []`（不伪造缓存、不跳过校验，明日自然顺延为 Day 1/2）；开源推荐聚焦 Token 效率与分词实战的 `headroomlabs-ai/headroom` 与 `rohitg00/ai-engineering-from-scratch`；学习实验室按课表推进至 `m2-bpe`，用零依赖纯 Python 手写 Byte-Level BPE 分词器并完整跑通训练合并、按 rank 编码、无损解码与控制词元文本安全校验。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20261231-openai-python-v3770",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 Python SDK `v3.77.0`：新增 `gpt-6.2-cyber` 类型、Models 游标分页与 Agent 会话历史初始化",
+      "change_type": "sdk_release",
+      "date": "2026-12-30",
+      "summary": "OpenAI 于 `2026-12-30T20:52:45Z` 发布 `openai/openai-python` `v3.77.0`（变更日志日期标注为 `2026-12-29`）。兼容性方面，稳定版与 beta 版 Responses 请求中的视频输入若不需要 `prompt_cache_breakpoint` 必须省略该字段（类型检查器现已拒绝显式传入 `None`）；Models 分页的 `next_page_info()` 仍为兼容返回 `None`，需改用 `next_page_info(include_cursor=True)` 或 `has_next_page()`。新特性涵盖：`AllModels` 与 `ResponsesModel` 类型纳入 `gpt-6.2-cyber`；Models 列表支持 `after`、`limit` 与 `order` 游标分页及自动迭代（`#4546`）；Agents 支持携带 user/developer/assistant 消息及历史函数调用与输出启动会话，新增 `api_key_spend_limit_exceeded` / `audio_input_unavailable` 会话错误以及 `agent.session.async_action_requested` webhook；组织设置接口支持同步与异步读写 profile、service tier 与 API key 创建策略（`#4551`）；API keys 可查询组织与项目过期策略；Project access 支持读取 Cyber 访问设置、更新 Daybreak Blue 访问并在审计日志中比对变更前后配置；Costs 新增按模型家族类型过滤与折前金额 `list_amount`；Responses 的输入 token 计数支持选择 Cyber access mode；Live 新增音频输出增益、可计费视频时长与 `live.transport.connected` webhook。",
+      "why_it_matters": "从 SDK 类型定义与 webhook 事件能直接看清生产级 Agent 与 Realtime API 的演进边界：带历史工具调用恢复会话、异步动作回调、折前/折后成本拆分以及 `prompt_cache_breakpoint` 等显式缓存控制，都是构建可控工程系统的关键接口。",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+      "source_label": "OpenAI 官方 GitHub Release",
+      "tags": [
+        "OpenAI SDK",
+        "gpt-6.2-cyber",
+        "Agents",
+        "Responses API"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261231-ollama-v04025",
+      "vendor": "Ollama",
+      "title": "Ollama `v0.40.25` 补录：修复 `mlxrunner` 控制词元文本误解析并升级 `llama.cpp` `b13494`",
+      "change_type": "infra_release",
+      "date": "2026-12-19",
+      "summary": "补录此前各期尚未收录的 `ollama/ollama` `v0.40.25`（发布于 `2026-12-19T09:09:59Z`，早于创刊号收录的 `v0.40.26`）。该版本包含 6 项主要变更：`mlxrunner` 在单次验证后提前草拟下一个 block（`#20590`）；`mlxrunner` 新增 `NemoChonk`（Mistral 5）并支持量化 trunk 导入（`#20649`）；修复 `mlxrunner` 对正文中拼写出控制词元（control token）的普通文本做正确分词（`#20661`）；`cmd` 在无头 Linux 环境下跳过自动打开浏览器登录（`#20662`）；`llama.cpp` 依赖升级至 `b13494`（`#20676`）；新增 `muse-glimmer-1.5` 支持（`#20680`）。",
+      "why_it_matters": "与今日 `m2-bpe` 分词实验直接呼应：若聊天模板在预处理前不严格区分“协议级控制词元”与“用户输入中恰好拼出相同字符串的普通文本”（如 `#20661`），就可能把用户数据误当成指令边界，引发截断或提示注入风险。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source_label": "Ollama 官方 GitHub Release",
+      "tags": [
+        "Ollama",
+        "Tokenization",
+        "mlxrunner",
+        "llama.cpp"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261231-anthropic-sdk-python-v2230",
+      "vendor": "Anthropic",
+      "title": "Anthropic Python SDK `v2.23.0` 补录：MCP 工具返回支持图像块与全面收紧本地工具安全边界",
+      "change_type": "sdk_release",
+      "date": "2026-12-18",
+      "summary": "补录尚未收录的 `anthropics/anthropic-sdk-python` `v2.23.0`（发布于 `2026-12-18T18:43:12Z`，早于已收录的 `v2.24.0` 与 `v2.25.0`）。API 层面：用量与成本报表产品过滤器新增 `Claude Science`；用户分析新增连接器文件上传/下载计数及按用户标记请求数；MCP 工具结果支持返回图像块（需发送 `mcp-client-2026-11-21` beta header，`mcp_tool_result` 内容现为文本或图像块）；Workspace `safeguards_storage` 新增 `none`（零数据留存）；新增 `organization_mcp_servers_disabled`、`organization_media_urls_disabled`（均为 403 错误）与 `schema_compilation_rate_limit_exceeded` 错误码；同时移除了 `message-batches-2024-09-24`、`prompt-caching-2024-07-31`、`pdfs-2024-09-25`、`token-counting-2024-11-01`、`token-efficient-tools-2025-02-19`、`extended-cache-ttl-2025-04-11`、`cache-diagnosis-2026-04-07` 与 `ce-user-management-2026-07-13` 等已弃用 beta header。工具安全加固方面：`read`/`write`/`edit`/`glob`/`grep` 与 `memory` 工具拒绝绝对符号链接及控制/文本方向字符；`write`/`edit` 改为替换文件而非原地修改；`skills` 安装要求 zip 解压后不超过 1 GiB 与 10,000 个条目且文件仅属主可读；`grep` 中的 `rg` 限 60 秒并剥离环境变量（仅保留 locale、`TZ`、`TMPDIR`）；`bash` 会话按进程组清理子进程、stdout/stderr 各限 8 MiB 并剔除相对 `PATH` 项与动态加载器变量。",
+      "why_it_matters": "这份 changelog 是学习 AI Agent 本地执行安全的绝佳工程清单：符号链接逃逸、双向文本控制字符、环境变量泄露、zip 炸弹与孤儿进程组，每条修复都对应真实世界中 Coding Agent 可能踩中的系统漏洞。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+      "source_label": "Anthropic 官方 GitHub Release",
+      "tags": [
+        "Anthropic SDK",
+        "MCP",
+        "Agent Security",
+        "Sandbox"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20261231-vllm-v0350",
+      "vendor": "vLLM",
+      "title": "vLLM `v0.35.0` 重大版本补录：1,709 commits、默认切换 Python 3.14 / CUDA 13.2 与 `mxfp4_mla` KV-Cache",
+      "change_type": "infra_release",
+      "date": "2026-12-08",
+      "summary": "补录尚未收录的 `vllm-project/vllm` `v0.35.0`（发布于 `2026-12-08T11:07:57Z`，早于第 2 期收录的 `v0.36.0`）。该版本汇聚 571 位贡献者（193 位新贡献者）的 1,709 次提交。新模型支持涵盖：`Kimi K3.1 Pro`（支持 NVIDIA Blackwell 与 AMD MI355X，含专门 decode、DCP、P/D 分离与 GQA DSpark 草稿）、`Tencent HY4` 与 `HY4 Flash`（多模态、DFly 投机解码及 ROCm MI355X）、`Thinking Machines Inkling 2 Small`（594B-A17B、1M 上下文、DSpark）与 `Inkling 2 Mini`、`NVIDIA Nemotron Shortcut` 与 `Nemotron Labs Diffusion 3B/8B`、`Liquid AI LFM3-Omni`、`MiniCPM5-15B-A2.5B`、`IBM Granite Docling`、`ShieldGemma 2`（`/classify`）、以及 A100 (SM80) / H100 (SM90) 上的 `DeepSeek-V4.1`。基础镜像全面切换：所有发布 Docker 镜像默认从 Python 3.12 升级至 Python 3.14（`#68457`），默认 CUDA 构建升至 CUDA 13.2.1 + FlashInfer 0.7.6.post1，ROCm 镜像升级至 ROCm 10.1 + AITER `v0.1.30.post2` + MORI `v1.2.4`。性能方面：`GLM-5.3-Flash` 在 GB300 默认启用 `latency_specialized`（端到端吞吐 +27.0%），`MiniMax-M3.1-Flash` 在 GB300 上 CuTe DSL decode 步快 32–33%（并发 1），`Qwen4Exp` 在 Blackwell 上 FP8 QSA 实现 2.63× decode/verify 与 1.37–1.42× prefill 提速（中位 TPOT −4.4%）；ROCm 端 `DeepSeek-V4.1-Flash` TP8 `--monokernel` 在 8×MI300X 上 decode 提速 2.16×（c=1）/ 1.71×（c=4），`mxfp4_mla` KV cache 相对 BF16 将每 GiB 可容纳 token 数提升至 3.76×（`#60321`）；引擎核心新增 `DSpine` 投机解码（`#67094`）与 anchor-first `DFlash/DFlash2`（`#68827`）。",
+      "why_it_matters": "虽然发布于 12 月初，但 `v0.35.0` 完整展示了现代推理引擎的四大主线：超低精度 KV-Cache（`mxfp4_mla` 3.76× 容量）、投机解码（DSpark/DSpine/DFlash2）、MoE/融合算子定制以及 Python 3.14 + 新一代 CUDA/ROCm 底座迁移。",
+      "source_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "source_label": "vLLM 官方 GitHub Release",
+      "tags": [
+        "vLLM",
+        "KV-Cache",
+        "Speculative Decoding",
+        "Inference Systems"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [],
+  "github_projects": [
+    {
+      "id": "repo-headroomlabs-ai-headroom",
+      "full_name": "headroomlabs-ai/headroom",
+      "name": "headroom",
+      "repo_url": "https://github.com/headroomlabs-ai/headroom",
+      "stars": 82823,
+      "forks": 6598,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-30T23:05:43Z",
+      "domain": "Inference & Systems",
+      "summary": "开源的 AI Agent 上下文压缩层（PyPI/npm 均为 `headroom-ai`，Apache-2.0），在工具输出、日志、RAG 分块、文件内容与对话历史进入 LLM 之前完成本地离线压缩（无需 API Key、不外发提示内容），支持 Python/TS 库调用、HTTP 代理（`headroom proxy --port 8787`）与 `headroom wrap` 零代码包裹 Claude Code / Codex / Cursor / Aider 等多种编程智能体。README 公布了可复现离线基准（`uv run python benchmarks/index_proof_table.py --seed 20260902`）：代码检索 100 条结果从 17,199 压至 13,597 tokens（省 21%）、SRE 故障排查从 55,957 压至 24,340（省 57%）、代码库探索从 58,801 压至 33,895（省 42%）、GitHub Issue 分诊从 46,067 压至 32,429（省 30%）；压缩延迟在 10K-token JSON 上为 0.21 ms p50（100K token 为 1.4 ms）。Tier-1 评测（各 N=100）中 GSM8K 为 0.870→0.870、TruthfulQA 为 0.530→0.560（README 明确说明 N=100 下 ±0.03 落在置信区间内，不视为显著提升）、SQuAD v2 97%（压缩 19%）、BFCL 97%（压缩 32%）。",
+      "why_interesting": "与今日 `m2-bpe` 分词与 token 预算主题无缝衔接：与其只研究如何把模型做快，Headroom 展示了另一条高性价比工程杠杆——针对高冗余 JSON/日志做本地无损或保关键信息压缩（同时诚实说明散文文本几乎不可压、小样本波动不夸大为涨点）。",
+      "study_points": [
+        "先看 `headroom/tokenizers/` 目录（`base.py`、`estimator.py`、`huggingface.py`、`tiktoken_counter.py`、`mistral.py`、`registry.py`），对比不同模型的 token 计数抽象接口",
+        "精读 `headroom/transforms/` 中的核心策略：`content_router.py`、`log_compressor.py`、`smart_crusher.py`、`cross_turn_dedup.py`、`lossless_compaction.py` 与 `cache_aligner.py`",
+        "浏览 `benchmarks/index_proof_table.py` 与 `benchmarks/bench_latency.py`，学习如何为压缩工具编写可复现的确定性种子基准"
+      ]
+    },
+    {
+      "id": "repo-rohitg00-ai-engineering-from-scratch",
+      "full_name": "rohitg00/ai-engineering-from-scratch",
+      "name": "ai-engineering-from-scratch",
+      "repo_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "stars": 84723,
+      "forks": 15330,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-30T19:19:24Z",
+      "domain": "ML Foundations",
+      "summary": "开源系统化 AI 工程课程仓库（MIT 许可），按 6 卷 20 个阶段（`00-setup-and-tooling` 至 `19-capstone-projects`）组织 542 节课，覆盖 Python、TypeScript、Rust、Julia 与 Go 多语言实践，并提供配套网站与多语种 README。每节课遵循“问题定义 → 从零手写实现 → 对比生产工具 → 保留可验证产物”的四步闭环，并内置 `skills/find-your-level/SKILL.md`（10 题分级测验）与 `skills/check-understanding/SKILL.md`（每阶段 8 题自测）方便结合编程 Agent 自学。",
+      "why_interesting": "极契合大三 AI 本科生的系统化路线图：可以直接按已有基础跳进 `10-llms-from-scratch` 或 `11-llm-engineering`，把今天手写的 `m2-bpe` 分词器无缝衔接到完整的小型 GPT 预训练、投机解码与上下文工程实战中。",
+      "study_points": [
+        "先结合今日 `m2-bpe` 主题阅读 `phases/10-llms-from-scratch/01-tokenizers/` 与 `phases/10-llms-from-scratch/02-building-a-tokenizer/code/main.py`（以及对照 `main.ts`）",
+        "顺着 `phases/10-llms-from-scratch/` 进阶浏览 `15-speculative-decoding-eagle3` 与 `17-native-sparse-attention`，呼应今日 `vLLM v0.35.0` 的前沿推理特性",
+        "想强化 Agent/RAG 工程时重点看 `phases/11-llm-engineering/05-context-engineering/` 与 `15-prompt-caching/`，并与 `headroom` 的设计做横向对比"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-m2-bpe",
+    "curriculum_id": "m2-bpe",
+    "module_name": "分词、采样与生成解码",
+    "title": "从零手写 Byte Pair Encoding (BPE) 分词器",
+    "type": "micro_lab",
+    "difficulty": "入门",
+    "summary": "今日进入 M2 课程第 1 讲 `m2-bpe`：用零依赖纯 Python 从零实现现代大模型通用的 **Byte-Level BPE 分词器**（以 UTF-8 原始字节 `0..255` 作为初始词表，避免字符级分词遇到生僻字/emoji 产生 `<unk>` OOV）。完成三个实验：① 在中英混合语料上执行 50 次迭代合并并打印前 10 条合并规则（直观看到英文前缀 `' token'` 与中文 3 字节 UTF-8 字符 `'词'` 的逐字节融合过程）；② 在训练未见过的新词、中文短语与 emoji 上验证 100% 无损编解码往返（Zero-OOV）；③ 演示为什么正文里字面出现的 `'<|end|>'` 必须严格当作普通数据 token 编码（呼应今日 `Ollama v0.40.25` `#20661` 修复）。",
+    "concepts": [
+      "词表大小 vs OOV（未登录词）权衡：词级分词词表庞大且遇新词即 `<unk>`；纯字节级分词虽无 OOV 但序列极长（膨胀注意力 `O(N^2)` 成本）。Byte-Level BPE 从 256 个基础字节起步，高频合并成子词，兼顾短序列与零 OOV。",
+      "BPE 训练（迭代贪心合并）：统计当前序列中所有相邻 token 对 `(a, b)` 的频次，选频次最高的一对（同频时做确定性字典序打破平局）分配新 ID `256 + step` 并全局替换，生成有序合并表 `merges`。",
+      "编码时必须按学习顺序（Rank）重放：推理阶段 `encode()` **不是**选当前输入中频次最高的 pair，而是选已学合并表里 `new_id` 最小（最先学到）的 pair 依次合并，这样才能复现训练时的切分层次。",
+      "多字节 UTF-8 与控制词元安全：一个中文字符占 3 个 UTF-8 字节（如 `'词'` = `0xe8 0xaf 0x8d`），合并中途可能出现非法独立 UTF-8 片段；只有字节全合并完才构成完整字符。同时，协议级特殊/控制词元必须独立于普通用户文本的 BPE 编码流程之外，防止正文文本冒充控制信号。"
+    ],
+    "prerequisites": [
+      "Python 字典与字符串",
+      "频率统计"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "def fmt_bytes(b):\n    try:\n        return repr(b.decode(\"utf-8\"))\n    except UnicodeDecodeError:\n        return f\"0x{b.hex()}\"\n\ndef get_pair_counts(ids):\n    counts = {}\n    for a, b in zip(ids, ids[1:]):\n        pair = (a, b)\n        counts[pair] = counts.get(pair, 0) + 1\n    return counts\n\ndef merge_pair(ids, pair, new_id):\n    out = []\n    i = 0\n    n = len(ids)\n    while i < n:\n        if i + 1 < n and ids[i] == pair[0] and ids[i + 1] == pair[1]:\n            out.append(new_id)\n            i += 2\n        else:\n            out.append(ids[i])\n            i += 1\n    return out\n\ndef train_bpe(text, num_merges):\n    ids = list(text.encode(\"utf-8\"))\n    vocab = {i: bytes([i]) for i in range(256)}\n    merges = {}  # (id_a, id_b) -> new_id (preserves learned merge rank)\n    for step in range(num_merges):\n        counts = get_pair_counts(ids)\n        if not counts:\n            break\n        # Deterministic tie-breaking: highest count, then lexicographically smallest pair\n        best_pair = min(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0]\n        if counts[best_pair] < 2:\n            break\n        new_id = 256 + step\n        merges[best_pair] = new_id\n        vocab[new_id] = vocab[best_pair[0]] + vocab[best_pair[1]]\n        ids = merge_pair(ids, best_pair, new_id)\n    return merges, vocab, ids\n\ndef encode_bpe(text, merges):\n    ids = list(text.encode(\"utf-8\"))\n    while len(ids) >= 2:\n        counts = get_pair_counts(ids)\n        # Key BPE rule: replay merges in EARLIEST learned rank order (lowest new_id)\n        candidate = min(counts.keys(), key=lambda p: merges.get(p, float(\"inf\")))\n        if candidate not in merges:\n            break\n        ids = merge_pair(ids, candidate, merges[candidate])\n    return ids\n\ndef decode_bpe(ids, vocab):\n    return b\"\".join(vocab[i] for i in ids).decode(\"utf-8\", errors=\"replace\")\n\ncorpus = (\n    \"tokenization turns text into tokens. \"\n    \"byte pair encoding merges frequent token pairs. \"\n    \"subword tokenization reduces vocabulary size and handles unseen words. \"\n    \"tokens, tokenization, tokenizing, encoder, decoder. \"\n    \"分词器把文本切分为子词 token，子词分词减少未登录词 OOV。\"\n) * 3\n\nraw_len = len(corpus.encode(\"utf-8\"))\nmerges, vocab, trained_ids = train_bpe(corpus, 50)\n\nprint(\"[Experiment 1: Training Byte-Level BPE]\")\nprint(f\"  Raw UTF-8 bytes : {raw_len}\")\nprint(f\"  After {len(merges):>2} merges : {len(trained_ids)} tokens | compression = {raw_len / len(trained_ids):.2f}x | vocab = {len(vocab)}\")\nprint(\"  First 10 learned merges:\")\nfor idx, (pair, new_id) in enumerate(list(merges.items())[:10]):\n    print(f\"    #{idx+1:>2}: {fmt_bytes(vocab[pair[0]])} + {fmt_bytes(vocab[pair[1]])} -> {fmt_bytes(vocab[new_id])} (id={new_id})\")\n\nprint(\"\\n[Experiment 2: Zero-OOV Round-Trip on Unseen Multilingual & Symbol Inputs]\")\nsamples = [\n    \"tokenization is fast!\",\n    \"micro_tokenizer_2027\",\n    \"分词器处理新词无压力\",\n    \"hello 🤖\",\n]\nfor s in samples:\n    enc = encode_bpe(s, merges)\n    dec = decode_bpe(enc, vocab)\n    assert dec == s, f\"Round-trip failed: {s!r} != {dec!r}\"\n    n_bytes = len(s.encode(\"utf-8\"))\n    print(f\"  {s!r:<26} | bytes={n_bytes:>2} -> tokens={len(enc):>2} ({n_bytes/len(enc):.2f}x) | exact_match=True\")\n\nspecial_tok = \"<|end|>\"\nsample_ctrl = f\"user wrote {special_tok} literally\"\nliteral_ids = encode_bpe(sample_ctrl, merges)\nassert decode_bpe(literal_ids, vocab) == sample_ctrl\nassert all(i < len(vocab) for i in literal_ids)\nprint(\"\\n[Experiment 3: Control-Token Text Safety Check]\")\nprint(f\"  Full text containing {special_tok!r} encoded as {len(literal_ids)} normal data tokens (all IDs < {len(vocab)})\")\n",
+    "extension_tasks": [
+      "把 `num_merges` 从 `50` 改为 `10`、`100`、`200`，记录压缩比与词表大小的变化曲线，并观察为什么合并过多后单步收益会快速递减。",
+      "加入 GPT-2/tiktoken 风格的正则预切分（pre-tokenization，按标点、空白、单词边界先切块再各自做 BPE），观察是否能避免出现 `'. '` 这类跨标点合并（如合并 #10）。",
+      "对照今日推荐仓库 `rohitg00/ai-engineering-from-scratch` 的 `phases/10-llms-from-scratch/02-building-a-tokenizer/code/main.py`，并思考为什么真实分词器在 `encode()` 时需要处理 `allowed_special` 白名单以防 `Ollama #20661` 类问题。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[Experiment 1: Training Byte-Level BPE]\n  Raw UTF-8 bytes : 861\n  After 50 merges : 408 tokens | compression = 2.11x | vocab = 306\n  First 10 learned merges:\n    # 1: 'e' + 'n' -> 'en' (id=256)\n    # 2: ' ' + 't' -> ' t' (id=257)\n    # 3: 'k' + 'en' -> 'ken' (id=258)\n    # 4: 'o' + 'ken' -> 'oken' (id=259)\n    # 5: ' t' + 'oken' -> ' token' (id=260)\n    # 6: 'i' + 'z' -> 'iz' (id=261)\n    # 7: 0xaf + 0x8d -> 0xaf8d (id=262)\n    # 8: 0xe8 + 0xaf8d -> '词' (id=263)\n    # 9: 0xe5 + 0x88 -> 0xe588 (id=264)\n    #10: '.' + ' ' -> '. ' (id=265)\n\n[Experiment 2: Zero-OOV Round-Trip on Unseen Multilingual & Symbol Inputs]\n  'tokenization is fast!'    | bytes=21 -> tokens=13 (1.62x) | exact_match=True\n  'micro_tokenizer_2027'     | bytes=20 -> tokens=16 (1.25x) | exact_match=True\n  '分词器处理新词无压力'               | bytes=30 -> tokens=22 (1.36x) | exact_match=True\n  'hello 🤖'                  | bytes=10 -> tokens=10 (1.00x) | exact_match=True\n\n[Experiment 3: Control-Token Text Safety Check]\n  Full text containing '<|end|>' encoded as 27 normal data tokens (all IDs < 306)"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2026-12-31/raw_sources.json, live gh api fetches of all 4 official GitHub releases (openai/openai-python v3.77.0, ollama/ollama v0.40.25, anthropics/anthropic-sdk-python v2.23.0, vllm-project/vllm v0.35.0) and both GitHub repos (headroomlabs-ai/headroom README/benchmarks/tokenizers/transforms, rohitg00/ai-engineering-from-scratch README/phases/10-llms-from-scratch/11-llm-engineering), plus pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items use primary official GitHub release URLs with exact published dates (2026-12-30, 2026-12-19, 2026-12-18, 2026-12-08); retrospective catch-up items are explicitly labeled with their original release dates; zero secondary/aggregator domains used. Audit check: confirmed exact PR numbers, beta headers, security limits, vLLM metrics, Headroom README proof numbers (including N=100 confidence-interval caveat for TruthfulQA), and exact UTF-8 byte sequence 0xe8 0xaf 0x8d for '词'. Papers[] is intentionally empty under fail-closed policy: today_plan specifies Day 1/2 (paper_day=True), but GitHub Actions Fetch Primary Sources Cache remained queued (runs 52858778442 / 52859728199) and sandbox DNS blocks arXiv/HF directly, leaving 0 fetched paper entries in raw_sources.json; tomorrow naturally remains paper_day=True. Thursday learning_lab strictly follows today_plan (curriculum_id=m2-bpe, type=micro_lab), uses zero imports (pure Python built-ins), and passed all round-trip and control-token safety assertions.",
+    "verified_at": "2026-12-30T23:20:47Z",
+    "url_checks_passed": 6,
+    "url_checks_total": 6,
+    "github_verified_count": 2,
+    "papers_verified_count": 0,
+    "code_verified": true,
+    "sandbox_dns_fallback": false,
+    "verifier_version": "1.1.0"
+  }
+}

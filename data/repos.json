@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T23:09:53Z",
-  "count": 12,
+  "updated_at": "2026-12-30T23:20:50Z",
+  "count": 14,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
@@ -8,6 +8,48 @@
     "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "repo-headroomlabs-ai-headroom",
+      "full_name": "headroomlabs-ai/headroom",
+      "name": "headroom",
+      "repo_url": "https://github.com/headroomlabs-ai/headroom",
+      "stars": 82823,
+      "forks": 6598,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-30T23:05:43Z",
+      "domain": "Inference & Systems",
+      "summary": "开源的 AI Agent 上下文压缩层（PyPI/npm 均为 `headroom-ai`，Apache-2.0），在工具输出、日志、RAG 分块、文件内容与对话历史进入 LLM 之前完成本地离线压缩（无需 API Key、不外发提示内容），支持 Python/TS 库调用、HTTP 代理（`headroom proxy --port 8787`）与 `headroom wrap` 零代码包裹 Claude Code / Codex / Cursor / Aider 等多种编程智能体。README 公布了可复现离线基准（`uv run python benchmarks/index_proof_table.py --seed 20260902`）：代码检索 100 条结果从 17,199 压至 13,597 tokens（省 21%）、SRE 故障排查从 55,957 压至 24,340（省 57%）、代码库探索从 58,801 压至 33,895（省 42%）、GitHub Issue 分诊从 46,067 压至 32,429（省 30%）；压缩延迟在 10K-token JSON 上为 0.21 ms p50（100K token 为 1.4 ms）。Tier-1 评测（各 N=100）中 GSM8K 为 0.870→0.870、TruthfulQA 为 0.530→0.560（README 明确说明 N=100 下 ±0.03 落在置信区间内，不视为显著提升）、SQuAD v2 97%（压缩 19%）、BFCL 97%（压缩 32%）。",
+      "why_interesting": "与今日 `m2-bpe` 分词与 token 预算主题无缝衔接：与其只研究如何把模型做快，Headroom 展示了另一条高性价比工程杠杆——针对高冗余 JSON/日志做本地无损或保关键信息压缩（同时诚实说明散文文本几乎不可压、小样本波动不夸大为涨点）。",
+      "study_points": [
+        "先看 `headroom/tokenizers/` 目录（`base.py`、`estimator.py`、`huggingface.py`、`tiktoken_counter.py`、`mistral.py`、`registry.py`），对比不同模型的 token 计数抽象接口",
+        "精读 `headroom/transforms/` 中的核心策略：`content_router.py`、`log_compressor.py`、`smart_crusher.py`、`cross_turn_dedup.py`、`lossless_compaction.py` 与 `cache_aligner.py`",
+        "浏览 `benchmarks/index_proof_table.py` 与 `benchmarks/bench_latency.py`，学习如何为压缩工具编写可复现的确定性种子基准"
+      ],
+      "issue_date": "2026-12-31",
+      "issue_number": 7
+    },
+    {
+      "id": "repo-rohitg00-ai-engineering-from-scratch",
+      "full_name": "rohitg00/ai-engineering-from-scratch",
+      "name": "ai-engineering-from-scratch",
+      "repo_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "stars": 84723,
+      "forks": 15330,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-30T19:19:24Z",
+      "domain": "ML Foundations",
+      "summary": "开源系统化 AI 工程课程仓库（MIT 许可），按 6 卷 20 个阶段（`00-setup-and-tooling` 至 `19-capstone-projects`）组织 542 节课，覆盖 Python、TypeScript、Rust、Julia 与 Go 多语言实践，并提供配套网站与多语种 README。每节课遵循“问题定义 → 从零手写实现 → 对比生产工具 → 保留可验证产物”的四步闭环，并内置 `skills/find-your-level/SKILL.md`（10 题分级测验）与 `skills/check-understanding/SKILL.md`（每阶段 8 题自测）方便结合编程 Agent 自学。",
+      "why_interesting": "极契合大三 AI 本科生的系统化路线图：可以直接按已有基础跳进 `10-llms-from-scratch` 或 `11-llm-engineering`，把今天手写的 `m2-bpe` 分词器无缝衔接到完整的小型 GPT 预训练、投机解码与上下文工程实战中。",
+      "study_points": [
+        "先结合今日 `m2-bpe` 主题阅读 `phases/10-llms-from-scratch/01-tokenizers/` 与 `phases/10-llms-from-scratch/02-building-a-tokenizer/code/main.py`（以及对照 `main.ts`）",
+        "顺着 `phases/10-llms-from-scratch/` 进阶浏览 `15-speculative-decoding-eagle3` 与 `17-native-sparse-attention`，呼应今日 `vLLM v0.35.0` 的前沿推理特性",
+        "想强化 Agent/RAG 工程时重点看 `phases/11-llm-engineering/05-context-engineering/` 与 `15-prompt-caching/`，并与 `headroom` 的设计做横向对比"
+      ],
+      "issue_date": "2026-12-31",
+      "issue_number": 7
+    },
     {
       "id": "repo-qwenlm-qwen-code",
       "full_name": "QwenLM/qwen-code",

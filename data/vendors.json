@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T23:09:53Z",
-  "count": 24,
+  "updated_at": "2026-12-30T23:20:50Z",
+  "count": 28,
   "vendors": [
     "Anthropic",
     "Google DeepMind",
@@ -20,6 +20,86 @@
     "sdk_release"
   ],
   "items": [
+    {
+      "id": "vn-20261231-openai-python-v3770",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 Python SDK `v3.77.0`：新增 `gpt-6.2-cyber` 类型、Models 游标分页与 Agent 会话历史初始化",
+      "change_type": "sdk_release",
+      "date": "2026-12-30",
+      "summary": "OpenAI 于 `2026-12-30T20:52:45Z` 发布 `openai/openai-python` `v3.77.0`（变更日志日期标注为 `2026-12-29`）。兼容性方面，稳定版与 beta 版 Responses 请求中的视频输入若不需要 `prompt_cache_breakpoint` 必须省略该字段（类型检查器现已拒绝显式传入 `None`）；Models 分页的 `next_page_info()` 仍为兼容返回 `None`，需改用 `next_page_info(include_cursor=True)` 或 `has_next_page()`。新特性涵盖：`AllModels` 与 `ResponsesModel` 类型纳入 `gpt-6.2-cyber`；Models 列表支持 `after`、`limit` 与 `order` 游标分页及自动迭代（`#4546`）；Agents 支持携带 user/developer/assistant 消息及历史函数调用与输出启动会话，新增 `api_key_spend_limit_exceeded` / `audio_input_unavailable` 会话错误以及 `agent.session.async_action_requested` webhook；组织设置接口支持同步与异步读写 profile、service tier 与 API key 创建策略（`#4551`）；API keys 可查询组织与项目过期策略；Project access 支持读取 Cyber 访问设置、更新 Daybreak Blue 访问并在审计日志中比对变更前后配置；Costs 新增按模型家族类型过滤与折前金额 `list_amount`；Responses 的输入 token 计数支持选择 Cyber access mode；Live 新增音频输出增益、可计费视频时长与 `live.transport.connected` webhook。",
+      "why_it_matters": "从 SDK 类型定义与 webhook 事件能直接看清生产级 Agent 与 Realtime API 的演进边界：带历史工具调用恢复会话、异步动作回调、折前/折后成本拆分以及 `prompt_cache_breakpoint` 等显式缓存控制，都是构建可控工程系统的关键接口。",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+      "source_label": "OpenAI 官方 GitHub Release",
+      "tags": [
+        "OpenAI SDK",
+        "gpt-6.2-cyber",
+        "Agents",
+        "Responses API"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-31",
+      "issue_number": 7
+    },
+    {
+      "id": "vn-20261231-ollama-v04025",
+      "vendor": "Ollama",
+      "title": "Ollama `v0.40.25` 补录：修复 `mlxrunner` 控制词元文本误解析并升级 `llama.cpp` `b13494`",
+      "change_type": "infra_release",
+      "date": "2026-12-19",
+      "summary": "补录此前各期尚未收录的 `ollama/ollama` `v0.40.25`（发布于 `2026-12-19T09:09:59Z`，早于创刊号收录的 `v0.40.26`）。该版本包含 6 项主要变更：`mlxrunner` 在单次验证后提前草拟下一个 block（`#20590`）；`mlxrunner` 新增 `NemoChonk`（Mistral 5）并支持量化 trunk 导入（`#20649`）；修复 `mlxrunner` 对正文中拼写出控制词元（control token）的普通文本做正确分词（`#20661`）；`cmd` 在无头 Linux 环境下跳过自动打开浏览器登录（`#20662`）；`llama.cpp` 依赖升级至 `b13494`（`#20676`）；新增 `muse-glimmer-1.5` 支持（`#20680`）。",
+      "why_it_matters": "与今日 `m2-bpe` 分词实验直接呼应：若聊天模板在预处理前不严格区分“协议级控制词元”与“用户输入中恰好拼出相同字符串的普通文本”（如 `#20661`），就可能把用户数据误当成指令边界，引发截断或提示注入风险。",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source_label": "Ollama 官方 GitHub Release",
+      "tags": [
+        "Ollama",
+        "Tokenization",
+        "mlxrunner",
+        "llama.cpp"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-31",
+      "issue_number": 7
+    },
+    {
+      "id": "vn-20261231-anthropic-sdk-python-v2230",
+      "vendor": "Anthropic",
+      "title": "Anthropic Python SDK `v2.23.0` 补录：MCP 工具返回支持图像块与全面收紧本地工具安全边界",
+      "change_type": "sdk_release",
+      "date": "2026-12-18",
+      "summary": "补录尚未收录的 `anthropics/anthropic-sdk-python` `v2.23.0`（发布于 `2026-12-18T18:43:12Z`，早于已收录的 `v2.24.0` 与 `v2.25.0`）。API 层面：用量与成本报表产品过滤器新增 `Claude Science`；用户分析新增连接器文件上传/下载计数及按用户标记请求数；MCP 工具结果支持返回图像块（需发送 `mcp-client-2026-11-21` beta header，`mcp_tool_result` 内容现为文本或图像块）；Workspace `safeguards_storage` 新增 `none`（零数据留存）；新增 `organization_mcp_servers_disabled`、`organization_media_urls_disabled`（均为 403 错误）与 `schema_compilation_rate_limit_exceeded` 错误码；同时移除了 `message-batches-2024-09-24`、`prompt-caching-2024-07-31`、`pdfs-2024-09-25`、`token-counting-2024-11-01`、`token-efficient-tools-2025-02-19`、`extended-cache-ttl-2025-04-11`、`cache-diagnosis-2026-04-07` 与 `ce-user-management-2026-07-13` 等已弃用 beta header。工具安全加固方面：`read`/`write`/`edit`/`glob`/`grep` 与 `memory` 工具拒绝绝对符号链接及控制/文本方向字符；`write`/`edit` 改为替换文件而非原地修改；`skills` 安装要求 zip 解压后不超过 1 GiB 与 10,000 个条目且文件仅属主可读；`grep` 中的 `rg` 限 60 秒并剥离环境变量（仅保留 locale、`TZ`、`TMPDIR`）；`bash` 会话按进程组清理子进程、stdout/stderr 各限 8 MiB 并剔除相对 `PATH` 项与动态加载器变量。",
+      "why_it_matters": "这份 changelog 是学习 AI Agent 本地执行安全的绝佳工程清单：符号链接逃逸、双向文本控制字符、环境变量泄露、zip 炸弹与孤儿进程组，每条修复都对应真实世界中 Coding Agent 可能踩中的系统漏洞。",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+      "source_label": "Anthropic 官方 GitHub Release",
+      "tags": [
+        "Anthropic SDK",
+        "MCP",
+        "Agent Security",
+        "Sandbox"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-31",
+      "issue_number": 7
+    },
+    {
+      "id": "vn-20261231-vllm-v0350",
+      "vendor": "vLLM",
+      "title": "vLLM `v0.35.0` 重大版本补录：1,709 commits、默认切换 Python 3.14 / CUDA 13.2 与 `mxfp4_mla` KV-Cache",
+      "change_type": "infra_release",
+      "date": "2026-12-08",
+      "summary": "补录尚未收录的 `vllm-project/vllm` `v0.35.0`（发布于 `2026-12-08T11:07:57Z`，早于第 2 期收录的 `v0.36.0`）。该版本汇聚 571 位贡献者（193 位新贡献者）的 1,709 次提交。新模型支持涵盖：`Kimi K3.1 Pro`（支持 NVIDIA Blackwell 与 AMD MI355X，含专门 decode、DCP、P/D 分离与 GQA DSpark 草稿）、`Tencent HY4` 与 `HY4 Flash`（多模态、DFly 投机解码及 ROCm MI355X）、`Thinking Machines Inkling 2 Small`（594B-A17B、1M 上下文、DSpark）与 `Inkling 2 Mini`、`NVIDIA Nemotron Shortcut` 与 `Nemotron Labs Diffusion 3B/8B`、`Liquid AI LFM3-Omni`、`MiniCPM5-15B-A2.5B`、`IBM Granite Docling`、`ShieldGemma 2`（`/classify`）、以及 A100 (SM80) / H100 (SM90) 上的 `DeepSeek-V4.1`。基础镜像全面切换：所有发布 Docker 镜像默认从 Python 3.12 升级至 Python 3.14（`#68457`），默认 CUDA 构建升至 CUDA 13.2.1 + FlashInfer 0.7.6.post1，ROCm 镜像升级至 ROCm 10.1 + AITER `v0.1.30.post2` + MORI `v1.2.4`。性能方面：`GLM-5.3-Flash` 在 GB300 默认启用 `latency_specialized`（端到端吞吐 +27.0%），`MiniMax-M3.1-Flash` 在 GB300 上 CuTe DSL decode 步快 32–33%（并发 1），`Qwen4Exp` 在 Blackwell 上 FP8 QSA 实现 2.63× decode/verify 与 1.37–1.42× prefill 提速（中位 TPOT −4.4%）；ROCm 端 `DeepSeek-V4.1-Flash` TP8 `--monokernel` 在 8×MI300X 上 decode 提速 2.16×（c=1）/ 1.71×（c=4），`mxfp4_mla` KV cache 相对 BF16 将每 GiB 可容纳 token 数提升至 3.76×（`#60321`）；引擎核心新增 `DSpine` 投机解码（`#67094`）与 anchor-first `DFlash/DFlash2`（`#68827`）。",
+      "why_it_matters": "虽然发布于 12 月初，但 `v0.35.0` 完整展示了现代推理引擎的四大主线：超低精度 KV-Cache（`mxfp4_mla` 3.76× 容量）、投机解码（DSpark/DSpine/DFlash2）、MoE/融合算子定制以及 Python 3.14 + 新一代 CUDA/ROCm 底座迁移。",
+      "source_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "source_label": "vLLM 官方 GitHub Release",
+      "tags": [
+        "vLLM",
+        "KV-Cache",
+        "Speculative Decoding",
+        "Inference Systems"
+      ],
+      "verified_primary": true,
+      "issue_date": "2026-12-31",
+      "issue_number": 7
+    },
     {
       "id": "vn-20261230-google-gemini-live-duplex-1",
       "vendor": "Google DeepMind",

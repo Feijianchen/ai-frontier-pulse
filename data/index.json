@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-29T23:09:53Z",
-  "latest_date": "2026-12-30",
+  "updated_at": "2026-12-30T23:20:50Z",
+  "latest_date": "2026-12-31",
   "totals": {
-    "issues": 6,
-    "vendor_news": 24,
+    "issues": 7,
+    "vendor_news": 28,
     "papers": 3,
-    "github_projects": 12,
-    "labs_published": 4,
+    "github_projects": 14,
+    "labs_published": 5,
     "hot_labs_published": 2,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 7,
+      "date": "2026-12-31",
+      "title": "周四精进期：OpenAI SDK v3.77.0、Anthropic 工具沙箱加固、Ollama 控制词元修复与手写 Byte-Level BPE 分词器",
+      "summary": "正式第 7 期（2026-12-31，周四）：追踪 4 条一手官方 GitHub Release（`openai/openai-python` `v3.77.0` 今日新发，并补录未收录的 `ollama/ollama` `v0.40.25`、`anthropics/anthropic-sdk-python` `v2.23.0` 与 `vllm-project/vllm` `v0.35.0` 重大基础设施版本）；今日按 2 天论文精读节奏虽为 Day 1/2，但因 GitHub Actions 源缓存工作流持续排队且沙箱屏蔽非 GitHub DNS，本机 `raw_sources.json` 未拉取到 `hf_daily_papers` / `arxiv_recent` 条目，遵循 fail-closed“宁缺毋滥”原则暂置 `papers: []`（不伪造缓存、不跳过校验，明日自然顺延为 Day 1/2）；开源推荐聚焦 Token 效率与分词实战的 `headroomlabs-ai/headroom` 与 `rohitg00/ai-engineering-from-scratch`；学习实验室按课表推进至 `m2-bpe`，用零依赖纯 Python 手写 Byte-Level BPE 分词器并完整跑通训练合并、按 rank 编码、无损解码与控制词元文本安全校验。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 6,
       "date": "2026-12-30",
