@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T23:09:53Z",
-  "published_count": 4,
+  "updated_at": "2026-12-30T23:20:50Z",
+  "published_count": 5,
   "total_topics": 32,
   "hot_labs_count": 2,
   "modules": [
@@ -136,8 +136,16 @@
             "理解子词切分如何平衡词表大小与 OOV 问题",
             "实现 BPE 训练合并表与 encode/decode 全流程"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2026-12-31",
+            "issue_number": 7,
+            "title": "从零手写 Byte Pair Encoding (BPE) 分词器",
+            "type": "micro_lab",
+            "difficulty": "入门",
+            "code_verified": true,
+            "summary": "今日进入 M2 课程第 1 讲 `m2-bpe`：用零依赖纯 Python 从零实现现代大模型通用的 **Byte-Level BPE 分词器**（以 UTF-8 原始字节 `0..255` 作为初始词表，避免字符级分词遇到生僻字/emoji 产生 `<unk>` OOV）。完成三个实验：① 在中英混合语料上执行 50 次迭代合并并打印前 10 条合并规则（直观看到英文前缀 `' token'` 与中文 3 字节 UTF-8 字符 `'词'` 的逐字节融合过程）；② 在训练未见过的新词、中文短语与 emoji 上验证 100% 无损编解码往返（Zero-OOV）；③ 演示为什么正文里字面出现的 `'<|end|>'` 必须严格当作普通数据 token 编码（呼应今日 `Ollama v0.40.25` `#20661` 修复）。"
+          }
         },
         {
           "id": "m2-sampling",

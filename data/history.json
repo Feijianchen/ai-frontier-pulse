@@ -1,6 +1,10 @@
 {
-  "updated_at": "2026-12-29T23:09:53Z",
+  "updated_at": "2026-12-30T23:20:50Z",
   "source_urls": {
+    "https://github.com/openai/openai-python/releases/tag/v3.77.0": "2026-12-31",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.25": "2026-12-31",
+    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0": "2026-12-31",
+    "https://github.com/vllm-project/vllm/releases/tag/v0.35.0": "2026-12-31",
     "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/": "2026-12-30",
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/": "2026-12-30",
     "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": "2026-12-30",
@@ -32,6 +36,8 @@
     "2612.32186": "2026-12-25"
   },
   "github_repos": {
+    "headroomlabs-ai/headroom": "2026-12-31",
+    "rohitg00/ai-engineering-from-scratch": "2026-12-31",
     "qwenlm/qwen-code": "2026-12-30",
     "infiniflow/ragflow": "2026-12-30",
     "graphify-labs/graphify": "2026-12-29",
@@ -46,6 +52,7 @@
     "deepseek-ai/3fs": "2026-12-25"
   },
   "curriculum_ids": {
+    "m2-bpe": "2026-12-31",
     "hot-2026-12-30-decision-model-calibration": "2026-12-30",
     "m1-rope": "2026-12-29",
     "m1-mha": "2026-12-28",
