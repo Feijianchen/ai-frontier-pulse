@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T23:20:50Z",
-  "published_count": 5,
+  "updated_at": "2026-12-31T23:15:10Z",
+  "published_count": 6,
   "total_topics": 32,
   "hot_labs_count": 2,
   "modules": [
@@ -162,8 +162,16 @@
             "定量观察温度系数如何改变概率分布的熵",
             "理解 Nucleus Sampling (Top-p) 动态截断长尾噪声的原理"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2027-01-01",
+            "issue_number": 8,
+            "title": "Temperature、Top-k 与 Top-p 采样分布实验",
+            "type": "micro_lab",
+            "difficulty": "入门",
+            "code_verified": true,
+            "summary": "大语言模型每一步前向只输出词表上的原始打分（logits），最终生成哪个词完全取决于解码采样策略。今日用零依赖纯 Python 完成三个小实验：① 在尖峰 logits 上扫描温度 `T ∈ {0.0, 0.3, 0.7, 1.0, 1.5, 2.5}`，定量验证香农熵 `H(bits)`、困惑度 `2^H` 随 `T` 单调上升；② 对比静态 Top-k（`k=3`）与动态 Nucleus Sampling（`Top-p=0.90`）在“事实确定型（尖峰）”与“创意开放型（平坦）”两种分布下的截断差异；③ 用固定随机种子的蒙特卡洛采样（`N=2000`）验证实际采样频率与理论概率吻合，直观看到高温裸采样如何漏出长尾噪声词。"
+          }
         },
         {
           "id": "m2-speculative",

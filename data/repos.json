@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T23:20:50Z",
-  "count": 14,
+  "updated_at": "2026-12-31T23:15:10Z",
+  "count": 16,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
@@ -8,6 +8,48 @@
     "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "repo-hkuds-nanobot",
+      "full_name": "HKUDS/nanobot",
+      "name": "nanobot",
+      "repo_url": "https://github.com/HKUDS/nanobot",
+      "stars": 51152,
+      "forks": 8881,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-31T14:09:10Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "HKUDS 开源的轻量自托管个人 AI 智能体工作台（Python 3.11+，MIT 协议），围绕单个轻量 Python Gateway 构建，同时提供打包好的 WebUI、终端 UI（TUI）、单次 CLI 与 15+ 聊天软件接入（Telegram、Discord、Slack、飞书、微信、WhatsApp 等）。其记忆设计尤为清晰（见 `docs/memory.md`）：分为活跃会话历史、通过 `/compact` 或自动摘要写入的 `memory/history.jsonl`、通过 `/dream` 周期沉淀的常驻记忆（`SOUL.md`、`USER.md`、`memory/MEMORY.md`）以及按需读取的 `memory/wiki/` 四层结构。",
+      "why_interesting": "相比动辄几十万行、难以通读的商业或重型 Agent 框架，`nanobot` 用非常工整的 Python 子模块把主循环、自动压缩、长期记忆整合、子智能体派发、沙箱安全与 SQLite 会话持久化拆开了，特别适合大三学生结合 M5（Agent 架构与工程）做源码走读。",
+      "study_points": [
+        "阅读 `docs/memory.md` 并对照 `nanobot/agent/autocompact.py`、`nanobot/agent/memory.py` 与 `nanobot/agent/dream.py`，理解“会话摘要 → 常驻记忆 → 按需 Wiki”的四层记忆流转",
+        "通读 `nanobot/agent/loop.py`、`nanobot/agent/runner.py` 与 `nanobot/agent/subagent.py`，学习如何用 Python 管理多步工具调用与并行子任务",
+        "查看 `nanobot/security/sandbox_launcher.py`、`nanobot/security/workspace_policy.py` 与 `nanobot/session/sqlite_store.py`，了解本地个人 Agent 的工作区边界隔离与状态持久化设计"
+      ],
+      "issue_date": "2027-01-01",
+      "issue_number": 8
+    },
+    {
+      "id": "repo-thedotmack-claude-mem",
+      "full_name": "thedotmack/claude-mem",
+      "name": "claude-mem",
+      "repo_url": "https://github.com/thedotmack/claude-mem",
+      "stars": 124787,
+      "forks": 11084,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-31T22:09:28Z",
+      "domain": "RAG & Retrieval",
+      "summary": "面向编程智能体的跨会话持久记忆系统（TypeScript，Apache-2.0 协议，兼容 Claude Code、Codex、Cursor、Gemini、OpenCode 等多款 Agent，并支持对 Copilot CLI、Goose、Roo Code、Warp、Zed、Amp 提供检索）。机制上采用旁路观察者（observer agent）：宿主 Agent 的工具调用经 hook 交给本地 worker，由观察者提炼为简短 observation 并在会话结束时生成摘要；下次会话开场只注入紧凑索引，再通过三步渐进式 MCP 检索工作流（`search` 取 ~50–100 token 紧凑索引 ID → `timeline` 看前后时序上下文 → `get_observations` 仅对筛出的 ID 拉取 ~500–1,000 token 完整记录）按需展开。（仓库 README 亦坦诚注明：该单行约 10:1 的大小比值并非端到端省流或召回率实测指标。）",
+      "why_interesting": "它直击 Agent 工程中最常见的痛点——“每次开新会话都失忆，全量灌入历史又爆上下文”。将“观察压缩 + 分层索引 + 按需展开”做成独立 MCP 服务，还能帮助理解渐进式披露（Progressive Disclosure）在检索系统中的成本边界。",
+      "study_points": [
+        "从 `src/cli/hook-command.ts` 与 `src/cli/adapters/`（如 `claude-code.ts`、`codex.ts`、`gemini.ts`）入手，看项目如何用适配器层把不同 Agent 的事件钩子统一为无 shell 的标准化调用",
+        "阅读 `src/servers/mcp-server.ts` 与 `src/services/context-generator.ts`，拆解 `search` → `timeline` → `get_observations` 三步渐进式检索接口如何控制注入 token",
+        "浏览 `src/storage/sqlite/` 与 `src/storage/postgres/`，对比本地单机存储与团队共享存储的抽象边界，并留意 README 中关于 token 估算边界的严谨说明（`#4138`）"
+      ],
+      "issue_date": "2027-01-01",
+      "issue_number": 8
+    },
     {
       "id": "repo-headroomlabs-ai-headroom",
       "full_name": "headroomlabs-ai/headroom",

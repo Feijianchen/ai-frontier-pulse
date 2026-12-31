@@ -1,0 +1,197 @@
+{
+  "issue_number": 8,
+  "date": "2027-01-01",
+  "title": "元旦精进期：Gemini Titanium 安全防线、Google 12 月盘点、GPT-6.3 金融检索升级、SkyCUA 实时桌面智能体与采样分布实验",
+  "summary": "正式第 8 期（2027-01-01，周五）：追踪 4 条一手官方发布（Google AI 12 月更新总览与 Gemini Helium 效率指标、OpenAI ChatGPT for Financial Services 接入 GPT-6.3 Astra 与新版金融搜索索引、Google DeepMind 前沿网络安全模型 Gemini Titanium 与 Fairwind Beacon 准入机制、Hugging Face Transformers v5.27.0 新增 Cohere ASR v2 与多项破坏性变更）；开启新一轮 2 天论文精读周期（Day 1/2），精选 HF Daily Papers 榜首《SkyCUA: Towards Real-Time Computer-Use Agents》（`2612.48821`，50 upvotes，Apache-2.0 开源代码与 `SkyCUA-27B` 权重）；开源推荐 `HKUDS/nanobot` 与 `thedotmack/claude-mem`；学习实验室按课表推进至 `m2-sampling`，用纯 Python 定量验证 Temperature 与熵的单调关系，并对比静态 Top-k 与动态 Top-p（Nucleus Sampling）在尖峰/平坦分布下的行为差异。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20270101-google-ai-dec-2026-recap",
+      "vendor": "Google AI",
+      "title": "Google 发布 2026 年 12 月 AI 更新总览：Gemini Helium 降逾 40% 输出 token，同步汇总多模态与医学开源模型",
+      "change_type": "model_release",
+      "date": "2026-12-29",
+      "summary": "Google 官方博客汇总 2026 年 12 月核心 AI 发布，集中披露多项尚未单列在本刊的性能与覆盖指标：通用旗舰效率模型 **Gemini Helium** 在匹配 Gemini Hydrogen 最高智能分数的同时，输出 token 减少逾 40%，内部测试中预估实时编码成本下降 20%–30%（已向 Gemini API、Google AI Studio、Google Antigravity、Gemini for business、Gemini App Auto 模式及 Search AI Mode 推送）。创作与语音侧，**Nano Banana 3** 支持对象级隔离编辑、可编辑图层、透明背景与最高 8K 放大；**Lyria 4** 在生成前先规划带时间戳的曲段与乐器，支持局部重做单个主歌或音轨（stem）；语音识别双模型中，**Gemini Transcribe Live 1** 面向实时流式语音智能体（支持 88 种语言），**Gemini Transcribe 1** 支持最长 8 小时的预录音频转写、时间戳与多说话人分离（支持 93 种语言）。产品与科研侧，升级后的 **Gemini Notebook** 将幻觉降低 93%、查询提速最高 33%；开放科学模型 **CellGemma** 用于预测人体细胞对候选药物的反应；基于 Gemma 4、可完全离线运行的 **MedGemma 2** 延续前代（自 2025 年以来超 1,000 万下载与 1,000 个衍生模型）支持临床工作流；**AI & Economy ATLAS** 报告分析了 151 个国家的 6,000 万条去标识化交互记录，发现 AI 已覆盖占全球就业 90% 的职业场景（9/10 对话发生在工作之外）。（注：文中提及的 Gemini Live Duplex 1 与 Gemini Decision 2 已在本刊第 6 期单独报道。）",
+      "why_it_matters": "这篇月度盘点清晰展示了 2026 年底大厂模型演进的两个关键转向：一是从“盲目堆思考长度”转向“同分更少输出 token”（Gemini Helium），二是从单一通用模型走向语音、图像编辑、音乐、临床离线与细胞模拟等细粒度专用矩阵。",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "source_label": "Google 官方博客",
+      "tags": [
+        "Gemini Helium",
+        "Multimodal",
+        "Speech-to-Text",
+        "Open Models"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20270101-openai-chatgpt-finserv-gpt63",
+      "vendor": "OpenAI",
+      "title": "OpenAI 升级 ChatGPT for Financial Services：引入 GPT-6.3 Astra 与重建的金融文档搜索索引",
+      "change_type": "agent_tooling",
+      "date": "2026-12-22",
+      "summary": "OpenAI 宣布面向金融行业更新 ChatGPT for Financial Services，核心包括切换至 **GPT-6.3 Astra**、上线基于 ChatGPT 网页搜索同构基础设施重建的新版金融搜索索引，以及新增 Company Screeners、Email with ChatGPT、LSEG 一致预期估算与 Grata Intelligence 私营企业数据。定量评测方面，OpenAI 在 56 项内部投行任务上（向模型提供全部所需材料以单独衡量推理与判断）对比得分：**GPT-6.3 Astra** 平均 rubric 得分 `50.9%`，单任务成本 `$12.95`；对比 **Claude Fable 5.2**（`46.8%`，`$43.26`，GPT-6.3 Astra 单任务成本低约 70%）、**Gemini 4 Neon**（`46.1%`，`$19.28`）与 **Claude Opus 5.5**（`44.1%`，`$19.96`）。检索侧，模型在被用户检索前会花更多时间预处理并摘要冗长财报与附注（例如识别季报附注中“5 亿美元债务已再融资展期”的细节），同时团队在真实金融交易任务上针对该索引对 GPT-6.3 Astra 做了检索工具使用训练；在外部基准 **FrontierFinance** 与 **Vals AI Finance Agent v2.1** 上，新版搜索索引在全部 5 档测试推理强度下均高于旧版索引。",
+      "why_it_matters": "这是学习 M4（RAG 与知识检索）时极佳的工业级范本：它说明高难度检索不是简单把 PDF 切块丢进向量库，而是将“建库时的文档预处理/摘要”与“训练模型更会调用搜索工具”联合优化，并用“得分 vs 单任务美元成本”帕累托曲线检验真实收益。",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "GPT-6.3 Astra",
+        "RAG",
+        "Search Index",
+        "Evaluation"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20270101-deepmind-gemini-titanium",
+      "vendor": "Google DeepMind",
+      "title": "Google DeepMind 发布前沿网络安全模型 Gemini Titanium 与 Fairwind Beacon 严格准入机制",
+      "change_type": "model_release",
+      "date": "2026-12-16",
+      "summary": "Google DeepMind 推出专门面向网络防御的前沿模型 **Gemini Titanium**，并同步在 Fairwind 信任防御计划下设立更严格审查的新层级 **Fairwind Beacon**（仅限通过审查的关键基础设施运营商、盟国政府及授权红队/安全研究机构）。API 定价为输入 `$6 / 1M tokens`、输出 `$30 / 1M tokens`。官方披露 7 项核心防御基准与实测结果：① 漏洞发现：`SEC-bench Pro` 达 `92.2% pass@1`，在 Chrome `CodeMender` 内部测试中发现的已验证漏洞为同级竞品的 5×（含 140 个此前未知漏洞），补丁质量在逾 97% 案例中优于其他受测前沿模型；② 利用验证：`ExploitBench PLUS`（Chrome JS 引擎任意代码执行）达 `63.5%`，前代 `ExploitBench V8` 达 `100%`；③ 渗透测试：接入 Wiz `Red Agent` 在单次 15 分钟运行中打通未授权云访问绕过链路（此前 370+ 智能体小时未检出严重漏洞），在 `WebExploitBench v1.2` 与内部自主渗透基准上黑盒渗透较 Gemini 4 Neon 提升 14.6 个百分点；④ 逆向工程：`SRE-Bench` 成功率 `99.2%`；Mandiant 隔离测试中逐字节重建独立程序达近 `99.05%`（前代安全模型低于 1%）；⑤ 企业安全运维：Google SecOps 真实告警准确率 `85.2%`、模拟根因分析 `79.9%`（较此前最高分模型快逾 2.3×），`PostExploitBench` 工具调用比 Neon 少 40%，内部 Cyber Range Investigation 工具调用少 16%；⑥ AI 红队：内部间接提示词注入红队成功率 `65.3%`、网络越狱 `58.4%`；⑦ 自身抗注入：Gray Swan `Indirect Prompt Injection Benchmark 1.0` 攻击成功率 `0.0%`，更难的 `2.0` 版本 `ASR@15` 为 `0.3%`（Neon 为 `2.3%`，降低超 7×）。此外，5 位外部安全研究员在 48 小时早期测试中借助 Titanium 发现了超 100 个零日漏洞（均走负责任披露流程）。",
+      "why_it_matters": "与第 2 期报道的 OpenAI GPT-6.2 Cyber 形成呼应，可以看到前沿模型在代码审计、逆向分析、补丁修复与抗间接提示注入（`ASR@15 = 0.3%`）上的专项防卫路线正在快速成型；同时“分层审查准入（Fairwind Beacon）+ 可配置双用途护栏”代表了高风险 AI 能力的典型治理范式。",
+      "source_url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "source_label": "Google DeepMind 官方博客",
+      "tags": [
+        "Gemini Titanium",
+        "Cybersecurity",
+        "Prompt Injection",
+        "Safety"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20270101-hf-transformers-v5270",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face Transformers v5.27.0 发布：新增 Cohere ASR v2、4 项破坏性变更与 MegaBlocks MoE 核修复",
+      "change_type": "infra_release",
+      "date": "2026-12-07",
+      "summary": "Hugging Face 发布 `transformers` `v5.27.0` 重要版本。新模型方面，正式合入 Cohere 的 Conformer 编码器-解码器语音识别模型 **Cohere ASR v2**（PR `#51833`），提供 `2.15B` 与 `0.45B`（nano）两档规格，解码器引入 RoPE、QK Normalization、SwiGLU、RMSNorm 与 Grouped-Query Attention（GQA），支持 14 种语言、可选语种检测、逐字/清洁转写模式、长音频分块，以及通过 CTC 与词边界对齐头输出的 `10 ms` / `80 ms` 词级时间戳。破坏性变更共 4 项（需升级用户重点留意）：① Granite docling v2 命名调整（`#51383`）；② 当 Flash Attention 可能静默丢弃 mask overlay 时改为显式抛错（`#51564`）；③ Experts 默认 `\"auto\"` 实现改为在每次前向时自动选择 `batched_mm` 或 `grouped_mm`（`#51523`）；④ 连续批处理 `[CB]` 改为实测前向计算以确定缓存大小（`#51031`）。算子方面，恢复了面向 CPU 与 XPU 上 MXFP4 GPT-OSS 的 MegaBlocks MoE kernel（修复此前纯 Triton 路径导致的 CPU 崩溃与 XPU 变慢），并修复 `device_map` 传入整数设备索引（如 `{\"\": 1}`）时的 hub kernel 初始化问题，同时修正 `liquid_codec` kernel 测试以在半精度下运行宽度为 7 的 `causal_conv1d`。",
+      "why_it_matters": "这条 release 把课表里多个基础组件串在了一起：现代 ASR 模型解码器也已采用 RoPE + GQA + SwiGLU + RMSNorm，而“Flash Attention 静默丢弃 mask overlay 改为显式抛错”则是极典型的深度学习工程防坑案例。",
+      "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "source_label": "GitHub 官方 Release",
+      "tags": [
+        "Transformers",
+        "ASR",
+        "Flash Attention",
+        "MoE Kernels"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-2612-48821",
+      "arxiv_id": "2612.48821",
+      "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "authors": [
+        "Yuhan Guo",
+        "Pengfei Wang",
+        "Qiankun Shi",
+        "Feng Ji",
+        "Wang Qi",
+        "Yidong He",
+        "Sicong Xie",
+        "Guannan Zhang",
+        "Xin Jin",
+        "Wenjun Zeng"
+      ],
+      "published_at": "2026-12-30",
+      "domain": "AI Agents & Tool Use",
+      "difficulty": "进阶",
+      "reproducibility": "开源训练/推理/评测代码（Apache-2.0），仓库公告已释放 `SkyCUA-27B` 权重与 `SkyCUA-Data` 数据集",
+      "hf_upvotes": 50,
+      "core_intuition": "基于视觉语言模型（VLM）的计算机操作智能体（Computer-Use Agent）通常在每次点击前都要自回归生成一段显式推理文本（rationale），导致实时交互延迟过高。SkyCUA 在**共享同一个冻结 VLM 主干**（实验分别基于 `UI-Venus-2-9B` 与 `Qwen3.8-27B`）的前提下提出双速（dual-speed）框架：① **单次前向快策略**：引入可学习的 thinking slots 与结构化空间指针头（structured heads），一次前向即直接预测操作类型与点击坐标；② **推理内化蒸馏（Stage 3）**：将慢教师模型在生成推理文本之后、输出指令之前的隐藏状态（pre-action hidden state）蒸馏到固定长度的快动作槽位中，使快策略无需解码 rationale 也能继承推理表征；③ **快慢协作（Stage 4）**：仅在困难或不确定步骤将控制权路由给冻结主干的慢策略，由其执行一步并留下简短计划（short plan）供后续快步跟随。据官方仓库 README 关键指标与 arXiv HTML 摘要：在长程交互基准上，**SkyCUA-27B** 在 `OSWorld-50` 上将完成率从 `57.62%` 提至 `65.62%`（模型耗时 `307.1s → 75.9s`，`4.04×` 加速）、`WebArena-282` 从 `54.26%` 提至 `62.77%`（`134.0s → 32.8s`，`4.09×`）、`ScaleWoB-162` 从 `77.78%` 提至 `84.57%`（`35.74s → 8.23s`，`4.34×`）；**SkyCUA-9B** 在反应式任务 `Click Grid (16×16)` 达 `558 CPM`（为 Skydive `153 CPM` 的 `3.65×`）、`Aim Trainer` 达 `208.3 ms`/目标（对比 Skydive `504 ms` 提速 `2.42×`，对比原生推理 `2,091 ms` 显著下降）、`Marsh Shot (24 FPS)` 用时 `1.25s`（对比 Skydive `10.88s` 提速 `8.70×`）。论文也坦诚报告了边界：在 `WebGames-22` 上虽加速 `4.53×`（27B）/ `6.92×`（9B），但完成率分别下降 `9.09 pp`（`63.64% → 54.55%`）与 `4.54 pp`（`45.45% → 40.91%`）。",
+      "prerequisites": [
+        "视觉语言模型（VLM）自回归解码与隐藏状态（hidden state）基础",
+        "知识蒸馏（隐状态对齐）与轻量适配器（Adapter）概念",
+        "GUI Agent（屏幕截图到鼠标/键盘动作）与 vLLM 服务化直觉"
+      ],
+      "why_it_matters": "位列本期未发布 HF Daily Papers 热度榜首（50 upvotes），也是“系统 1 快反应 + 系统 2 慢规划”在 GUI Agent 上的扎实落地：它没有盲目替换大模型，而是靠隐藏状态蒸馏与共享主干 vLLM 引擎同时拿到了 4× 左右加速与更高的桌面/网页完成率，并开源了完整训练与推理工程代码（Apache-2.0）。",
+      "paper_url": "https://arxiv.org/abs/2612.48821",
+      "hf_url": "https://huggingface.co/papers/2612.48821",
+      "code_url": "https://github.com/Accio-org/SkyCUA"
+    }
+  ],
+  "github_projects": [
+    {
+      "id": "repo-hkuds-nanobot",
+      "full_name": "HKUDS/nanobot",
+      "name": "nanobot",
+      "repo_url": "https://github.com/HKUDS/nanobot",
+      "stars": 51152,
+      "forks": 8881,
+      "language": "Python",
+      "license": "MIT",
+      "pushed_at": "2026-12-31T14:09:10Z",
+      "domain": "AI Agents & Tool Use",
+      "summary": "HKUDS 开源的轻量自托管个人 AI 智能体工作台（Python 3.11+，MIT 协议），围绕单个轻量 Python Gateway 构建，同时提供打包好的 WebUI、终端 UI（TUI）、单次 CLI 与 15+ 聊天软件接入（Telegram、Discord、Slack、飞书、微信、WhatsApp 等）。其记忆设计尤为清晰（见 `docs/memory.md`）：分为活跃会话历史、通过 `/compact` 或自动摘要写入的 `memory/history.jsonl`、通过 `/dream` 周期沉淀的常驻记忆（`SOUL.md`、`USER.md`、`memory/MEMORY.md`）以及按需读取的 `memory/wiki/` 四层结构。",
+      "why_interesting": "相比动辄几十万行、难以通读的商业或重型 Agent 框架，`nanobot` 用非常工整的 Python 子模块把主循环、自动压缩、长期记忆整合、子智能体派发、沙箱安全与 SQLite 会话持久化拆开了，特别适合大三学生结合 M5（Agent 架构与工程）做源码走读。",
+      "study_points": [
+        "阅读 `docs/memory.md` 并对照 `nanobot/agent/autocompact.py`、`nanobot/agent/memory.py` 与 `nanobot/agent/dream.py`，理解“会话摘要 → 常驻记忆 → 按需 Wiki”的四层记忆流转",
+        "通读 `nanobot/agent/loop.py`、`nanobot/agent/runner.py` 与 `nanobot/agent/subagent.py`，学习如何用 Python 管理多步工具调用与并行子任务",
+        "查看 `nanobot/security/sandbox_launcher.py`、`nanobot/security/workspace_policy.py` 与 `nanobot/session/sqlite_store.py`，了解本地个人 Agent 的工作区边界隔离与状态持久化设计"
+      ]
+    },
+    {
+      "id": "repo-thedotmack-claude-mem",
+      "full_name": "thedotmack/claude-mem",
+      "name": "claude-mem",
+      "repo_url": "https://github.com/thedotmack/claude-mem",
+      "stars": 124787,
+      "forks": 11084,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-31T22:09:28Z",
+      "domain": "RAG & Retrieval",
+      "summary": "面向编程智能体的跨会话持久记忆系统（TypeScript，Apache-2.0 协议，兼容 Claude Code、Codex、Cursor、Gemini、OpenCode 等多款 Agent，并支持对 Copilot CLI、Goose、Roo Code、Warp、Zed、Amp 提供检索）。机制上采用旁路观察者（observer agent）：宿主 Agent 的工具调用经 hook 交给本地 worker，由观察者提炼为简短 observation 并在会话结束时生成摘要；下次会话开场只注入紧凑索引，再通过三步渐进式 MCP 检索工作流（`search` 取 ~50–100 token 紧凑索引 ID → `timeline` 看前后时序上下文 → `get_observations` 仅对筛出的 ID 拉取 ~500–1,000 token 完整记录）按需展开。（仓库 README 亦坦诚注明：该单行约 10:1 的大小比值并非端到端省流或召回率实测指标。）",
+      "why_interesting": "它直击 Agent 工程中最常见的痛点——“每次开新会话都失忆，全量灌入历史又爆上下文”。将“观察压缩 + 分层索引 + 按需展开”做成独立 MCP 服务，还能帮助理解渐进式披露（Progressive Disclosure）在检索系统中的成本边界。",
+      "study_points": [
+        "从 `src/cli/hook-command.ts` 与 `src/cli/adapters/`（如 `claude-code.ts`、`codex.ts`、`gemini.ts`）入手，看项目如何用适配器层把不同 Agent 的事件钩子统一为无 shell 的标准化调用",
+        "阅读 `src/servers/mcp-server.ts` 与 `src/services/context-generator.ts`，拆解 `search` → `timeline` → `get_observations` 三步渐进式检索接口如何控制注入 token",
+        "浏览 `src/storage/sqlite/` 与 `src/storage/postgres/`，对比本地单机存储与团队共享存储的抽象边界，并留意 README 中关于 token 估算边界的严谨说明（`#4138`）"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-m2-sampling",
+    "curriculum_id": "m2-sampling",
+    "module_name": "分词、采样与生成解码",
+    "title": "Temperature、Top-k 与 Top-p 采样分布实验",
+    "type": "micro_lab",
+    "difficulty": "入门",
+    "summary": "大语言模型每一步前向只输出词表上的原始打分（logits），最终生成哪个词完全取决于解码采样策略。今日用零依赖纯 Python 完成三个小实验：① 在尖峰 logits 上扫描温度 `T ∈ {0.0, 0.3, 0.7, 1.0, 1.5, 2.5}`，定量验证香农熵 `H(bits)`、困惑度 `2^H` 随 `T` 单调上升；② 对比静态 Top-k（`k=3`）与动态 Nucleus Sampling（`Top-p=0.90`）在“事实确定型（尖峰）”与“创意开放型（平坦）”两种分布下的截断差异；③ 用固定随机种子的蒙特卡洛采样（`N=2000`）验证实际采样频率与理论概率吻合，直观看到高温裸采样如何漏出长尾噪声词。",
+    "concepts": [
+      "Temperature 缩放：`p_i = softmax(z_i / T)`。`T → 0` 时分布坍缩为 one-hot（等价 Greedy Decoding，熵 `H = 0`）；`T = 1` 保持原始校准分布；`T > 1` 拉平差异、提升熵与困惑度 `2^H`，但也会抬高无意义长尾词的概率。",
+      "香农熵与有效词数：以 2 为底的熵 `H = -Σ p_i log2(p_i)`（单位 bits）刻画下一步预测的不确定性；对于 8 词演示词表，均匀分布上界为 `log2(8) = 3.000 bits`。困惑度 `PPL = 2^H` 可直观理解为模型此刻“等效在几个等概率候选词里犹豫”。",
+      "Top-k 静态截断：无视分布形状，固定只保留概率最高的 `k` 个词并重新归一化。缺点在于尖峰分布时仍可能混入低质尾词，而在平坦分布时又会过早砍掉大量合理候选。",
+      "Top-p（Nucleus Sampling）动态截断：将词按概率降序排列，累加至**首个使累计概率达到或超过 `p` 的词**为止（保证至少保留 1 个词），再归一化。它在高置信度处自动收窄（本例仅留 2 词），在开放创作处自动放宽（本例扩至 5 词）。"
+    ],
+    "prerequisites": [
+      "概率分布",
+      "Logits"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import math\nimport random\nfrom collections import Counter\n\ndef softmax(logits, temperature=1.0):\n    assert temperature >= 0.0\n    if temperature == 0.0:\n        best = max(range(len(logits)), key=lambda i: logits[i])\n        return [1.0 if i == best else 0.0 for i in range(len(logits))]\n    scaled = [z / temperature for z in logits]\n    m = max(scaled)  # numerical stability shift\n    exps = [math.exp(z - m) for z in scaled]\n    total = sum(exps)\n    return [e / total for e in exps]\n\ndef entropy_bits(probs):\n    return -sum(p * math.log2(p) for p in probs if p > 0.0) or 0.0\n\ndef apply_top_k(probs, k):\n    assert 1 <= k <= len(probs)\n    keep = set(sorted(range(len(probs)), key=lambda i: probs[i], reverse=True)[:k])\n    filtered = [p if i in keep else 0.0 for i, p in enumerate(probs)]\n    total = sum(filtered)\n    return [p / total for p in filtered], sorted(keep)\n\ndef apply_top_p(probs, p_thresh):\n    assert 0.0 < p_thresh <= 1.0\n    order = sorted(range(len(probs)), key=lambda i: probs[i], reverse=True)\n    keep, cum = [], 0.0\n    for idx in order:\n        keep.append(idx)\n        cum += probs[idx]\n        if cum >= p_thresh:\n            break\n    keep_set = set(keep)\n    filtered = [p if i in keep_set else 0.0 for i, p in enumerate(probs)]\n    total = sum(filtered)\n    return [p / total for p in filtered], keep, cum\n\ndef sample_once(probs, rng):\n    u, acc = rng.random(), 0.0\n    for i, p in enumerate(probs):\n        acc += p\n        if u <= acc:\n            return i\n    return len(probs) - 1\n\npeaked_tokens = [\"Paris\", \"Lyon\", \"France\", \"Berlin\", \"noise_1\", \"noise_2\", \"noise_3\", \"noise_4\"]\npeaked_logits = [5.2, 2.4, 1.8, 0.9, -0.2, -0.3, -0.4, -0.5]\nflat_tokens = [\"forest\", \"harbor\", \"castle\", \"desert\", \"glacier\", \"market\", \"island\", \"tunnel\"]\nflat_logits = [2.4, 2.3, 2.1, 1.9, 1.7, 1.2, -0.4, -0.6]\n\nprint(\"[Experiment 1: Temperature Sweep on Peaked Logits]\")\nprint(f\"  {'T':>4} {'H(bits)':>8} {'PPL=2^H':>8} {'top1_p':>8} {'top_p=0.90_k':>13} {'raw_mass':>9}\")\nprev_h = -1.0\nfor T in [0.0, 0.3, 0.7, 1.0, 1.5, 2.5]:\n    probs = softmax(peaked_logits, temperature=T)\n    assert abs(sum(probs) - 1.0) < 1e-12\n    h = entropy_bits(probs)\n    assert h >= prev_h - 1e-12\n    prev_h = h\n    _, keep, raw_mass = apply_top_p(probs, 0.90)\n    assert raw_mass >= 0.90 - 1e-12\n    print(f\"  {T:>4.1f} {h:>8.3f} {2.0**h:>8.2f} {max(probs):>8.4f} {len(keep):>13d} {raw_mass:>9.4f}\")\n\nprint(\"\\n[Experiment 2: Static Top-k (k=3) vs Dynamic Top-p (p=0.90) at T=1.0]\")\nfor name, toks, lgts in [(\"Peaked (factual)\", peaked_tokens, peaked_logits), (\"Flat (creative)\", flat_tokens, flat_logits)]:\n    probs = softmax(lgts, temperature=1.0)\n    _, tk_idx = apply_top_k(probs, k=3)\n    _, tp_idx, tp_mass = apply_top_p(probs, p_thresh=0.90)\n    print(f\"  {name}: H={entropy_bits(probs):.3f} bits | raw tail[4:]={sum(probs[4:]):.4f}\")\n    print(f\"    Top-k=3 kept ({len(tk_idx)}): {[toks[i] for i in tk_idx]} | raw_mass={sum(probs[i] for i in tk_idx):.4f}\")\n    print(f\"    Top-p=0.90 kept ({len(tp_idx)}): {[toks[i] for i in tp_idx]} | raw_mass={tp_mass:.4f}\")\n    assert (len(tp_idx) < 3) if name.startswith(\"Peaked\") else (len(tp_idx) > 3)\n\nprint(\"\\n[Experiment 3: Seeded Monte Carlo Sampling on Peaked Logits (N=2000)]\")\nrng, N = random.Random(42), 2000\nfor label, probs in [\n    (\"T=1.5 raw\", softmax(peaked_logits, 1.5)),\n    (\"T=1.0 Top-k=3\", apply_top_k(softmax(peaked_logits, 1.0), 3)[0]),\n    (\"T=1.0 Top-p=0.90\", apply_top_p(softmax(peaked_logits, 1.0), 0.90)[0]),\n    (\"T=0.0 greedy\", softmax(peaked_logits, 0.0)),\n]:\n    counts = Counter(sample_once(probs, rng) for _ in range(N))\n    print(f\"  {label:<16} | top1={counts[0]/N:.3f} (theo={probs[0]:.3f}) | tail={sum(counts[i] for i in range(4,8))/N:.3f} (theo={sum(probs[4:]):.3f}) | unique={len(counts)}\")\n",
+    "extension_tasks": [
+      "尝试实现 `min_p` 采样（保留所有满足 `p_i >= min_p * max(p)` 的词，例如 `min_p=0.05`），对比它与 `Top-p=0.90` 在 `T=1.5` 尖峰分布下是否能更干净地裁掉低概率噪声词。",
+      "修改代码验证“先后顺序差异”：先做 `Top-p` 再除以 `T` 做 `softmax`，与主流推理框架采用的“先按 `T` 缩放 `softmax`，再执行 `Top-k` → `Top-p` 过滤并归一化”对比，观察有效候选词集合有何变化。",
+      "思考题：为什么工程上在数学推导/代码生成任务里常用低温（如 `T=0.0~0.2`），而开放写作或强化学习采样 rollout（如 GRPO）需要适度提升 `T` 与 `Top-p`？提示：结合熵与探索-利用权衡作答。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[Experiment 1: Temperature Sweep on Peaked Logits]\n     T  H(bits)  PPL=2^H   top1_p  top_p=0.90_k  raw_mass\n   0.0    0.000     1.00   1.0000             1    1.0000\n   0.3    0.002     1.00   0.9999             1    0.9999\n   0.7    0.232     1.17   0.9712             1    0.9712\n   1.0    0.718     1.65   0.8902             2    0.9443\n   1.5    1.574     2.98   0.7070             4    0.9299\n   2.5    2.440     5.43   0.4552             6    0.9050\n\n[Experiment 2: Static Top-k (k=3) vs Dynamic Top-p (p=0.90) at T=1.0]\n  Peaked (factual): H=0.718 bits | raw tail[4:]=0.0139\n    Top-k=3 kept (3): ['Paris', 'Lyon', 'France'] | raw_mass=0.9740\n    Top-p=0.90 kept (2): ['Paris', 'Lyon'] | raw_mass=0.9443\n  Flat (creative): H=2.627 bits | raw tail[4:]=0.2183\n    Top-k=3 kept (3): ['forest', 'harbor', 'castle'] | raw_mass=0.6359\n    Top-p=0.90 kept (5): ['forest', 'harbor', 'castle', 'desert', 'glacier'] | raw_mass=0.9010\n\n[Experiment 3: Seeded Monte Carlo Sampling on Peaked Logits (N=2000)]\n  T=1.5 raw        | top1=0.706 (theo=0.707) | tail=0.072 (theo=0.070) | unique=8\n  T=1.0 Top-k=3    | top1=0.912 (theo=0.914) | tail=0.000 (theo=0.000) | unique=3\n  T=1.0 Top-p=0.90 | top1=0.945 (theo=0.943) | tail=0.000 (theo=0.000) | unique=2\n  T=0.0 greedy     | top1=1.000 (theo=1.000) | tail=0.000 (theo=0.000) | unique=1"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2027-01-01/raw_sources.json (Sources OK 23/23), browsed primary official pages (Google AI Dec 2026 updates, OpenAI ChatGPT for Financial Services, Google DeepMind Gemini Titanium), live gh api checks (huggingface/transformers v5.27.0 release notes, Accio-org/SkyCUA README/BibTeX, HKUDS/nanobot README/docs/memory.md/module tree, thedotmack/claude-mem README/module tree), arXiv HTML snippets via search for 2612.48821, and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items are primary official announcements verbatim in raw_sources.json with exact matching dates (2026-12-29, 2026-12-22, 2026-12-16, 2026-12-07); zero secondary/aggregator domains used. Audit fixes applied: tightened Gemini Titanium's 14.6 pp uplift wording to explicitly cover both WebExploitBench v1.2 and the internal autonomous pentesting benchmark; removed unverified acronym expansion of HKUDS; softened two minor commentary phrases ('双雄格局', '全面采用'). Paper 2612.48821 (SkyCUA) strictly obeys Day 1/2 of the 2-day paper cycle; all reported benchmark metrics and limitations (WebGames-22 drop) match Accio-org/SkyCUA README and arXiv HTML snippets verbatim, and HF weights claim is scoped to SkyCUA-27B and SkyCUA-Data as announced. Friday learning_lab strictly follows today_plan (curriculum_id=m2-sampling, type=micro_lab), uses Python stdlib only (math, random, collections.Counter), and passed local execution assertions (probability sum, entropy monotonicity, Top-k vs Top-p adaptive support, Monte Carlo verification).",
+    "verified_at": "2026-12-31T23:15:06Z",
+    "url_checks_passed": 8,
+    "url_checks_total": 8,
+    "github_verified_count": 2,
+    "papers_verified_count": 1,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}
