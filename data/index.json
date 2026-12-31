@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-30T23:20:50Z",
-  "latest_date": "2026-12-31",
+  "updated_at": "2026-12-31T23:15:10Z",
+  "latest_date": "2027-01-01",
   "totals": {
-    "issues": 7,
-    "vendor_news": 28,
-    "papers": 3,
-    "github_projects": 14,
-    "labs_published": 5,
+    "issues": 8,
+    "vendor_news": 32,
+    "papers": 4,
+    "github_projects": 16,
+    "labs_published": 6,
     "hot_labs_published": 2,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 8,
+      "date": "2027-01-01",
+      "title": "元旦精进期：Gemini Titanium 安全防线、Google 12 月盘点、GPT-6.3 金融检索升级、SkyCUA 实时桌面智能体与采样分布实验",
+      "summary": "正式第 8 期（2027-01-01，周五）：追踪 4 条一手官方发布（Google AI 12 月更新总览与 Gemini Helium 效率指标、OpenAI ChatGPT for Financial Services 接入 GPT-6.3 Astra 与新版金融搜索索引、Google DeepMind 前沿网络安全模型 Gemini Titanium 与 Fairwind Beacon 准入机制、Hugging Face Transformers v5.27.0 新增 Cohere ASR v2 与多项破坏性变更）；开启新一轮 2 天论文精读周期（Day 1/2），精选 HF Daily Papers 榜首《SkyCUA: Towards Real-Time Computer-Use Agents》（`2612.48821`，50 upvotes，Apache-2.0 开源代码与 `SkyCUA-27B` 权重）；开源推荐 `HKUDS/nanobot` 与 `thedotmack/claude-mem`；学习实验室按课表推进至 `m2-sampling`，用纯 Python 定量验证 Temperature 与熵的单调关系，并对比静态 Top-k 与动态 Top-p（Nucleus Sampling）在尖峰/平坦分布下的行为差异。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 1,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 7,
       "date": "2026-12-31",

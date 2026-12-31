@@ -1,12 +1,46 @@
 {
-  "updated_at": "2026-12-30T23:20:50Z",
-  "count": 3,
+  "updated_at": "2026-12-31T23:15:10Z",
+  "count": 4,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
     "Multimodal & Vision"
   ],
   "items": [
+    {
+      "id": "paper-2612-48821",
+      "arxiv_id": "2612.48821",
+      "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "authors": [
+        "Yuhan Guo",
+        "Pengfei Wang",
+        "Qiankun Shi",
+        "Feng Ji",
+        "Wang Qi",
+        "Yidong He",
+        "Sicong Xie",
+        "Guannan Zhang",
+        "Xin Jin",
+        "Wenjun Zeng"
+      ],
+      "published_at": "2026-12-30",
+      "domain": "AI Agents & Tool Use",
+      "difficulty": "进阶",
+      "reproducibility": "开源训练/推理/评测代码（Apache-2.0），仓库公告已释放 `SkyCUA-27B` 权重与 `SkyCUA-Data` 数据集",
+      "hf_upvotes": 50,
+      "core_intuition": "基于视觉语言模型（VLM）的计算机操作智能体（Computer-Use Agent）通常在每次点击前都要自回归生成一段显式推理文本（rationale），导致实时交互延迟过高。SkyCUA 在**共享同一个冻结 VLM 主干**（实验分别基于 `UI-Venus-2-9B` 与 `Qwen3.8-27B`）的前提下提出双速（dual-speed）框架：① **单次前向快策略**：引入可学习的 thinking slots 与结构化空间指针头（structured heads），一次前向即直接预测操作类型与点击坐标；② **推理内化蒸馏（Stage 3）**：将慢教师模型在生成推理文本之后、输出指令之前的隐藏状态（pre-action hidden state）蒸馏到固定长度的快动作槽位中，使快策略无需解码 rationale 也能继承推理表征；③ **快慢协作（Stage 4）**：仅在困难或不确定步骤将控制权路由给冻结主干的慢策略，由其执行一步并留下简短计划（short plan）供后续快步跟随。据官方仓库 README 关键指标与 arXiv HTML 摘要：在长程交互基准上，**SkyCUA-27B** 在 `OSWorld-50` 上将完成率从 `57.62%` 提至 `65.62%`（模型耗时 `307.1s → 75.9s`，`4.04×` 加速）、`WebArena-282` 从 `54.26%` 提至 `62.77%`（`134.0s → 32.8s`，`4.09×`）、`ScaleWoB-162` 从 `77.78%` 提至 `84.57%`（`35.74s → 8.23s`，`4.34×`）；**SkyCUA-9B** 在反应式任务 `Click Grid (16×16)` 达 `558 CPM`（为 Skydive `153 CPM` 的 `3.65×`）、`Aim Trainer` 达 `208.3 ms`/目标（对比 Skydive `504 ms` 提速 `2.42×`，对比原生推理 `2,091 ms` 显著下降）、`Marsh Shot (24 FPS)` 用时 `1.25s`（对比 Skydive `10.88s` 提速 `8.70×`）。论文也坦诚报告了边界：在 `WebGames-22` 上虽加速 `4.53×`（27B）/ `6.92×`（9B），但完成率分别下降 `9.09 pp`（`63.64% → 54.55%`）与 `4.54 pp`（`45.45% → 40.91%`）。",
+      "prerequisites": [
+        "视觉语言模型（VLM）自回归解码与隐藏状态（hidden state）基础",
+        "知识蒸馏（隐状态对齐）与轻量适配器（Adapter）概念",
+        "GUI Agent（屏幕截图到鼠标/键盘动作）与 vLLM 服务化直觉"
+      ],
+      "why_it_matters": "位列本期未发布 HF Daily Papers 热度榜首（50 upvotes），也是“系统 1 快反应 + 系统 2 慢规划”在 GUI Agent 上的扎实落地：它没有盲目替换大模型，而是靠隐藏状态蒸馏与共享主干 vLLM 引擎同时拿到了 4× 左右加速与更高的桌面/网页完成率，并开源了完整训练与推理工程代码（Apache-2.0）。",
+      "paper_url": "https://arxiv.org/abs/2612.48821",
+      "hf_url": "https://huggingface.co/papers/2612.48821",
+      "code_url": "https://github.com/Accio-org/SkyCUA",
+      "issue_date": "2027-01-01",
+      "issue_number": 8
+    },
     {
       "id": "paper-2612-41456",
       "arxiv_id": "2612.41456",
