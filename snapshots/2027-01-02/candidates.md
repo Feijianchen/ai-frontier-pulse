@@ -1,0 +1,174 @@
+# AI Frontier Pulse Candidates — 2027-01-02 (Sat)
+
+- Generated at: `2027-01-01T23:00:01Z`
+- Sources OK: `23/23`
+- Only **unpublished** items from **primary official** sources are listed below. Use `raw_sources.json` only to double-check a verbatim excerpt.
+
+## Today's Deterministic Plan (MUST FOLLOW)
+- **Papers**: Paper stay day (Day 2/2): UI continues featuring 'SkyCUA: Towards Real-Time Computer-Use Agents' (2027-01-01). Set papers=[] unless a true blockbuster (hf_upvotes >= 100 or is_official_tech_report=true + blockbuster_reason).
+- **Learning Lab (`curriculum_mini_project`)**: MUST use `curriculum_id: "m2-structured"` and `type: "mini_project"` — **Structured Output 约束解码与 JSON Schema 迷你引擎** (分词、采样与生成解码, 进阶)
+  - Objectives: 理解 Grammar/FSM 如何屏蔽非法 Token 的 logits; 实现一个最小状态机约束生成器验证 JSON 语法合法性
+- **Curriculum Progress**: `6/32` completed (remaining micro_labs: `19`, mini_projects: `7`)
+
+## Primary Vendor Feeds (15)
+- **[OpenAI]** `Wed, 23 Dec 2026` | Animating worlds | https://openai.com/index/animating-worlds
+  - A deeper preview of how artists can use AI to create and refine fully editable animations.
+- **[OpenAI]** `Tue, 22 Dec 2026` | Opening an OpenAI Office in Canada | https://openai.com/index/opening-an-openai-office-in-canada
+  - OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.
+- **[OpenAI]** `Mon, 21 Dec 2026` | The next generation of game development | https://openai.com/index/next-generation-game-development
+  - OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.
+- **[OpenAI]** `Mon, 21 Dec 2026` | Hebbia gets the right answer in 40% fewer steps with GPT-6.3 | https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra
+  - With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.
+- **[Google AI]** `Tue, 29 Dec 2026` | 60 of our biggest announcements in 2026 | https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/
+  - Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals
+- **[Google AI]** `Mon, 28 Dec 2026` | 6 ways to stick to your 2027 resolutions with Search | https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/
+  - Animation with varying color backgrounds and "2027". Instead of the 0 there are different products, one at a time, and a Google search bar over each product
+- **[Google AI]** `Mon, 21 Dec 2026` | 70 of our most helpful tips and prompts of 2026 | https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/
+  - Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.
+- **[Google AI]** `Fri, 18 Dec 2026` | Google’s 2026 year in review: Research breakthroughs for the agentic era | https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/
+  - Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.
+- **[Google AI]** `Thu, 17 Dec 2026` | Try the new Google Finance app on iOS for real-time market data and instant insights. | https://blog.google/products-and-platforms/products/search/google-finance-ios-app/
+  - The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.
+- **[Google AI]** `Thu, 17 Dec 2026` | What artists taught us about creative tools in 2026 | https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/
+  - Scrolling collage of various artistic works
+- **[Google AI]** `Wed, 16 Dec 2026` | Advancing frontier cyber defense with Gemini Titanium | https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+  - Gemini Titanium logo on a metallic blue background
+- **[Google AI]** `Tue, 15 Dec 2026` | A more helpful creative agent in Google Flow | https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
+  - a video showing the flow launch film
+- **[Google DeepMind]** `Tue, 15 Dec 2026` | Lyria 4: Evolving music generation into co-production | https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/
+- **[Google DeepMind]** `Tue, 15 Dec 2026` | How Gemini 4 is helping scientists accelerate their research | https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/
+- **[Google DeepMind]** `Fri, 11 Dec 2026` | Easing power grid congestion | https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
+  - CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.
+
+## Official GitHub Releases (15)
+- **[OpenAI]** `2026-12-23` | `openai/openai-python` `v3.76.1` | https://github.com/openai/openai-python/releases/tag/v3.76.1
+  - ## [3.76.1](https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1) (2026-12-23) ### Bug Fixes * **api:** remove source fields from project rate limits ([#4549](https:/…
+- **[Anthropic]** `2026-12-23` | `anthropics/claude-code` `v2.1.357` | https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+  - ## What's changed - Bug fixes and reliability improvements
+- **[OpenAI]** `2026-12-23` | `openai/openai-python` `v3.76.0` | https://github.com/openai/openai-python/releases/tag/v3.76.0
+  - ## [3.76.0](https://github.com/openai/openai-python/compare/v3.75.0...v3.76.0) (2026-12-23) ### Features * **api:** show which project rate limits inherit organization defaults ([…
+- **[Anthropic]** `2026-12-22` | `anthropics/claude-code` `v2.1.356` | https://github.com/anthropics/claude-code/releases/tag/v2.1.356
+  - ## What's changed - Bug fixes and reliability improvements
+- **[Google]** `2026-12-18` | `googleapis/python-genai` `v3.12.0` | https://github.com/googleapis/python-genai/releases/tag/v3.12.0
+  - ## [3.12.0](https://github.com/googleapis/python-genai/compare/v3.11.1...v3.12.0) (2026-12-18) ### Features * **interactions:** Update sdk model enum ([63b31ea](https://github.com…
+- **[Google]** `2026-12-16` | `googleapis/python-genai` `v3.11.1` | https://github.com/googleapis/python-genai/releases/tag/v3.11.1
+  - ## [3.11.1](https://github.com/googleapis/python-genai/compare/v3.11.0...v3.11.1) (2026-12-16) ### Bug Fixes * Remove unused Live Interactions fields from generated GenAI SDKs ([1…
+- **[Google]** `2026-12-16` | `googleapis/python-genai` `v3.11.0` | https://github.com/googleapis/python-genai/releases/tag/v3.11.0
+  - ## [3.11.0](https://github.com/googleapis/python-genai/compare/v3.10.0...v3.11.0) (2026-12-16) ### Features * Expose "auto" video processing mode in Interactions API SDKs ([db4735…
+- **[Hugging Face]** `2026-12-11` | `huggingface/transformers` `v5.27.1` | https://github.com/huggingface/transformers/releases/tag/v5.27.1
+  - # Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: - Keep the Inkling 2 Loop message gates' down_proj out of qu…
+- **[Hugging Face]** `2026-12-04` | `huggingface/transformers` `v5.26.0` | https://github.com/huggingface/transformers/releases/tag/v5.26.0
+  - ## New Model additions ### Qwen4 Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward network. In…
+- **[vLLM]** `2026-11-16` | `vllm-project/vllm` `v0.34.0` | https://github.com/vllm-project/vllm/releases/tag/v0.34.0
+  - # v0.34.0 **1,061 commits from 412 contributors (120 new).** Thank you! ## TL;DR - **10 new models** (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) - **…
+- **[PyTorch]** `2026-10-28` | `pytorch/pytorch` `v2.15.0` | https://github.com/pytorch/pytorch/releases/tag/v2.15.0
+  - # PyTorch 2.15.0 Release Notes - [Highlights](#highlights) - [Backwards Incompatible Changes](#backwards-incompatible-changes) - [Deprecations](#deprecations) - [New Features](#ne…
+- **[PyTorch]** `2026-09-30` | `pytorch/pytorch` `v2.14.1` | https://github.com/pytorch/pytorch/releases/tag/v2.14.1
+  - This release is meant to fix the following regressions and silent correctness issues: ## Silent correctness fixes - Fix incorrect `torch.linalg.lstsq` solutions on MPS for complex…
+- **[Meta Llama]** `2025-04-05` | `meta-llama/llama-models` `v0.2.0` | https://github.com/meta-llama/llama-models/releases/tag/v0.2.0
+  - Llama 4 Support ( https://www.llama.com )
+- **[Meta Llama]** `2025-02-25` | `meta-llama/llama-models` `v0.1.4` | https://github.com/meta-llama/llama-models/releases/tag/v0.1.4
+  - ## What's Changed * fix: do not use python_tag when encoding non-code_interpreter tool_calls by @ehhuang in https://github.com/meta-llama/llama-models/pull/283 * fix: tool_call wa…
+- **[Meta Llama]** `2025-02-14` | `meta-llama/llama-models` `v0.1.3` | https://github.com/meta-llama/llama-models/releases/tag/v0.1.3
+  - ## What's Changed * Move all Llama Stack types to llama-stack by @ashwinb in https://github.com/meta-llama/llama-models/pull/279 **Full Changelog**: https://github.com/meta-llama/…
+
+## Official Org Repos (4)
+- **[DeepSeek]** `deepseek-ai/dsh-node-addon-require-builtin` (33*, C++, MIT, pushed `2026-12-27`) | https://github.com/deepseek-ai/dsh-node-addon-require-builtin
+  - An internal component used by DeepSeek Harness
+- **[Qwen]** `QwenLM/qwen-code-docs` (77*, MDX, None, pushed `2027-01-01`) | https://github.com/QwenLM/qwen-code-docs
+  - A documentation translation tool specifically designed for Qwen Code
+- **[Qwen]** `QwenLM/Qwen-Live-Delivery-Plugin` (63*, TypeScript, Apache-2.0, pushed `2026-12-31`) | https://github.com/QwenLM/Qwen-Live-Delivery-Plugin
+- **[Qwen]** `QwenLM/qwen-code-action` (47*, Shell, Apache-2.0, pushed `2026-12-22`) | https://github.com/QwenLM/qwen-code-action
+  - A GitHub Action that integrates Qwen Code into your development workflow.
+
+## HF Daily Papers (12)
+- `2612.51192` (33 up) | **DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models** | https://arxiv.org/abs/2612.51192 | code: https://github.com/jyzhang1208/DreamOne
+  - Authors: Junyu Zhang, Mingtong Zhang, Runpei Dong, Xialin He
+  - A test-time self-improvement framework uses video generation and understanding from world-action models to imagine and select successful future videos for finetuning, improving robotic action general…
+- `2612.44359` (22 up) | **webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?** | https://arxiv.org/abs/2612.44359 | code: https://github.com/NJUNLP/webProgramBench
+  - Authors: Xuanwang Zhang, Yuteng Han, Xinyu Liu, Junze Zhu
+  - A new execution-based benchmark evaluates whether large language models can reconstruct complete live applications from scratch via black-box interaction, revealing that current frontier models fall…
+- `2612.39189` (21 up) | **MetaEnv: Learning to Build an Agent-Native World** | https://arxiv.org/abs/2612.39189 | code: https://github.com/Violet24K/MetaEnv
+  - Authors: Zihao Li, Sirui Chen, Xuying Ning, Tianxin Wei
+  - While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be…
+- `2612.51119` (20 up) | **It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers** | https://arxiv.org/abs/2612.51119
+  - Authors: Zengyi Wo, Yukang Cao, Shiyu Zhang, Zeyu Lou
+  - RoboITT improves vision-language-action policies by replaying failed trials with proactive and reactive takeovers, training on masked action and defect segments to increase success in simulated and p…
+- `2612.47935` (13 up) | **Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies** | https://arxiv.org/abs/2612.47935
+  - Authors: Weifeng Lin, Xuecheng Wu, Ruiqi Yan, Chaojun Ni
+  - Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and cost…
+- `2612.49973` (10 up) | **ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design** | https://arxiv.org/abs/2612.49973 | code: https://github.com/SlowGuess/Abforge
+  - Authors: Cai Xu, Zheyuan Yang, Yilun Zhao
+  - Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes on…
+- `2612.49296` (9 up) | **Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation** | https://arxiv.org/abs/2612.49296 | code: https://github.com/Zanue/Dropout-Forcing
+  - Authors: Zanwei Zhou, Yizhen Zhang, Xijun Wang, Xiaobo Shu
+  - A historical regularization method that randomly resamples masks per denoising step and applies unbiased dropout to historical values improves long-horizon autoregressive video generation by making m…
+- `2612.48314` (9 up) | **Compiling Omni-Modality via Unified Programmatic Representation** | https://arxiv.org/abs/2612.48314 | code: https://github.com/Omni-Galaxies/UniPR
+  - Authors: Yanlin Li, Hongzhan Lin, Meng Luo, Mong-Li Lee
+  - UniPR expresses omni-modal content as a shared executable program with declarative and realization layers, enabling training-free understanding and generation to remain semantically aligned across mo…
+- `2612.48191` (5 up) | **Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery** | https://arxiv.org/abs/2612.48191 | code: https://github.com/littlepeachs/CatPass
+  - Authors: Wentao Li, Honghao Chen, Jiangjie Qiu, Zemeng Wang
+  - Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory se…
+- `2612.47860` (3 up) | **HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models** | https://arxiv.org/abs/2612.47860
+  - Authors: Yan Jiang, Yanran Tang, Ruihong Qiu, Zi Huang
+  - HiBlock learns to select block sizes through hierarchical policy optimization with Group Relative Policy Optimization, improving diffusion large language models’ cross-domain generalization.
+- `2612.47348` (3 up) | **CausalMix: Benchmarking Hybrid Causal Discovery with Language Models** | https://arxiv.org/abs/2612.47348 | code: https://github.com/chenyuen0103/causalmix-benchmark
+  - Authors: Yuen Chen, Hari Sundaram, Han Zhao
+  - Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sourc…
+- `2612.43762` (3 up) | **In Search of Lost Consistency in Dataset Distillation** | https://arxiv.org/abs/2612.43762 | code: https://github.com/Namelessness5/datadistillbed
+  - Authors: Dingcheng Duan, Haoyang Liu, Weichen Zhou, Kaijie Zhu
+  - Dataset distillation can reduce training costs but only partially replaces full datasets, while distilled data rank hyperparameters more reliably than architectures, motivating a testbed and evaluati…
+
+## arXiv Recent (10)
+- `2612.51199` [cs.CV] | **FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins** | https://arxiv.org/abs/2612.51199
+  - Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geom…
+- `2612.51197` [cs.CV] | **WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene** | https://arxiv.org/abs/2612.51197
+  - Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains dif…
+- `2612.51184` [cs.AI,cs.CL] | **Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior** | https://arxiv.org/abs/2612.51184
+  - Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape…
+- `2612.51179` [cs.CV] | **Clio: Long Video Generation with Memory Caching** | https://arxiv.org/abs/2612.51179
+  - Long video generation requires models to maintain visual fidelity, temporal coherence, and semantic consistency across many scenes. Diffusion Transformers prov…
+- `2612.51173` [physics.med-ph,cs.CV] | **Low-count Whole-body PET Denoising with a Residual-scaled Diffusion Bridge (ReSPET)** | https://arxiv.org/abs/2612.51173
+  - Objective: Low-count positron emission tomography (PET) reduces radiation dose or scan time but degrades image quality and quantification. Many diffusion-based…
+- `2612.51164` [stat.ML,cs.CE,cs.LG] | **High-dimensional Bayesian Inversion with Black-box Simulators** | https://arxiv.org/abs/2612.51164
+  - Efficient black-box simulation models are fundamental in hydrology and subsurface characterization due to their accuracy in mimicking complex subsurface proces…
+- `2612.51148` [cond-mat.str-el,cs.LG,physics.comp-ph] | **Supervised extrapolation of quantum many-body eigenstates with neural networks** | https://arxiv.org/abs/2612.51148
+  - Amongst quantum manybody methods exact diagonalization enjoys the unique advantage of producing the exact eigenstates of many-body Hamiltonians when not limite…
+- `2612.51139` [cs.CV,cs.GR] | **LEGO SAM: Segment Any LEGO Model through Chain of Disassembly** | https://arxiv.org/abs/2612.51139
+  - This paper introduces LEGO SAM, the first 3D segmentation framework for partitioning LEGO models into semantic parts. To start, we formulate LEGO segmentation…
+- `2612.51130` [cs.LG,cs.AI] | **Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning** | https://arxiv.org/abs/2612.51130
+  - Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a…
+- `2612.51122` [cs.CV,cs.AI,cs.LG] | **LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models** | https://arxiv.org/abs/2612.51122
+  - World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact enco…
+
+## GitHub Trending AI Candidates (15)
+- `affaan-m/ECC` (333130*, JavaScript, MIT, pushed `2027-01-01`) | https://github.com/affaan-m/ECC
+  - The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Openco…
+- `NousResearch/hermes-agent` (278789*, Python, NOASSERTION, pushed `2027-01-01`) | https://github.com/NousResearch/hermes-agent
+  - The agent that grows with you
+- `firecrawl/firecrawl` (228287*, TypeScript, AGPL-3.0, pushed `2027-01-01`) | https://github.com/firecrawl/firecrawl
+  - Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythi…
+- `tensorflow/tensorflow` (200546*, C++, Apache-2.0, pushed `2027-01-01`) | https://github.com/tensorflow/tensorflow
+  - An Open Source Machine Learning Framework for Everyone
+- `ollama/ollama` (192150*, Go, MIT, pushed `2027-01-01`) | https://github.com/ollama/ollama
+  - Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.
+- `Significant-Gravitas/AutoGPT` (188876*, Python, NOASSERTION, pushed `2027-01-01`) | https://github.com/Significant-Gravitas/AutoGPT
+  - AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructu…
+- `f/prompts.chat` (181932*, MDX, NOASSERTION, pushed `2026-12-30`) | https://github.com/f/prompts.chat
+  - f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with…
+- `huggingface/transformers` (170617*, Python, Apache-2.0, pushed `2027-01-01`) | https://github.com/huggingface/transformers
+  - 🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both i…
+- `open-webui/open-webui` (162682*, Svelte, NOASSERTION, pushed `2027-01-01`) | https://github.com/open-webui/open-webui
+  - User-friendly AI Interface (Supports Ollama, OpenAI API, ...)
+- `langchain-ai/langchain` (151437*, Python, MIT, pushed `2027-01-01`) | https://github.com/langchain-ai/langchain
+  - The agent engineering platform.
+- `Shubhamsaboo/awesome-llm-apps` (150261*, Python, Apache-2.0, pushed `2027-01-01`) | https://github.com/Shubhamsaboo/awesome-llm-apps
+  - 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.
+- `Panniantong/Agent-Reach` (132183*, Python, MIT, pushed `2026-12-28`) | https://github.com/Panniantong/Agent-Reach
+  - Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.
+- `pytorch/pytorch` (106634*, Python, NOASSERTION, pushed `2027-01-01`) | https://github.com/pytorch/pytorch
+  - Tensors and Dynamic neural networks in Python with strong GPU acceleration
+- `microsoft/ML-For-Beginners` (93166*, Jupyter Notebook, MIT, pushed `2026-12-30`) | https://github.com/microsoft/ML-For-Beginners
+  - 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all
+- `career-ops-hq/career-ops` (92249*, JavaScript, MIT, pushed `2027-01-01`) | https://github.com/career-ops-hq/career-ops
+  - Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Score…
