@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-31T23:15:10Z",
-  "count": 32,
+  "updated_at": "2027-01-01T23:04:57Z",
+  "count": 36,
   "vendors": [
     "Anthropic",
     "Google AI",
     "Google DeepMind",
     "Hugging Face",
     "Liquid AI",
+    "NVIDIA",
     "Ollama",
     "OpenAI",
     "PyTorch",
@@ -21,6 +22,86 @@
     "sdk_release"
   ],
   "items": [
+    {
+      "id": "vn-20270102-hf-ard-1-0-banyan",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face 发布 ARD 1.0 与 Banyan 开放数据发现服务：12.5 万+ 变量直连源头，Agent 耗时降 65%",
+      "change_type": "agent_tooling",
+      "date": "2026-12-31",
+      "summary": "Hugging Face 发布 **Agentic Resource Discovery (ARD) 1.0** 与 **Open Knowledge Format (OKF)**，并将基于二者构建的开放数据发现服务 **Banyan**（原发布于 `banyan.neuralweb.dev`）托管至 Hugging Face，同时与既有 `hf discover` 联邦对接。ARD 1.0 围绕三块稳定协议：① 统一采用 AI Catalog（`/.well-known/ai-catalog.json`）条目模型，配备发布方绑定的 `urn:air` 标识符、语义多版本解析与 `trustManifests` 溯源/合规声明；② 借助 JSON-LD（`@context`）挂载如 `okf:*` 的可扩展领域元数据；③ 以 `HTTP POST /search` 为基线内置联邦查询，保留来源归因并将凭据隔离在各自边界内。Banyan 收录逾 **125,000** 个公开统计与金融变量，覆盖 US Census（`48,299`）、各国统计局（`20,623`）、Census 商业统计（`15,668`）、Data Commons（`15,097`）、SEC EDGAR（`8,000+`）、Eurostat（`7,559`）、NOAA ERDDAP（`3,438`）、World Bank（`1,498`）、UN SDG（`713`）、Federal Reserve G.17（`400`）、US Treasury（`186`）及其他来源（`4,218`）；它不复制底层数据表，而是返回描述口径、单位、访问模板与坑点（如 SEC `cik` 补零至 10 位）的 Markdown+frontmatter OKF 卡片，让 Agent 直接向发布方拉取实时数值。实现上，`huggingface/banyan-search` 在标准 CPU Space 内基于 `BAAI/bge-small-en-v1.5` 与内存 `float16` 预计算向量自包含运行（`banyan.neuralweb.dev` 额外叠加小决策模型重排），并开放免 Key 远端 MCP 端点 `https://huggingface-banyan-search.hf.space/mcp` 与 `huggingface/banyan-okf` 原始语料桶。官方在 18 道多步公开数据题（每模型 5 次运行、每种设置 720 次尝试）上的评测显示，接入 Banyan 使平均耗时下降 **65%**（`130.8s → 45.9s`）、上下文+输出 token 下降 **56%**（`41.2k → 18.3k` 未缓存+输出，累计跨轮输入 token 降 `83%`）、平均推理成本下降 **50%**（`4.30¢ → 2.15¢`，含发现环节开销），且所有受测模型准确率持平或提升。",
+      "why_it_matters": "如果说 MCP 描述“工具”、Skills 描述“指令（instructions）”，OKF 与 ARD 1.0 则补上了“数据目录”这一标准层。它展示了 RAG 的另一种实用形态——检索的是“数据源说明书”而非静态切片，把最新数值留在权威发布方，这对降低小模型负担与控制 Agent token 账单很有启发。",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "ARD 1.0",
+        "MCP",
+        "OKF",
+        "RAG"
+      ],
+      "verified_primary": true,
+      "issue_date": "2027-01-02",
+      "issue_number": 9
+    },
+    {
+      "id": "vn-20270102-openai-animating-worlds",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 Animating worlds 预览：GPT-Ada 编写代码驱动物理仿真与可编辑 3D 动画",
+      "change_type": "research",
+      "date": "2026-12-23",
+      "summary": "继第 5 期报道 OpenAI Voyager 早期访问计划与 **GPT-Ada** 后，OpenAI 发布更深入的动画研究预览 *Animating worlds*，展示 GPT-Ada 通过编写代码并调用专业 3D 工具，生成角色、环境、运镜与音效均可独立二次编辑的动画场景。文中披露了多项基于连续物理与光线仿真的片段案例：① 布料接触模拟：让一条围巾从集市摊位飘至山羊角上并勾住，全程处于同一连续仿真；② 水下流体与光学：以 **900 万（9 million）** 个网格单元模拟升降机尾流中的气泡运动，并追踪光线在玻璃窗双表面的折射与反射；③ 雨滴表面张力：以 **0.14 毫米** 分辨率模拟重力、表面张力及风力对叶片弯曲的影响；④ 筑巢纤维：仿真 **4 种** 具有不同刚度与空气阻力的纤维材质；⑤ 木星云层坠落空间站：计算逾 **1,200 万（12 million）** 条光路渲染闪电照亮云层的效果，并求解帆面断裂瞬间的速度与翻滚姿态。创作流程上，艺术家可在 11 步多轮对话中逐项修改光照、天气、角饰与机械材质（示例 *The Carry*），或直接接管手动编辑，同时模型能按画面物理动作时机匹配与微调音效轨道（示例 *The Manta Express*）。",
+      "why_it_matters": "相比纯像素级端到端视频生成，让代码/工具型模型（`GPT-Ada`）直接输出可编译的几何、材质与物理仿真脚本，把“可控性、可编辑性与物理一致性”交回程序世界，体现了多模态生成向“神经-符号/代码混合”演进的另一条技术路线。",
+      "source_url": "https://openai.com/index/animating-worlds",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "GPT-Ada",
+        "Voyager",
+        "3D Simulation",
+        "Multimodal"
+      ],
+      "verified_primary": true,
+      "issue_date": "2027-01-02",
+      "issue_number": 9
+    },
+    {
+      "id": "vn-20270102-nvidia-microduck-hil",
+      "vendor": "NVIDIA",
+      "title": "NVIDIA 演示 Microduck 硬件在环智能体控制：Isaac Sim 6.2 联动 Jetson Orin Nano 本地双模型",
+      "change_type": "agent_tooling",
+      "date": "2026-12-21",
+      "summary": "NVIDIA 团队在 Hugging Face 官方博客发布具身智能教程，展示如何用同一套原生应用 API 在仿真环境与（后续计划接入的）实体机器人之间复用代码，实现 **Microduck** 机器人的硬件在环（HIL）控制。架构上，Linux GPU 工作站运行 **NVIDIA Isaac Sim 6.2**（镜像 `nvcr.io/nvidia/isaac-sim:6.2.0`）与 **Newton Physics Engine**，仿真关节运动、足底接触、头部相机与 `8×8` 网格飞行时间（ToF）测距传感器；**Jetson Orin Nano Super Developer Kit**（装有 JetPack SDK）运行 **Hermes** 智能体、Pollen Robotics 控制器 `robotd`、`mediad`、`tofd` 及两款本地部署模型——**`nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB`** 负责语言理解、工具选择与回复，**`nvidia/Cosmos3-Edge`** 作为视觉语言模型（VLM）解析头部相机画面识别红锥、蓝球、绿方块等物体。工作站与 Jetson 经 `scripts/jetson_hil.py`（配套开源仓库 `NVIDIA-AI-IOT/Microduck-with-Jetson`）通过 TCP 交换控制指令与传感器读数、通过 WebRTC 传输视频流；文中演示了“坐下 → 站起 → 环顾描述 → 走向蓝球 → 翻滚起身”的自然语言闭环控制，并说明实体 Microduck 部署将在后续文章展开。",
+      "why_it_matters": "这是一份非常接地气的“端侧小模型 + VLM + 物理仿真器 + 统一机器人 API”工程样板：不需要昂贵真机集群，就能在硬件在环条件下反复回归测试 Tool Calling 与视觉导航链路。",
+      "source_url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "source_label": "Hugging Face 官方博客（NVIDIA 专栏）",
+      "tags": [
+        "Robotics",
+        "Isaac Sim",
+        "Edge AI",
+        "VLM"
+      ],
+      "verified_primary": true,
+      "issue_date": "2027-01-02",
+      "issue_number": 9
+    },
+    {
+      "id": "vn-20270102-google-2026-year-in-review",
+      "vendor": "Google AI",
+      "title": "Google 发布 2026 年度研究回顾：TPU 8 四款专用芯片、太空算力验证与科学多智能体矩阵",
+      "change_type": "research",
+      "date": "2026-12-18",
+      "summary": "Google 发布由 James Manyika、Koray Kavukcuoglu 与 Demis Hassabis 联名的 2026 年度研究回顾，除第 8 期已单列的 Gemini Helium、Gemini Titanium、Nano Banana 3、Lyria 4、CellGemma 与 MedGemma 2 外，重点梳理多项基础设施与科研进展：① **芯片分工（第 8 代 TPU）**：4 月推出面向训练的 **TPU 8t** 与面向推理的 **TPU 8i**，秋季新增针对超大上下文与高算力密度的 **TPU 8i Max** 及面向机密计算的 **TPU 8tx**；② **太空算力与量子**：**Project Suncatcher** 发射搭载 **4 颗 Google TPU** 的原型卫星并传回首条轨道 TPU 生成的 AI 响应（`\"Hello World\"`）；Google Quantum AI 验证魔态培育（magic state cultivation）将错误率降低 **40×**，并首次向 MIT 出售本地量子计算机访问权；③ **开放与世界模型**：总结 Apache 2.0 开源 **Gemma 4**、端侧多模态检索 **EmbeddingGemma 2**（文本/代码/图像/音频）、带音频的原生多模态交互世界模型 **Genie 4**、**Gemini Robotics 2.5** 与 **Gemini Omni**；④ **科学智能体与生命科学**：多智能体证明系统 **Cogentic**、科研代码自动化工具 **ERA**（Empirical Research Assistance），并启动试点向 100+ 国家超 **10,000** 名学术/非营利研究者免费开放 Google Antigravity 最高档配额；联合学界绘制完整雄性果蝇脑连接组（超 **166,000** 个神经元），推出覆盖人类基因组 **90 亿** 个单碱基变异预测的 **AlphaGenome Atlas**（向学界免费开放）、**AlphaGenome 2**、基于 AlphaFold 3 的 **AlphaFold Kinome** 与 **AlphaProtein Novo**，Isomorphic Labs 的 Drug Design Engine 在未见复杂分子互作结构预测上精度达 AlphaFold 3 的两倍以上。",
+      "why_it_matters": "这篇年度综述把“专用芯片分化（训练/推理/长上下文/机密计算）→ 开源端侧模型 → 科学多智能体”三层全栈脉络摆在同一张地图上，特别适合大三学生用来定位自己感兴趣的细分研究方向。",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source_label": "Google 官方博客",
+      "tags": [
+        "TPU 8",
+        "AI for Science",
+        "Gemma 4",
+        "World Models"
+      ],
+      "verified_primary": true,
+      "issue_date": "2027-01-02",
+      "issue_number": 9
+    },
     {
       "id": "vn-20270101-google-ai-dec-2026-recap",
       "vendor": "Google AI",

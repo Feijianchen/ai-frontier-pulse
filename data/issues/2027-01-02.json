@@ -1,0 +1,165 @@
+{
+  "issue_number": 9,
+  "date": "2027-01-02",
+  "title": "周末实战期：ARD 1.0 与 Banyan 开放数据发现、GPT-Ada 物理动画、Microduck 端云仿真与约束解码迷你引擎",
+  "summary": "正式第 9 期（2027-01-02，周六）：追踪 4 条一手官方发布（Hugging Face 发布 ARD 1.0 与 Banyan 开放数据发现服务、OpenAI 分享 GPT-Ada 可编辑 3D 物理动画预览、NVIDIA 在 Isaac Sim 6.2 与 Jetson Orin Nano 上演示 Microduck 硬件在环智能体控制、Google AI 2026 年度研究回顾中的 TPU 8 芯片分工/太空算力与科学模型突破）；按 2 天论文精读节奏，今日为 Day 2/2 停留日，界面继续精选《SkyCUA: Towards Real-Time Computer-Use Agents》（`2612.48821`）；开源推荐与本期主题强呼应的 `ollama/ollama` 与 `huggingface/transformers`；周末迷你项目按课表推进至 `m2-structured`，用零依赖纯 Python 搭建 JSON Schema → 字符级 DFA 约束解码与 32 位打包位掩码迷你引擎。",
+  "edition_type": "daily",
+  "reading_time_min": 15,
+  "vendor_news": [
+    {
+      "id": "vn-20270102-hf-ard-1-0-banyan",
+      "vendor": "Hugging Face",
+      "title": "Hugging Face 发布 ARD 1.0 与 Banyan 开放数据发现服务：12.5 万+ 变量直连源头，Agent 耗时降 65%",
+      "change_type": "agent_tooling",
+      "date": "2026-12-31",
+      "summary": "Hugging Face 发布 **Agentic Resource Discovery (ARD) 1.0** 与 **Open Knowledge Format (OKF)**，并将基于二者构建的开放数据发现服务 **Banyan**（原发布于 `banyan.neuralweb.dev`）托管至 Hugging Face，同时与既有 `hf discover` 联邦对接。ARD 1.0 围绕三块稳定协议：① 统一采用 AI Catalog（`/.well-known/ai-catalog.json`）条目模型，配备发布方绑定的 `urn:air` 标识符、语义多版本解析与 `trustManifests` 溯源/合规声明；② 借助 JSON-LD（`@context`）挂载如 `okf:*` 的可扩展领域元数据；③ 以 `HTTP POST /search` 为基线内置联邦查询，保留来源归因并将凭据隔离在各自边界内。Banyan 收录逾 **125,000** 个公开统计与金融变量，覆盖 US Census（`48,299`）、各国统计局（`20,623`）、Census 商业统计（`15,668`）、Data Commons（`15,097`）、SEC EDGAR（`8,000+`）、Eurostat（`7,559`）、NOAA ERDDAP（`3,438`）、World Bank（`1,498`）、UN SDG（`713`）、Federal Reserve G.17（`400`）、US Treasury（`186`）及其他来源（`4,218`）；它不复制底层数据表，而是返回描述口径、单位、访问模板与坑点（如 SEC `cik` 补零至 10 位）的 Markdown+frontmatter OKF 卡片，让 Agent 直接向发布方拉取实时数值。实现上，`huggingface/banyan-search` 在标准 CPU Space 内基于 `BAAI/bge-small-en-v1.5` 与内存 `float16` 预计算向量自包含运行（`banyan.neuralweb.dev` 额外叠加小决策模型重排），并开放免 Key 远端 MCP 端点 `https://huggingface-banyan-search.hf.space/mcp` 与 `huggingface/banyan-okf` 原始语料桶。官方在 18 道多步公开数据题（每模型 5 次运行、每种设置 720 次尝试）上的评测显示，接入 Banyan 使平均耗时下降 **65%**（`130.8s → 45.9s`）、上下文+输出 token 下降 **56%**（`41.2k → 18.3k` 未缓存+输出，累计跨轮输入 token 降 `83%`）、平均推理成本下降 **50%**（`4.30¢ → 2.15¢`，含发现环节开销），且所有受测模型准确率持平或提升。",
+      "why_it_matters": "如果说 MCP 描述“工具”、Skills 描述“指令（instructions）”，OKF 与 ARD 1.0 则补上了“数据目录”这一标准层。它展示了 RAG 的另一种实用形态——检索的是“数据源说明书”而非静态切片，把最新数值留在权威发布方，这对降低小模型负担与控制 Agent token 账单很有启发。",
+      "source_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source_label": "Hugging Face 官方博客",
+      "tags": [
+        "ARD 1.0",
+        "MCP",
+        "OKF",
+        "RAG"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20270102-openai-animating-worlds",
+      "vendor": "OpenAI",
+      "title": "OpenAI 发布 Animating worlds 预览：GPT-Ada 编写代码驱动物理仿真与可编辑 3D 动画",
+      "change_type": "research",
+      "date": "2026-12-23",
+      "summary": "继第 5 期报道 OpenAI Voyager 早期访问计划与 **GPT-Ada** 后，OpenAI 发布更深入的动画研究预览 *Animating worlds*，展示 GPT-Ada 通过编写代码并调用专业 3D 工具，生成角色、环境、运镜与音效均可独立二次编辑的动画场景。文中披露了多项基于连续物理与光线仿真的片段案例：① 布料接触模拟：让一条围巾从集市摊位飘至山羊角上并勾住，全程处于同一连续仿真；② 水下流体与光学：以 **900 万（9 million）** 个网格单元模拟升降机尾流中的气泡运动，并追踪光线在玻璃窗双表面的折射与反射；③ 雨滴表面张力：以 **0.14 毫米** 分辨率模拟重力、表面张力及风力对叶片弯曲的影响；④ 筑巢纤维：仿真 **4 种** 具有不同刚度与空气阻力的纤维材质；⑤ 木星云层坠落空间站：计算逾 **1,200 万（12 million）** 条光路渲染闪电照亮云层的效果，并求解帆面断裂瞬间的速度与翻滚姿态。创作流程上，艺术家可在 11 步多轮对话中逐项修改光照、天气、角饰与机械材质（示例 *The Carry*），或直接接管手动编辑，同时模型能按画面物理动作时机匹配与微调音效轨道（示例 *The Manta Express*）。",
+      "why_it_matters": "相比纯像素级端到端视频生成，让代码/工具型模型（`GPT-Ada`）直接输出可编译的几何、材质与物理仿真脚本，把“可控性、可编辑性与物理一致性”交回程序世界，体现了多模态生成向“神经-符号/代码混合”演进的另一条技术路线。",
+      "source_url": "https://openai.com/index/animating-worlds",
+      "source_label": "OpenAI 官方博客",
+      "tags": [
+        "GPT-Ada",
+        "Voyager",
+        "3D Simulation",
+        "Multimodal"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20270102-nvidia-microduck-hil",
+      "vendor": "NVIDIA",
+      "title": "NVIDIA 演示 Microduck 硬件在环智能体控制：Isaac Sim 6.2 联动 Jetson Orin Nano 本地双模型",
+      "change_type": "agent_tooling",
+      "date": "2026-12-21",
+      "summary": "NVIDIA 团队在 Hugging Face 官方博客发布具身智能教程，展示如何用同一套原生应用 API 在仿真环境与（后续计划接入的）实体机器人之间复用代码，实现 **Microduck** 机器人的硬件在环（HIL）控制。架构上，Linux GPU 工作站运行 **NVIDIA Isaac Sim 6.2**（镜像 `nvcr.io/nvidia/isaac-sim:6.2.0`）与 **Newton Physics Engine**，仿真关节运动、足底接触、头部相机与 `8×8` 网格飞行时间（ToF）测距传感器；**Jetson Orin Nano Super Developer Kit**（装有 JetPack SDK）运行 **Hermes** 智能体、Pollen Robotics 控制器 `robotd`、`mediad`、`tofd` 及两款本地部署模型——**`nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB`** 负责语言理解、工具选择与回复，**`nvidia/Cosmos3-Edge`** 作为视觉语言模型（VLM）解析头部相机画面识别红锥、蓝球、绿方块等物体。工作站与 Jetson 经 `scripts/jetson_hil.py`（配套开源仓库 `NVIDIA-AI-IOT/Microduck-with-Jetson`）通过 TCP 交换控制指令与传感器读数、通过 WebRTC 传输视频流；文中演示了“坐下 → 站起 → 环顾描述 → 走向蓝球 → 翻滚起身”的自然语言闭环控制，并说明实体 Microduck 部署将在后续文章展开。",
+      "why_it_matters": "这是一份非常接地气的“端侧小模型 + VLM + 物理仿真器 + 统一机器人 API”工程样板：不需要昂贵真机集群，就能在硬件在环条件下反复回归测试 Tool Calling 与视觉导航链路。",
+      "source_url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "source_label": "Hugging Face 官方博客（NVIDIA 专栏）",
+      "tags": [
+        "Robotics",
+        "Isaac Sim",
+        "Edge AI",
+        "VLM"
+      ],
+      "verified_primary": true
+    },
+    {
+      "id": "vn-20270102-google-2026-year-in-review",
+      "vendor": "Google AI",
+      "title": "Google 发布 2026 年度研究回顾：TPU 8 四款专用芯片、太空算力验证与科学多智能体矩阵",
+      "change_type": "research",
+      "date": "2026-12-18",
+      "summary": "Google 发布由 James Manyika、Koray Kavukcuoglu 与 Demis Hassabis 联名的 2026 年度研究回顾，除第 8 期已单列的 Gemini Helium、Gemini Titanium、Nano Banana 3、Lyria 4、CellGemma 与 MedGemma 2 外，重点梳理多项基础设施与科研进展：① **芯片分工（第 8 代 TPU）**：4 月推出面向训练的 **TPU 8t** 与面向推理的 **TPU 8i**，秋季新增针对超大上下文与高算力密度的 **TPU 8i Max** 及面向机密计算的 **TPU 8tx**；② **太空算力与量子**：**Project Suncatcher** 发射搭载 **4 颗 Google TPU** 的原型卫星并传回首条轨道 TPU 生成的 AI 响应（`\"Hello World\"`）；Google Quantum AI 验证魔态培育（magic state cultivation）将错误率降低 **40×**，并首次向 MIT 出售本地量子计算机访问权；③ **开放与世界模型**：总结 Apache 2.0 开源 **Gemma 4**、端侧多模态检索 **EmbeddingGemma 2**（文本/代码/图像/音频）、带音频的原生多模态交互世界模型 **Genie 4**、**Gemini Robotics 2.5** 与 **Gemini Omni**；④ **科学智能体与生命科学**：多智能体证明系统 **Cogentic**、科研代码自动化工具 **ERA**（Empirical Research Assistance），并启动试点向 100+ 国家超 **10,000** 名学术/非营利研究者免费开放 Google Antigravity 最高档配额；联合学界绘制完整雄性果蝇脑连接组（超 **166,000** 个神经元），推出覆盖人类基因组 **90 亿** 个单碱基变异预测的 **AlphaGenome Atlas**（向学界免费开放）、**AlphaGenome 2**、基于 AlphaFold 3 的 **AlphaFold Kinome** 与 **AlphaProtein Novo**，Isomorphic Labs 的 Drug Design Engine 在未见复杂分子互作结构预测上精度达 AlphaFold 3 的两倍以上。",
+      "why_it_matters": "这篇年度综述把“专用芯片分化（训练/推理/长上下文/机密计算）→ 开源端侧模型 → 科学多智能体”三层全栈脉络摆在同一张地图上，特别适合大三学生用来定位自己感兴趣的细分研究方向。",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source_label": "Google 官方博客",
+      "tags": [
+        "TPU 8",
+        "AI for Science",
+        "Gemma 4",
+        "World Models"
+      ],
+      "verified_primary": true
+    }
+  ],
+  "papers": [],
+  "github_projects": [
+    {
+      "id": "repo-ollama-ollama",
+      "full_name": "ollama/ollama",
+      "name": "ollama",
+      "repo_url": "https://github.com/ollama/ollama",
+      "stars": 192150,
+      "forks": 20070,
+      "language": "Go",
+      "license": "MIT",
+      "pushed_at": "2027-01-01T21:07:00Z",
+      "domain": "Inference & Systems",
+      "summary": "开源本地/云端大模型运行引擎（Go，MIT 协议），支持在本地快速启动 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等模型，并直接集成 `Claude Code`、`Codex`、`Copilot CLI`、`DeepSeek Harness`、`Droid`、`OpenCode` 等智能体工具。仓库不仅包含模型管理与 REST API（`api/types.go` 通过 `Format json.RawMessage` 暴露结构化输出格式字段），还内置完整分词器（`tokenizer/bpe.go`、`tiktoken.go`、`tekken.go`）、GBNF 思考标签语法（`llm/gbnf.go`），以及基于 XGrammar 的 MLX 结构化输出位掩码引擎（`mlxrunner/grammar.go` 与 `mlxrunner/xgrammar/`）。",
+      "why_interesting": "与今天 `m2-structured` 迷你项目形成工业级对照：你可以直接看到真实推理引擎如何把词汇表编译成按 `ceil(vocab/32)` 打包的 32 位词表掩码并在设备上展开，以及如何用自动机处理“思考标签结束前自由生成、结束后切换为 JSON 语法约束”。",
+      "study_points": [
+        "阅读 `mlxrunner/grammar.go`（关注 `grammarEngine`、`words = ceil(vocab/32)`、`maskTable`/`byteShifts`）与 `mlxrunner/grammar_mask_test.go`，对照理解工业级 XGrammar 打包位掩码与今日纯 Python 演示版的异同",
+        "查看 `llm/gbnf.go` 中的 `thinkingGrammar` 与 `newClosingAutomaton`，学习如何在允许自由思考文本的同时仅在闭合标签后激活输出格式约束",
+        "回顾 `tokenizer/` 目录下的 `bpe.go`、`tiktoken.go` 与 `tekken.go`，以及 `mlxrunner/speculate.go` / `dflash.go` / `sample/sample.go`，把第 2 模块（M2）的分词、采样、投机解码与结构化输出串成一条线"
+      ]
+    },
+    {
+      "id": "repo-huggingface-transformers",
+      "full_name": "huggingface/transformers",
+      "name": "transformers",
+      "repo_url": "https://github.com/huggingface/transformers",
+      "stars": 170617,
+      "forks": 35682,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2027-01-01T22:52:30Z",
+      "domain": "ML Foundations",
+      "summary": "Hugging Face 开源的主流预训练模型定义框架（Python，Apache-2.0 协议），覆盖文本、视觉、音频与多模态模型的推理与训练。其生成模块 `src/transformers/generation/` 把第 2 模块的核心解码算法全部抽象为清晰可组合的组件，包括 `logits_process.py` 中的 `TemperatureLogitsWarper`、`TopKLogitsWarper`、`TopPLogitsWarper`、`MinPLogitsWarper`、`PrefixConstrainedLogitsProcessor` 与 `SuppressTokensLogitsProcessor`，以及 `continuous_batching/` 子包中的请求调度、分页缓存与批处理 logit 处理器。",
+      "why_interesting": "前两天刚学了 `m2-bpe`、`m2-sampling`，今天又在实现 `m2-structured` 约束解码；打开 `logits_process.py` 就能看到这些教学概念在主流开源库里的生产级统一接口 `LogitsProcessor(input_ids, scores) -> scores`。",
+      "study_points": [
+        "精读 `src/transformers/generation/logits_process.py` 中的 `LogitsProcessorList`、`TemperatureLogitsWarper`、`TopPLogitsWarper`、`MinPLogitsWarper` 与 `PrefixConstrainedLogitsProcessor`，对比“回调函数动态屏蔽非法 token”与本文 DFA 状态机约束的接口共性",
+        "查看 `src/transformers/generation/stopping_criteria.py`，了解生成循环除 `<EOS>` 外的停止条件抽象",
+        "浏览 `src/transformers/generation/continuous_batching/` 下的 `scheduler.py`、`cache.py` 与 `cb_logits_processors.py`，预习后续推理系统模块（M7）中连续批处理与 logit 后处理的结合方式"
+      ]
+    }
+  ],
+  "learning_lab": {
+    "id": "lab-m2-structured",
+    "curriculum_id": "m2-structured",
+    "module_name": "分词、采样与生成解码",
+    "title": "Structured Output 约束解码与 JSON Schema 迷你引擎",
+    "type": "mini_project",
+    "difficulty": "进阶",
+    "summary": "周末 1–2 小时迷你项目：用零依赖纯 Python 从零实现一个“JSON Schema → 字符级 DFA 编译 → 词表级 `-inf` Logit Masking → 32 位打包位掩码”的约束解码迷你引擎。实验特意在词表中混入高 raw logit 的干扰项（非法枚举 `\"maybe\"`、前导零 `01`、非法布尔 `yes`、多余字段 `,\"extra\":1` 与过早 `<EOS>`）以及跨多字符的 JSON token（如 `{\"status\":\"ok\"` 与 `\"95\"`+`\"7\"`），定量对比无约束采样与 DFA 约束解码在 20 次随机采样下的 JSON 合法率与 Schema 达标率。",
+    "concepts": [
+      "Logit Masking 原理：在 Softmax 之前，将所有无法从当前自动机状态合法转移的 token 原始打分置为 `-inf`。由于 `exp(-inf) = 0`，非法 token 概率严格为 `0.0`，剩余合法 token 自动重新归一化，无需重训模型即可做到 100% 语法/枚举合规。",
+      "多字符 Token 转移：真实 LLM 输出的不是单字符而是子词 token（如 `{\"status\":\"ok\"`、`\"95\"`）。判断某个 token 是否合法，需要把 token 里的字符逐个推进 DFA——只要途中任意字符无边可走（如数字位后的前导零 `01`），整条 token 即被屏蔽。",
+      "EOS 门控与死胡同防范：`<EOS>` 仅当自动机抵达 `accept` 状态时才被允许，否则模型可能提前截断输出。同时工业界词表包含单字节回退（byte fallback）或词表级可达性分析，确保合法前缀永远存在可继续到达终态的后续 token。",
+      "打包位掩码（Packed Bitmask）：当词表规模达 10 万+ 时，逐布尔传输开销大；将每步的允许掩码按 `uint32` 打包为 `ceil(vocab_size / 32)` 个整数（本例 25 词表仅 1 个字 `0x00200001`），正是 XGrammar 与 `ollama/ollama/mlxrunner/grammar.go` 采用的紧凑表示。"
+    ],
+    "prerequisites": [
+      "有限状态机基础",
+      "Logit Masking"
+    ],
+    "code_language": "python",
+    "runnable": true,
+    "code_snippet": "import json\nimport math\nimport random\n\nEOS = \"<EOS>\"\n\nclass SchemaDFA:\n    \"\"\"Compile a minimal JSON Schema (ordered object) into a character-level DFA.\"\"\"\n    def __init__(self):\n        self.edges = {}       # state_id -> {char: next_state_id}\n        self.start = 0\n        self._next_id = 1\n        self.accept = None\n\n    def new_state(self):\n        s = self._next_id\n        self._next_id += 1\n        return s\n\n    def add_edge(self, src, ch, dst):\n        self.edges.setdefault(src, {})[ch] = dst\n\n    def add_literal(self, src, text, dst=None):\n        cur = src\n        for i, ch in enumerate(text):\n            is_last = i == len(text) - 1\n            nxt = dst if (is_last and dst is not None) else self.edges.get(cur, {}).get(ch)\n            if nxt is None:\n                nxt = self.new_state()\n            self.add_edge(cur, ch, nxt)\n            cur = nxt\n        return cur\n\n    def add_enum(self, src, options):\n        end = self.new_state()\n        for opt in options:\n            self.add_literal(src, opt, dst=end)\n        return end\n\n    def add_uint_0_999(self, src):\n        # Strictly follows JSON number rule: no leading zeros (e.g. \"01\" rejected).\n        end = self.new_state()\n        self.add_edge(src, \"0\", end)\n        d1, d2 = self.new_state(), self.new_state()\n        for ch in \"123456789\":\n            self.add_edge(src, ch, d1)\n        for ch in \"0123456789\":\n            self.add_edge(d1, ch, d2)\n            self.add_edge(d2, ch, end)\n        return [d1, d2, end]\n\n    def step_token(self, state, token):\n        if token == EOS:\n            return self.accept if state == self.accept else None\n        cur = state\n        for ch in token:\n            cur = self.edges.get(cur, {}).get(ch)\n            if cur is None:\n                return None\n        return cur\n\ndef compile_object_schema(schema):\n    \"\"\"Build compact DFA for an object schema with required fields in declared order.\"\"\"\n    dfa = SchemaDFA()\n    cur_states = [dfa.start]\n    props = schema[\"properties\"]\n    keys = schema[\"required\"]\n    for idx, key in enumerate(keys):\n        delim = \"{\" if idx == 0 else \",\"\n        hub = dfa.new_state()\n        for s in cur_states:\n            dfa.add_edge(s, delim, hub)\n        val_start = dfa.add_literal(hub, f'\"{key}\":')\n        spec = props[key]\n        if \"enum\" in spec:\n            cur_states = [dfa.add_enum(val_start, [json.dumps(v) for v in spec[\"enum\"]])]\n        elif spec[\"type\"] == \"boolean\":\n            cur_states = [dfa.add_enum(val_start, [\"true\", \"false\"])]\n        elif spec[\"type\"] == \"integer\":\n            cur_states = dfa.add_uint_0_999(val_start)\n        else:\n            raise ValueError(f\"Unsupported spec: {spec}\")\n    end = dfa.new_state()\n    for s in cur_states:\n        dfa.add_edge(s, \"}\", end)\n    dfa.accept = end\n    return dfa\n\ndef softmax_masked(logits, allowed_mask, temperature=1.0):\n    masked = [z / temperature if ok else -math.inf for z, ok in zip(logits, allowed_mask)]\n    m = max(masked)\n    assert math.isfinite(m), \"No valid token available at current state!\"\n    exps = [math.exp(z - m) if math.isfinite(z) else 0.0 for z in masked]\n    total = sum(exps)\n    return [e / total for e in exps], masked\n\ndef pack_bitmask(allowed_mask):\n    # Pack boolean mask into uint32 words, mirroring packed masks in XGrammar/Ollama.\n    n_words = (len(allowed_mask) + 31) // 32\n    words = [0] * n_words\n    for i, ok in enumerate(allowed_mask):\n        if ok:\n            words[i // 32] |= 1 << (i % 32)\n    return words\n\ndef unpack_bitmask(words, vocab_size):\n    return [bool((words[i // 32] >> (i % 32)) & 1) for i in range(vocab_size)]\n\ndef sample_idx(probs, rng):\n    u, acc = rng.random(), 0.0\n    for i, p in enumerate(probs):\n        acc += p\n        if u <= acc:\n            return i\n    return len(probs) - 1\n\ndef validate_against_schema(text, schema):\n    try:\n        obj = json.loads(text)\n    except json.JSONDecodeError:\n        return False, False\n    if not isinstance(obj, dict) or set(obj.keys()) != set(schema[\"required\"]):\n        return True, False\n    for k, spec in schema[\"properties\"].items():\n        v = obj[k]\n        if \"enum\" in spec and v not in spec[\"enum\"]:\n            return True, False\n        if spec.get(\"type\") == \"boolean\" and not isinstance(v, bool):\n            return True, False\n        if spec.get(\"type\") == \"integer\" and (type(v) is not int or not (0 <= v <= 999)):\n            return True, False\n    return True, True\n\nSCHEMA = {\n    \"type\": \"object\",\n    \"properties\": {\n        \"status\": {\"enum\": [\"ok\", \"warn\", \"fail\"]},\n        \"score\": {\"type\": \"integer\"},\n        \"verified\": {\"type\": \"boolean\"},\n    },\n    \"required\": [\"status\", \"score\", \"verified\"],\n}\n\n# Toy vocab aligned on JSON field/value spans (production engines rely on byte fallback\n# or vocabulary-level lookahead so partial prefixes never hit an unfinishable state).\nVOCAB = [\n    \"{\", \"}\", \",\", '\":', '\"status\":', '\"score\":', '\"verified\":',\n    '\"ok\"', '\"warn\"', '\"fail\"', '\"maybe\"',\n    \"0\", \"7\", \"42\", \"88\", \"95\", \"01\",\n    \"true\", \"false\", \"yes\", \"null\",\n    '{\"status\":\"ok\"', ',\"extra\":1', \"...\", EOS,\n]\n\ndef mock_model_logits(prefix_text, rng):\n    # Intentionally noisy logits biased toward invalid distractors to stress-test masking.\n    logits = [rng.gauss(0.0, 0.8) for _ in VOCAB]\n    boosts = {\n        '{\"status\":\"ok\"': 1.2,\n        '\"maybe\"': 2.6,      # invalid enum with highest raw logit\n        \"01\": 2.4,           # invalid leading zero\n        \"yes\": 2.5,          # invalid boolean\n        ',\"extra\":1': 2.1,   # extra unexpected field\n        \"...\": 1.5,\n        \"95\": 1.8,\n        \"true\": 1.6,\n        EOS: 0.9,            # premature EOS pressure\n    }\n    for tok, b in boosts.items():\n        logits[VOCAB.index(tok)] += b\n    if not prefix_text:\n        logits[VOCAB.index(\"{\")] += 1.0\n    return logits\n\ndfa = compile_object_schema(SCHEMA)\nprint(f\"[Compiled Schema DFA] states={dfa._next_id}, start={dfa.start}, accept={dfa.accept}, vocab={len(VOCAB)}\")\n\ninit_mask = [dfa.step_token(dfa.start, t) is not None for t in VOCAB]\nwords = pack_bitmask(init_mask)\nassert unpack_bitmask(words, len(VOCAB)) == init_mask\nallowed_init = [t for t, ok in zip(VOCAB, init_mask) if ok]\nprint(f\"[Step 0 Mask] allowed={allowed_init} | packed_uint32={len(words)} word (0x{words[0]:08x})\")\n\ndef run_rollouts(constrained, n=20, seed=7):\n    rng = random.Random(seed)\n    json_ok = schema_ok = 0\n    samples = []\n    for _ in range(n):\n        state, text = dfa.start, \"\"\n        for _step in range(24):\n            logits = mock_model_logits(text, rng)\n            if constrained:\n                mask = [dfa.step_token(state, t) is not None for t in VOCAB]\n                probs, _ = softmax_masked(logits, mask, temperature=1.0)\n                for p, ok in zip(probs, mask):\n                    assert (p == 0.0) if not ok else (p >= 0.0)\n                assert abs(sum(probs) - 1.0) < 1e-12\n            else:\n                probs, _ = softmax_masked(logits, [True] * len(VOCAB), temperature=1.0)\n            tok = VOCAB[sample_idx(probs, rng)]\n            if tok == EOS:\n                break\n            if constrained:\n                state = dfa.step_token(state, tok)\n                assert state is not None\n            text += tok\n        j_ok, s_ok = validate_against_schema(text, SCHEMA)\n        json_ok += int(j_ok)\n        schema_ok += int(s_ok)\n        if len(samples) < 3:\n            samples.append(text)\n    return json_ok, schema_ok, samples\n\nu_json, u_sch, u_ex = run_rollouts(constrained=False, n=20, seed=7)\nc_json, c_sch, c_ex = run_rollouts(constrained=True, n=20, seed=7)\nassert c_json == 20 and c_sch == 20\nprint(f\"\\n[Rollouts N=20, seed=7]\")\nprint(f\"  Unconstrained | valid_json={u_json:2d}/20 ({u_json*5:5.1f}%) | schema_ok={u_sch:2d}/20 ({u_sch*5:5.1f}%)\")\nprint(f\"    sample: {u_ex[0]!r}\")\nprint(f\"  DFA-Masked    | valid_json={c_json:2d}/20 ({c_json*5:5.1f}%) | schema_ok={c_sch:2d}/20 ({c_sch*5:5.1f}%)\")\nfor s in c_ex:\n    print(f\"    sample: {s}\")\n\n# Negative tests: verify invalid tokens are masked to -inf at exact schema points.\ns_after_status_key = dfa.step_token(dfa.start, '{\"status\":')\nassert dfa.step_token(s_after_status_key, '\"maybe\"') is None\nassert dfa.step_token(s_after_status_key, '\"ok\"') is not None\ns_after_score_key = dfa.step_token(dfa.step_token(s_after_status_key, '\"ok\"'), ',\"score\":')\nassert dfa.step_token(s_after_score_key, \"01\") is None\nassert dfa.step_token(s_after_score_key, \"0\") is not None\nassert dfa.step_token(s_after_score_key, \"95\") is not None\ns_after_ver_key = dfa.step_token(dfa.step_token(s_after_score_key, \"95\"), ',\"verified\":')\nassert dfa.step_token(s_after_ver_key, \"yes\") is None\nassert dfa.step_token(s_after_ver_key, \"true\") is not None\nassert dfa.step_token(s_after_ver_key, EOS) is None\ns_done = dfa.step_token(s_after_ver_key, \"true}\")\nassert s_done == dfa.accept and dfa.step_token(s_done, EOS) == dfa.accept\n# Also verify 0-digit boundary: after \"0\", another digit is rejected (no leading zero).\ns_zero = dfa.step_token(s_after_score_key, \"0\")\nassert dfa.step_token(s_zero, \"7\") is None and dfa.step_token(s_zero, \",\") is not None\nprint(\"\\n[Constraint Assertions] \\\"maybe\\\", \\\"01\\\", \\\"0\\\"+\\\"7\\\", \\\"yes\\\", premature <EOS> all masked to -inf (PASS)\")\n",
+    "extension_tasks": [
+      "支持可选字段与乱序键（Optional Keys / Permutation）：把当前固定顺序对象编译器改为记录“已出现键集合”的 bitmask 状态（或使用栈升级为下推自动机 PDA），支持任意顺序的键与可选属性，并加入字符串转义与数组 `array` 类型。",
+      "接入“词表级可达性检查”并重新加回裸引号 `\"` token：写一个反向 BFS 预处理，识别哪些中间状态无法仅靠当前词表走到 `accept` 状态，自动屏蔽“看似前缀合法实则必然卡死”的 token，切身体会真实 tokenizer 边界对齐问题。",
+      "实现数值上下界与 `regex` 约束：把 `add_uint_0_999` 推广为接受任意 `[minimum, maximum]` 范围（例如 `0..100`），或对接极简子集正则表达式（拼接、`|` 选择、`*`/`?`）。",
+      "性能压测与工程对照：将词表扩增到模拟 `32,000` 个 token，对比“每步在线遍历词表跑 DFA”与“预编译 `state -> packed uint32 bitmask` 查表缓存”的耗时差异，并对照阅读今日推荐仓库 `ollama/ollama/mlxrunner/grammar.go` 与 `huggingface/transformers` 的 `PrefixConstrainedLogitsProcessor` 写一份 README 实验报告。"
+    ],
+    "code_verified": true,
+    "verified_stdout": "[Compiled Schema DFA] states=56, start=0, accept=55, vocab=25\n[Step 0 Mask] allowed=['{', '{\"status\":\"ok\"'] | packed_uint32=1 word (0x00200001)\n\n[Rollouts N=20, seed=7]\n  Unconstrained | valid_json= 0/20 (  0.0%) | schema_ok= 0/20 (  0.0%)\n    sample: '\"maybe\"\"maybe\"}yes{\"maybe\"88trueyes01...{\"status\":\"ok\"null\"maybe\"true...795yesyes\"maybe\"\"maybe\"yes95'\n  DFA-Masked    | valid_json=20/20 (100.0%) | schema_ok=20/20 (100.0%)\n    sample: {\"status\":\"ok\",\"score\":0,\"verified\":true}\n    sample: {\"status\":\"ok\",\"score\":957,\"verified\":true}\n    sample: {\"status\":\"warn\",\"score\":95,\"verified\":false}\n\n[Constraint Assertions] \"maybe\", \"01\", \"0\"+\"7\", \"yes\", premature <EOS> all masked to -inf (PASS)"
+  },
+  "verification": {
+    "fact_check_passed": true,
+    "fact_check_notes": "Independent audit passed against pipeline/.cache/2027-01-02/raw_sources.json (Sources OK 23/23), browsed primary official pages (Hugging Face ARD 1.0 & Banyan, OpenAI Animating worlds, NVIDIA Microduck HIL on Hugging Face Blog, Google 2026 Year in Review), live gh api checks (ollama/ollama README, api/types.go, llm/gbnf.go, mlxrunner/grammar.go, mlxrunner/xgrammar/, tokenizer/ & mlxrunner/ module trees; huggingface/transformers README, logits_process.py, stopping_criteria.py, continuous_batching/ module tree), and pipeline/prompt_templates/fact_check_checklist.md. All 4 vendor_news items are primary official URLs matching raw_sources.json dates verbatim (2026-12-31, 2026-12-23, 2026-12-21, 2026-12-18) with zero secondary/aggregator domains. Audit fixes applied: tightened Skills phrasing in ARD 1.0 item to \"指令（instructions）\"; removed unstated \"双足\" descriptor from Microduck summary; softened subjective qualifiers (\"广受欢迎的\", \"标杆级\", \"最主流\") in github_projects. Paper Day 2/2 stay day honored (papers=[] so SkyCUA 2612.48821 stays featured; max hf_upvotes today=33 < 100). Saturday learning_lab strictly follows today_plan (curriculum_id=m2-structured, type=mini_project), uses Python stdlib only (json, math, random), and passed DFA/bitmask/rollout/negative-constraint assertions.",
+    "verified_at": "2027-01-01T23:04:54Z",
+    "url_checks_passed": 6,
+    "url_checks_total": 6,
+    "github_verified_count": 2,
+    "papers_verified_count": 0,
+    "code_verified": true,
+    "sandbox_dns_fallback": true,
+    "verifier_version": "1.1.0"
+  }
+}

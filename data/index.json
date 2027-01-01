@@ -4,18 +4,34 @@
   "repo_url": "https://github.com/Feijianchen/ai-frontier-pulse",
   "timezone": "Asia/Shanghai",
   "schedule_display": "每日 07:30 (北京时间)",
-  "updated_at": "2026-12-31T23:15:10Z",
-  "latest_date": "2027-01-01",
+  "updated_at": "2027-01-01T23:04:57Z",
+  "latest_date": "2027-01-02",
   "totals": {
-    "issues": 8,
-    "vendor_news": 32,
+    "issues": 9,
+    "vendor_news": 36,
     "papers": 4,
-    "github_projects": 16,
-    "labs_published": 6,
+    "github_projects": 18,
+    "labs_published": 7,
     "hot_labs_published": 2,
     "curriculum_topics": 32
   },
   "issues": [
+    {
+      "issue_number": 9,
+      "date": "2027-01-02",
+      "title": "周末实战期：ARD 1.0 与 Banyan 开放数据发现、GPT-Ada 物理动画、Microduck 端云仿真与约束解码迷你引擎",
+      "summary": "正式第 9 期（2027-01-02，周六）：追踪 4 条一手官方发布（Hugging Face 发布 ARD 1.0 与 Banyan 开放数据发现服务、OpenAI 分享 GPT-Ada 可编辑 3D 物理动画预览、NVIDIA 在 Isaac Sim 6.2 与 Jetson Orin Nano 上演示 Microduck 硬件在环智能体控制、Google AI 2026 年度研究回顾中的 TPU 8 芯片分工/太空算力与科学模型突破）；按 2 天论文精读节奏，今日为 Day 2/2 停留日，界面继续精选《SkyCUA: Towards Real-Time Computer-Use Agents》（`2612.48821`）；开源推荐与本期主题强呼应的 `ollama/ollama` 与 `huggingface/transformers`；周末迷你项目按课表推进至 `m2-structured`，用零依赖纯 Python 搭建 JSON Schema → 字符级 DFA 约束解码与 32 位打包位掩码迷你引擎。",
+      "edition_type": "daily",
+      "reading_time_min": 15,
+      "counts": {
+        "vendor_news": 4,
+        "papers": 0,
+        "github_projects": 2,
+        "learning_lab": 1
+      },
+      "verified": true,
+      "code_verified": true
+    },
     {
       "issue_number": 8,
       "date": "2027-01-01",

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T23:15:10Z",
-  "count": 16,
+  "updated_at": "2027-01-01T23:04:57Z",
+  "count": 18,
   "domains": [
     "AI Agents & Tool Use",
     "Inference & Systems",
@@ -8,6 +8,48 @@
     "RAG & Retrieval"
   ],
   "items": [
+    {
+      "id": "repo-ollama-ollama",
+      "full_name": "ollama/ollama",
+      "name": "ollama",
+      "repo_url": "https://github.com/ollama/ollama",
+      "stars": 192150,
+      "forks": 20070,
+      "language": "Go",
+      "license": "MIT",
+      "pushed_at": "2027-01-01T21:07:00Z",
+      "domain": "Inference & Systems",
+      "summary": "开源本地/云端大模型运行引擎（Go，MIT 协议），支持在本地快速启动 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等模型，并直接集成 `Claude Code`、`Codex`、`Copilot CLI`、`DeepSeek Harness`、`Droid`、`OpenCode` 等智能体工具。仓库不仅包含模型管理与 REST API（`api/types.go` 通过 `Format json.RawMessage` 暴露结构化输出格式字段），还内置完整分词器（`tokenizer/bpe.go`、`tiktoken.go`、`tekken.go`）、GBNF 思考标签语法（`llm/gbnf.go`），以及基于 XGrammar 的 MLX 结构化输出位掩码引擎（`mlxrunner/grammar.go` 与 `mlxrunner/xgrammar/`）。",
+      "why_interesting": "与今天 `m2-structured` 迷你项目形成工业级对照：你可以直接看到真实推理引擎如何把词汇表编译成按 `ceil(vocab/32)` 打包的 32 位词表掩码并在设备上展开，以及如何用自动机处理“思考标签结束前自由生成、结束后切换为 JSON 语法约束”。",
+      "study_points": [
+        "阅读 `mlxrunner/grammar.go`（关注 `grammarEngine`、`words = ceil(vocab/32)`、`maskTable`/`byteShifts`）与 `mlxrunner/grammar_mask_test.go`，对照理解工业级 XGrammar 打包位掩码与今日纯 Python 演示版的异同",
+        "查看 `llm/gbnf.go` 中的 `thinkingGrammar` 与 `newClosingAutomaton`，学习如何在允许自由思考文本的同时仅在闭合标签后激活输出格式约束",
+        "回顾 `tokenizer/` 目录下的 `bpe.go`、`tiktoken.go` 与 `tekken.go`，以及 `mlxrunner/speculate.go` / `dflash.go` / `sample/sample.go`，把第 2 模块（M2）的分词、采样、投机解码与结构化输出串成一条线"
+      ],
+      "issue_date": "2027-01-02",
+      "issue_number": 9
+    },
+    {
+      "id": "repo-huggingface-transformers",
+      "full_name": "huggingface/transformers",
+      "name": "transformers",
+      "repo_url": "https://github.com/huggingface/transformers",
+      "stars": 170617,
+      "forks": 35682,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "pushed_at": "2027-01-01T22:52:30Z",
+      "domain": "ML Foundations",
+      "summary": "Hugging Face 开源的主流预训练模型定义框架（Python，Apache-2.0 协议），覆盖文本、视觉、音频与多模态模型的推理与训练。其生成模块 `src/transformers/generation/` 把第 2 模块的核心解码算法全部抽象为清晰可组合的组件，包括 `logits_process.py` 中的 `TemperatureLogitsWarper`、`TopKLogitsWarper`、`TopPLogitsWarper`、`MinPLogitsWarper`、`PrefixConstrainedLogitsProcessor` 与 `SuppressTokensLogitsProcessor`，以及 `continuous_batching/` 子包中的请求调度、分页缓存与批处理 logit 处理器。",
+      "why_interesting": "前两天刚学了 `m2-bpe`、`m2-sampling`，今天又在实现 `m2-structured` 约束解码；打开 `logits_process.py` 就能看到这些教学概念在主流开源库里的生产级统一接口 `LogitsProcessor(input_ids, scores) -> scores`。",
+      "study_points": [
+        "精读 `src/transformers/generation/logits_process.py` 中的 `LogitsProcessorList`、`TemperatureLogitsWarper`、`TopPLogitsWarper`、`MinPLogitsWarper` 与 `PrefixConstrainedLogitsProcessor`，对比“回调函数动态屏蔽非法 token”与本文 DFA 状态机约束的接口共性",
+        "查看 `src/transformers/generation/stopping_criteria.py`，了解生成循环除 `<EOS>` 外的停止条件抽象",
+        "浏览 `src/transformers/generation/continuous_batching/` 下的 `scheduler.py`、`cache.py` 与 `cb_logits_processors.py`，预习后续推理系统模块（M7）中连续批处理与 logit 后处理的结合方式"
+      ],
+      "issue_date": "2027-01-02",
+      "issue_number": 9
+    },
     {
       "id": "repo-hkuds-nanobot",
       "full_name": "HKUDS/nanobot",

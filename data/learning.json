@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T23:15:10Z",
-  "published_count": 6,
+  "updated_at": "2027-01-01T23:04:57Z",
+  "published_count": 7,
   "total_topics": 32,
   "hot_labs_count": 2,
   "modules": [
@@ -206,8 +206,16 @@
             "理解 Grammar/FSM 如何屏蔽非法 Token 的 logits",
             "实现一个最小状态机约束生成器验证 JSON 语法合法性"
           ],
-          "published": false,
-          "published_info": null
+          "published": true,
+          "published_info": {
+            "issue_date": "2027-01-02",
+            "issue_number": 9,
+            "title": "Structured Output 约束解码与 JSON Schema 迷你引擎",
+            "type": "mini_project",
+            "difficulty": "进阶",
+            "code_verified": true,
+            "summary": "周末 1–2 小时迷你项目：用零依赖纯 Python 从零实现一个“JSON Schema → 字符级 DFA 编译 → 词表级 `-inf` Logit Masking → 32 位打包位掩码”的约束解码迷你引擎。实验特意在词表中混入高 raw logit 的干扰项（非法枚举 `\"maybe\"`、前导零 `01`、非法布尔 `yes`、多余字段 `,\"extra\":1` 与过早 `<EOS>`）以及跨多字符的 JSON token（如 `{\"status\":\"ok\"` 与 `\"95\"`+`\"7\"`），定量对比无约束采样与 DFA 约束解码在 20 次随机采样下的 JSON 合法率与 Schema 达标率。"
+          }
         }
       ]
     },
